@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_agent_deployment_spec import ActiveDirectoryForestAgentDeploymentSpec
-    from ..models.active_directory_forest_catch_all_job_spec import ActiveDirectoryForestCatchAllJobSpec
+    from ..models.active_directory_forest_agent_deployment_spec import (
+        ActiveDirectoryForestAgentDeploymentSpec,
+    )
+    from ..models.active_directory_forest_catch_all_job_spec import (
+        ActiveDirectoryForestCatchAllJobSpec,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestCatchAllJobsSpec")
@@ -56,9 +60,13 @@ class ActiveDirectoryForestCatchAllJobsSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_agent_deployment_spec import ActiveDirectoryForestAgentDeploymentSpec
-        from ..models.active_directory_forest_catch_all_job_spec import ActiveDirectoryForestCatchAllJobSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_agent_deployment_spec import (
+            ActiveDirectoryForestAgentDeploymentSpec,
+        )
+        from ..models.active_directory_forest_catch_all_job_spec import (
+            ActiveDirectoryForestCatchAllJobSpec,
+        )
 
         d = dict(src_dict)
         jobs = []
@@ -68,7 +76,9 @@ class ActiveDirectoryForestCatchAllJobsSpec:
 
             jobs.append(jobs_item)
 
-        agent_deployment = ActiveDirectoryForestAgentDeploymentSpec.from_dict(d.pop("agentDeployment"))
+        agent_deployment = ActiveDirectoryForestAgentDeploymentSpec.from_dict(
+            d.pop("agentDeployment")
+        )
 
         active_directory_forest_catch_all_jobs_spec = cls(
             jobs=jobs,

@@ -2,11 +2,13 @@ import datetime
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.e_software_appliance_events_filters_order_column import ESoftwareApplianceEventsFiltersOrderColumn
+from ...models.e_software_appliance_events_filters_order_column import (
+    ESoftwareApplianceEventsFiltersOrderColumn,
+)
 from ...models.error import Error
 from ...models.software_appliance_events_result import SoftwareApplianceEventsResult
 from ...types import UNSET, Response, Unset
@@ -68,7 +70,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | SoftwareApplianceEventsResult | None:
     if response.status_code == 200:
         response_200 = SoftwareApplianceEventsResult.from_dict(response.json())
@@ -97,7 +99,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | SoftwareApplianceEventsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -144,7 +146,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SoftwareApplianceEventsResult]
@@ -206,7 +208,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SoftwareApplianceEventsResult
@@ -263,7 +265,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SoftwareApplianceEventsResult]
@@ -323,7 +325,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SoftwareApplianceEventsResult

@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_backup_copy_job_mode import EBackupCopyJobMode
 from ..models.e_job_status import EJobStatus
@@ -176,7 +175,7 @@ class JobStateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.run_after_job import RunAfterJob
         from ..models.session_progress_type_0 import SessionProgressType0
 
@@ -206,14 +205,14 @@ class JobStateModel:
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
-            last_run = isoparse(_last_run)
+            last_run = datetime.datetime.fromisoformat(_last_run)
 
         _next_run = d.pop("nextRun", UNSET)
         next_run: datetime.datetime | Unset
         if isinstance(_next_run, Unset):
             next_run = UNSET
         else:
-            next_run = isoparse(_next_run)
+            next_run = datetime.datetime.fromisoformat(_next_run)
 
         next_run_policy = d.pop("nextRunPolicy", UNSET)
 
@@ -233,7 +232,9 @@ class JobStateModel:
         else:
             session_id = UUID(_session_id)
 
-        def _parse_session_progress(data: object) -> None | SessionProgressType0 | Unset:
+        def _parse_session_progress(
+            data: object,
+        ) -> None | SessionProgressType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -241,7 +242,9 @@ class JobStateModel:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_session_progress_type_0 = SessionProgressType0.from_dict(data)
+                componentsschemas_session_progress_type_0 = (
+                    SessionProgressType0.from_dict(data)
+                )
 
                 return componentsschemas_session_progress_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

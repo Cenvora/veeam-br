@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -84,7 +83,7 @@ class ServiceEndpointCertificateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         thumbprint = d.pop("thumbprint")
 
@@ -103,14 +102,14 @@ class ServiceEndpointCertificateModel:
         if isinstance(_valid_from, Unset):
             valid_from = UNSET
         else:
-            valid_from = isoparse(_valid_from)
+            valid_from = datetime.datetime.fromisoformat(_valid_from)
 
         _valid_by = d.pop("validBy", UNSET)
         valid_by: datetime.datetime | Unset
         if isinstance(_valid_by, Unset):
             valid_by = UNSET
         else:
-            valid_by = isoparse(_valid_by)
+            valid_by = datetime.datetime.fromisoformat(_valid_by)
 
         service_endpoint_certificate_model = cls(
             thumbprint=thumbprint,

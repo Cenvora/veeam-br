@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_backup_file_gfs_period import EBackupFileGFSPeriod
 from ..models.e_backup_file_state import EBackupFileState
@@ -158,7 +157,7 @@ class BackupFileModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -181,7 +180,7 @@ class BackupFileModel:
 
         compress_ratio = d.pop("compressRatio")
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         _restore_point_ids = d.pop("restorePointIds", UNSET)
         restore_point_ids: list[UUID] | Unset = UNSET
@@ -215,14 +214,14 @@ class BackupFileModel:
         if isinstance(_retain_until, Unset):
             retain_until = UNSET
         else:
-            retain_until = isoparse(_retain_until)
+            retain_until = datetime.datetime.fromisoformat(_retain_until)
 
         _immutable_until = d.pop("immutableUntil", UNSET)
         immutable_until: datetime.datetime | Unset
         if isinstance(_immutable_until, Unset):
             immutable_until = UNSET
         else:
-            immutable_until = isoparse(_immutable_until)
+            immutable_until = datetime.datetime.fromisoformat(_immutable_until)
 
         _state = d.pop("state", UNSET)
         state: EBackupFileState | Unset

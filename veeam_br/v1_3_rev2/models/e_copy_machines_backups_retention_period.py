@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECopyMachinesBackupsRetentionPeriod(str, Enum):
+class ECopyMachinesBackupsRetentionPeriod(StrEnum):
     IN1MONTH = "In1Month"
     IN1WEEK = "In1Week"
     IN1YEAR = "In1Year"

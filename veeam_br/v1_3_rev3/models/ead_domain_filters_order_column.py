@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EADDomainFiltersOrderColumn(str, Enum):
+class EADDomainFiltersOrderColumn(StrEnum):
     NAME = "Name"
 
     def __str__(self) -> str:

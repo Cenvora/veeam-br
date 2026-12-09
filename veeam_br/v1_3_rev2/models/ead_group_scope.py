@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EADGroupScope(str, Enum):
+class EADGroupScope(StrEnum):
     DOMAINLOCAL = "DomainLocal"
     GLOBAL = "Global"
     UNIVERSAL = "Universal"

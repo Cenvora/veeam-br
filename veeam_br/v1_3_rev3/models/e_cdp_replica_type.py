@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpReplicaType(str, Enum):
+class ECdpReplicaType(StrEnum):
     CDP = "CDP"
 
     def __str__(self) -> str:

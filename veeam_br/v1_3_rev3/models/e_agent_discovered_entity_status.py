@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentDiscoveredEntityStatus(str, Enum):
+class EAgentDiscoveredEntityStatus(StrEnum):
     OFFLINE = "Offline"
     ONLINE = "Online"
     UNKNOWN = "Unknown"

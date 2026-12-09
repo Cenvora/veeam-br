@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EIndividualComputerConnectionType(str, Enum):
+class EIndividualComputerConnectionType(StrEnum):
     CERTIFICATE = "Certificate"
     PERMANENTCREDENTIALS = "PermanentCredentials"
     SINGLEUSECREDENTIALS = "SingleUseCredentials"

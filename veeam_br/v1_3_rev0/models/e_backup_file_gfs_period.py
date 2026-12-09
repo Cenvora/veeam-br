@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupFileGFSPeriod(str, Enum):
+class EBackupFileGFSPeriod(StrEnum):
     MONTHLY = "Monthly"
     NONE = "None"
     QUARTERLY = "Quarterly"

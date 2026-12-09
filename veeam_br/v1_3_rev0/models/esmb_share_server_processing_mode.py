@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESMBShareServerProcessingMode(str, Enum):
+class ESMBShareServerProcessingMode(StrEnum):
     DIRECT = "Direct"
     STORAGESNAPSHOT = "StorageSnapshot"
     VSSSNAPSHOT = "VSSSnapshot"

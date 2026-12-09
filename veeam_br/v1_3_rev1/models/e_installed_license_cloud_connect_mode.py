@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstalledLicenseCloudConnectMode(str, Enum):
+class EInstalledLicenseCloudConnectMode(StrEnum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"
     ENTERPRISE = "Enterprise"

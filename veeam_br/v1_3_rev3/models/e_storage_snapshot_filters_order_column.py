@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageSnapshotFiltersOrderColumn(str, Enum):
+class EStorageSnapshotFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     IMMUTABILITYEXPIRESAT = "ImmutabilityExpiresAt"
     NAME = "Name"

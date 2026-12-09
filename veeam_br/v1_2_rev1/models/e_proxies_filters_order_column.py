@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProxiesFiltersOrderColumn(str, Enum):
+class EProxiesFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
     TYPE = "Type"

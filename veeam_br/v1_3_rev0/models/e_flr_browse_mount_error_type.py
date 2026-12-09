@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrBrowseMountErrorType(str, Enum):
+class EFlrBrowseMountErrorType(StrEnum):
     FAILED = "Failed"
     SKIPPED = "Skipped"
     WARNING = "Warning"

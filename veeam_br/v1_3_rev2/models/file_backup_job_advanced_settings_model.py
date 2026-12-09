@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,10 +10,18 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.acl_handling_settings_model import ACLHandlingSettingsModel
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-    from ..models.backup_item_versions_settings_model import BackupItemVersionsSettingsModel
-    from ..models.file_backup_notification_settings_model import FileBackupNotificationSettingsModel
-    from ..models.file_backup_storage_settings_model import FileBackupStorageSettingsModel
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
+    from ..models.backup_item_versions_settings_model import (
+        BackupItemVersionsSettingsModel,
+    )
+    from ..models.file_backup_notification_settings_model import (
+        FileBackupNotificationSettingsModel,
+    )
+    from ..models.file_backup_storage_settings_model import (
+        FileBackupStorageSettingsModel,
+    )
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
     from ..models.symbolic_links_settings_model import SymbolicLinksSettingsModel
 
@@ -96,12 +104,20 @@ class FileBackupJobAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.acl_handling_settings_model import ACLHandlingSettingsModel
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-        from ..models.backup_item_versions_settings_model import BackupItemVersionsSettingsModel
-        from ..models.file_backup_notification_settings_model import FileBackupNotificationSettingsModel
-        from ..models.file_backup_storage_settings_model import FileBackupStorageSettingsModel
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
+        from ..models.backup_item_versions_settings_model import (
+            BackupItemVersionsSettingsModel,
+        )
+        from ..models.file_backup_notification_settings_model import (
+            FileBackupNotificationSettingsModel,
+        )
+        from ..models.file_backup_storage_settings_model import (
+            FileBackupStorageSettingsModel,
+        )
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
         from ..models.symbolic_links_settings_model import SymbolicLinksSettingsModel
 
@@ -153,7 +169,9 @@ class FileBackupJobAdvancedSettingsModel:
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = FileBackupNotificationSettingsModel.from_dict(_notifications)
+            notifications = FileBackupNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         file_backup_job_advanced_settings_model = cls(
             file_versions=file_versions,

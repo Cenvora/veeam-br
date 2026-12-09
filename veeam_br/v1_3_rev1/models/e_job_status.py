@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobStatus(str, Enum):
+class EJobStatus(StrEnum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"
     INACTIVE = "Inactive"

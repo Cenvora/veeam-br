@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpRpoPeriodType(str, Enum):
+class ECdpRpoPeriodType(StrEnum):
     MINUTES = "Minutes"
     SECONDS = "Seconds"
 

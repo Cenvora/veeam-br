@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESnapshotRetentionType(str, Enum):
+class ESnapshotRetentionType(StrEnum):
     CYCLES = "Cycles"
     DAYS = "Days"
 

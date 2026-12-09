@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.scale_out_repository_details_model import ScaleOutRepositoryDetailsModel
+    from ..models.scale_out_repository_details_model import (
+        ScaleOutRepositoryDetailsModel,
+    )
 
 
 T = TypeVar("T", bound="RepositoryStateModel")
@@ -111,8 +113,10 @@ class RepositoryStateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.scale_out_repository_details_model import ScaleOutRepositoryDetailsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.scale_out_repository_details_model import (
+            ScaleOutRepositoryDetailsModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -149,7 +153,9 @@ class RepositoryStateModel:
         if isinstance(_scale_out_repository_details, Unset):
             scale_out_repository_details = UNSET
         else:
-            scale_out_repository_details = ScaleOutRepositoryDetailsModel.from_dict(_scale_out_repository_details)
+            scale_out_repository_details = ScaleOutRepositoryDetailsModel.from_dict(
+                _scale_out_repository_details
+            )
 
         repository_state_model = cls(
             id=id,

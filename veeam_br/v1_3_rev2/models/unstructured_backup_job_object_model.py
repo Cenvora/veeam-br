@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_unstructured_backup_job_object_type import EUnstructuredBackupJobObjectType
+from ..models.e_unstructured_backup_job_object_type import (
+    EUnstructuredBackupJobObjectType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UnstructuredBackupJobObjectModel")
@@ -43,7 +45,7 @@ class UnstructuredBackupJobObjectModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         type_ = EUnstructuredBackupJobObjectType(d.pop("type"))
 

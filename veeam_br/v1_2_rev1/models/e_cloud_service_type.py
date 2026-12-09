@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudServiceType(str, Enum):
+class ECloudServiceType(StrEnum):
     AMAZONEC2 = "AmazonEC2"
     AMAZONS3 = "AmazonS3"
     AMAZONSNOWBALLEDGE = "AmazonSnowballEdge"

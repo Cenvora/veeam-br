@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BottleneckType(str, Enum):
+class BottleneckType(StrEnum):
     CPU = "Cpu"
     CPUBACKUP = "CpuBackup"
     HUGETENANT = "HugeTenant"

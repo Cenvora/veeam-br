@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,9 +10,15 @@ from ..models.e_protection_group_type import EProtectionGroupType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cloud_machines_protection_group_account_model import CloudMachinesProtectionGroupAccountModel
-    from ..models.cloud_machines_protection_group_exclusions_model import CloudMachinesProtectionGroupExclusionsModel
-    from ..models.cloud_machines_protection_group_objects_model import CloudMachinesProtectionGroupObjectsModel
+    from ..models.cloud_machines_protection_group_account_model import (
+        CloudMachinesProtectionGroupAccountModel,
+    )
+    from ..models.cloud_machines_protection_group_exclusions_model import (
+        CloudMachinesProtectionGroupExclusionsModel,
+    )
+    from ..models.cloud_machines_protection_group_objects_model import (
+        CloudMachinesProtectionGroupObjectsModel,
+    )
     from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
 
@@ -89,12 +95,16 @@ class CloudMachinesProtectionGroupSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cloud_machines_protection_group_account_model import CloudMachinesProtectionGroupAccountModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cloud_machines_protection_group_account_model import (
+            CloudMachinesProtectionGroupAccountModel,
+        )
         from ..models.cloud_machines_protection_group_exclusions_model import (
             CloudMachinesProtectionGroupExclusionsModel,
         )
-        from ..models.cloud_machines_protection_group_objects_model import CloudMachinesProtectionGroupObjectsModel
+        from ..models.cloud_machines_protection_group_objects_model import (
+            CloudMachinesProtectionGroupObjectsModel,
+        )
         from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
         d = dict(src_dict)
@@ -104,12 +114,16 @@ class CloudMachinesProtectionGroupSpec:
 
         type_ = EProtectionGroupType(d.pop("type"))
 
-        cloud_account = CloudMachinesProtectionGroupAccountModel.from_dict(d.pop("cloudAccount"))
+        cloud_account = CloudMachinesProtectionGroupAccountModel.from_dict(
+            d.pop("cloudAccount")
+        )
 
         cloud_machines = []
         _cloud_machines = d.pop("cloudMachines")
         for cloud_machines_item_data in _cloud_machines:
-            cloud_machines_item = CloudMachinesProtectionGroupObjectsModel.from_dict(cloud_machines_item_data)
+            cloud_machines_item = CloudMachinesProtectionGroupObjectsModel.from_dict(
+                cloud_machines_item_data
+            )
 
             cloud_machines.append(cloud_machines_item)
 
@@ -120,7 +134,9 @@ class CloudMachinesProtectionGroupSpec:
         if isinstance(_exclusions, Unset):
             exclusions = UNSET
         else:
-            exclusions = CloudMachinesProtectionGroupExclusionsModel.from_dict(_exclusions)
+            exclusions = CloudMachinesProtectionGroupExclusionsModel.from_dict(
+                _exclusions
+            )
 
         _options = d.pop("options", UNSET)
         options: ProtectionGroupOptionsModel | Unset

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELicenseSectionType(str, Enum):
+class ELicenseSectionType(StrEnum):
     ALL = "All"
     INSTANCE = "Instance"
     SOCKET = "Socket"

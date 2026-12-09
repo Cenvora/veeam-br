@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHierarchyType(str, Enum):
+class EHierarchyType(StrEnum):
     DATASTORESANDVMS = "DatastoresAndVms"
     HOSTSANDCLUSTERS = "HostsAndClusters"
     HOSTSANDDATASTORES = "HostsAndDatastores"

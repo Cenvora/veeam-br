@@ -1,19 +1,23 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_unstructured_data_instant_restore_overwrite_mode import EUnstructuredDataInstantRestoreOverwriteMode
+from ..models.e_unstructured_data_instant_restore_overwrite_mode import (
+    EUnstructuredDataInstantRestoreOverwriteMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.unstructured_data_share_migration_destination_model import (
         UnstructuredDataShareMigrationDestinationModel,
     )
-    from ..models.unstructured_data_switchover_settings_model import UnstructuredDataSwitchoverSettingsModel
+    from ..models.unstructured_data_switchover_settings_model import (
+        UnstructuredDataSwitchoverSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="InstantUnstructuredDataRestoreMigrationSpec")
@@ -58,23 +62,31 @@ class InstantUnstructuredDataRestoreMigrationSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.unstructured_data_share_migration_destination_model import (
             UnstructuredDataShareMigrationDestinationModel,
         )
-        from ..models.unstructured_data_switchover_settings_model import UnstructuredDataSwitchoverSettingsModel
+        from ..models.unstructured_data_switchover_settings_model import (
+            UnstructuredDataSwitchoverSettingsModel,
+        )
 
         d = dict(src_dict)
-        destination = UnstructuredDataShareMigrationDestinationModel.from_dict(d.pop("destination"))
+        destination = UnstructuredDataShareMigrationDestinationModel.from_dict(
+            d.pop("destination")
+        )
 
-        switchover_settings = UnstructuredDataSwitchoverSettingsModel.from_dict(d.pop("switchoverSettings"))
+        switchover_settings = UnstructuredDataSwitchoverSettingsModel.from_dict(
+            d.pop("switchoverSettings")
+        )
 
         _overwrite_mode = d.pop("overwriteMode", UNSET)
         overwrite_mode: EUnstructuredDataInstantRestoreOverwriteMode | Unset
         if isinstance(_overwrite_mode, Unset):
             overwrite_mode = UNSET
         else:
-            overwrite_mode = EUnstructuredDataInstantRestoreOverwriteMode(_overwrite_mode)
+            overwrite_mode = EUnstructuredDataInstantRestoreOverwriteMode(
+                _overwrite_mode
+            )
 
         instant_unstructured_data_restore_migration_spec = cls(
             destination=destination,

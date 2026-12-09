@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskType(str, Enum):
+class ETaskType(StrEnum):
     COMMON = "Common"
     DEPLOYMENTKIT = "DeploymentKit"
     FLRDOWNLOAD = "FlrDownload"

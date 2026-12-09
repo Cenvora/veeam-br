@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_azure_instant_recovery_mount_state import EAzureInstantRecoveryMountState
+from ..models.e_azure_instant_recovery_mount_state import (
+    EAzureInstantRecoveryMountState,
+)
 from ..models.e_azure_instant_vm_recovery_mounts_filters_order_column import (
     EAzureInstantVMRecoveryMountsFiltersOrderColumn,
 )
@@ -82,7 +84,7 @@ class AzureInstantVMRecoveryMountsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -93,7 +95,9 @@ class AzureInstantVMRecoveryMountsFilters:
         if isinstance(_order_column, Unset):
             order_column = UNSET
         else:
-            order_column = EAzureInstantVMRecoveryMountsFiltersOrderColumn(_order_column)
+            order_column = EAzureInstantVMRecoveryMountsFiltersOrderColumn(
+                _order_column
+            )
 
         order_asc = d.pop("orderAsc", UNSET)
 

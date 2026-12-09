@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrBrowseMountFiltersOrderColumn(str, Enum):
+class EFlrBrowseMountFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
 
     def __str__(self) -> str:

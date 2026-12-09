@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -110,10 +110,12 @@ class BackupApplicationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_fs_exclusions_model import BackupFSExclusionsModel
         from ..models.backup_oracle_settings_model import BackupOracleSettingsModel
-        from ..models.backup_postgre_sql_settings_model import BackupPostgreSQLSettingsModel
+        from ..models.backup_postgre_sql_settings_model import (
+            BackupPostgreSQLSettingsModel,
+        )
         from ..models.backup_script_settings_model import BackupScriptSettingsModel
         from ..models.backup_sql_settings_model import BackupSQLSettingsModel
         from ..models.inventory_object_model import InventoryObjectModel

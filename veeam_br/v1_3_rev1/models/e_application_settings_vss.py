@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EApplicationSettingsVSS(str, Enum):
+class EApplicationSettingsVSS(StrEnum):
     DISABLED = "Disabled"
     IGNOREFAILURES = "IgnoreFailures"
     REQUIRESUCCESS = "RequireSuccess"

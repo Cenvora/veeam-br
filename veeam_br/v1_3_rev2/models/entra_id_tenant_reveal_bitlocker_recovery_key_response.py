@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -44,7 +44,7 @@ class EntraIdTenantRevealBitlockerRecoveryKeyResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.entra_id_tenant_revealed_bitlocker_recovery_key_model import (
             EntraIdTenantRevealedBitlockerRecoveryKeyModel,
         )
@@ -53,8 +53,10 @@ class EntraIdTenantRevealBitlockerRecoveryKeyResponse:
         bitlocker_recovery_keys = []
         _bitlocker_recovery_keys = d.pop("bitlockerRecoveryKeys")
         for bitlocker_recovery_keys_item_data in _bitlocker_recovery_keys:
-            bitlocker_recovery_keys_item = EntraIdTenantRevealedBitlockerRecoveryKeyModel.from_dict(
-                bitlocker_recovery_keys_item_data
+            bitlocker_recovery_keys_item = (
+                EntraIdTenantRevealedBitlockerRecoveryKeyModel.from_dict(
+                    bitlocker_recovery_keys_item_data
+                )
             )
 
             bitlocker_recovery_keys.append(bitlocker_recovery_keys_item)

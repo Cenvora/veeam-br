@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentInventoryObjectType(str, Enum):
+class EAgentInventoryObjectType(StrEnum):
     CONTAINER = "Container"
     DOMAIN = "Domain"
     GROUP = "Group"

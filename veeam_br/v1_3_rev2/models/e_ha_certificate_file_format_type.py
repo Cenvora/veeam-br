@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHaCertificateFileFormatType(str, Enum):
+class EHaCertificateFileFormatType(StrEnum):
     PEM = "Pem"
 
     def __str__(self) -> str:

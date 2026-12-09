@@ -3,22 +3,22 @@ import importlib
 import re
 import ssl
 from contextlib import asynccontextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from json import JSONDecodeError
 from typing import Any
 
-import httpx
+import httpx2
 
 from .exceptions import VeeamAuthenticationError, VeeamSessionError
 
-# Seconds. Without a timeout httpx waits forever, so one hung server blocks the caller
+# Seconds. Without a timeout httpx2 waits forever, so one hung server blocks the caller
 # indefinitely.
 DEFAULT_TIMEOUT = 30.0
 
 # Failures to reach the server at all. These say nothing about the credentials, so they
 # must not trigger a password fallback or be reported as an authentication error.
 # asyncio.TimeoutError is only an alias of TimeoutError from 3.11.
-_TRANSPORT_ERRORS = (httpx.HTTPError, OSError, TimeoutError, asyncio.TimeoutError)
+_TRANSPORT_ERRORS = (httpx2.HTTPError, OSError, TimeoutError, asyncio.TimeoutError)
 
 # ----------------------------
 # helpers
@@ -26,9 +26,9 @@ _TRANSPORT_ERRORS = (httpx.HTTPError, OSError, TimeoutError, asyncio.TimeoutErro
 
 
 async def _aclose_generated_client(client: Any) -> None:
-    """Close the httpx clients a generated Client/AuthenticatedClient created, if any.
+    """Close the httpx2 clients a generated Client/AuthenticatedClient created, if any.
 
-    The generated clients create their httpx clients lazily and never close them, so
+    The generated clients create their httpx2 clients lazily and never close them, so
     every replaced client would otherwise leak a connection pool.
     """
     if client is None:
@@ -39,7 +39,7 @@ async def _aclose_generated_client(client: Any) -> None:
         await async_client.aclose()
 
     sync_client = getattr(client, "_client", None)
-    if isinstance(sync_client, httpx.Client):
+    if isinstance(sync_client, httpx2.Client):
         sync_client.close()
 
 
@@ -118,7 +118,7 @@ class VeeamClient:
     - ``VeeamAuthenticationError`` (a ``PermissionError``): the password login was refused.
     - ``VeeamSessionError`` (a ``PermissionError``): the session was rejected mid-use; the
       next call re-authenticates.
-    - Transport errors (``httpx.HTTPError``, ``OSError``, ``TimeoutError``) propagate as-is.
+    - Transport errors (``httpx2.HTTPError``, ``OSError``, ``TimeoutError``) propagate as-is.
     """
 
     def __init__(
@@ -128,16 +128,16 @@ class VeeamClient:
         password: str,
         api_version: str,
         verify_ssl: bool | ssl.SSLContext | str = True,
-        timeout: float | httpx.Timeout | None = DEFAULT_TIMEOUT,
+        timeout: float | httpx2.Timeout | None = DEFAULT_TIMEOUT,
     ):
         self.host = host
         self.username = username
         self.password = password
         self.api_version = api_version
         self.verify_ssl = verify_ssl
-        # None is an explicit opt-out: httpx then waits indefinitely.
-        self.timeout: httpx.Timeout | None = (
-            timeout if timeout is None or isinstance(timeout, httpx.Timeout) else httpx.Timeout(timeout)
+        # None is an explicit opt-out: httpx2 then waits indefinitely.
+        self.timeout: httpx2.Timeout | None = (
+            timeout if timeout is None or isinstance(timeout, httpx2.Timeout) else httpx2.Timeout(timeout)
         )
 
         from .versions import VERSION_TO_PACKAGE
@@ -265,7 +265,7 @@ class VeeamClient:
 
         self._access_token = token.access_token
         self._refresh_token = token.refresh_token
-        self._expires_at = datetime.now(timezone.utc) + timedelta(seconds=token.expires_in - 30)
+        self._expires_at = datetime.now(UTC) + timedelta(seconds=token.expires_in - 30)
 
         previous = self._client
         self._client = AuthenticatedClient(
@@ -278,7 +278,7 @@ class VeeamClient:
         return previous
 
     def _session_is_current(self) -> bool:
-        return self._expires_at is not None and datetime.now(timezone.utc) < self._expires_at
+        return self._expires_at is not None and datetime.now(UTC) < self._expires_at
 
     async def _refresh_token_if_needed(self):
         if self._session_is_current():

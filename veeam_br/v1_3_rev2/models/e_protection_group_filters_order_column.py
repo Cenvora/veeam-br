@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProtectionGroupFiltersOrderColumn(str, Enum):
+class EProtectionGroupFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
     TYPE = "Type"

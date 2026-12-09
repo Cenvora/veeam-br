@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_credentials_type import ECredentialsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.guest_os_credentials_per_machine_model import GuestOsCredentialsPerMachineModel
+    from ..models.guest_os_credentials_per_machine_model import (
+        GuestOsCredentialsPerMachineModel,
+    )
 
 
 T = TypeVar("T", bound="GuestOsCredentialsModel")
@@ -41,7 +43,9 @@ class GuestOsCredentialsModel:
         if not isinstance(self.credentials_per_machine, Unset):
             credentials_per_machine = []
             for credentials_per_machine_item_data in self.credentials_per_machine:
-                credentials_per_machine_item = credentials_per_machine_item_data.to_dict()
+                credentials_per_machine_item = (
+                    credentials_per_machine_item_data.to_dict()
+                )
                 credentials_per_machine.append(credentials_per_machine_item)
 
         field_dict: dict[str, Any] = {}
@@ -58,8 +62,10 @@ class GuestOsCredentialsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.guest_os_credentials_per_machine_model import GuestOsCredentialsPerMachineModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.guest_os_credentials_per_machine_model import (
+            GuestOsCredentialsPerMachineModel,
+        )
 
         d = dict(src_dict)
         credentials_id = UUID(d.pop("credentialsId"))
@@ -71,8 +77,10 @@ class GuestOsCredentialsModel:
         if _credentials_per_machine is not UNSET:
             credentials_per_machine = []
             for credentials_per_machine_item_data in _credentials_per_machine:
-                credentials_per_machine_item = GuestOsCredentialsPerMachineModel.from_dict(
-                    credentials_per_machine_item_data
+                credentials_per_machine_item = (
+                    GuestOsCredentialsPerMachineModel.from_dict(
+                        credentials_per_machine_item_data
+                    )
                 )
 
                 credentials_per_machine.append(credentials_per_machine_item)

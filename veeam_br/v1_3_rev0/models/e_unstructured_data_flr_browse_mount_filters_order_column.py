@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataFlrBrowseMountFiltersOrderColumn(str, Enum):
+class EUnstructuredDataFlrBrowseMountFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
 
     def __str__(self) -> str:

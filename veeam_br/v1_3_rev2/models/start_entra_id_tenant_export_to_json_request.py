@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.start_entra_id_tenant_export_to_json_request_item import StartEntraIdTenantExportToJsonRequestItem
+    from ..models.start_entra_id_tenant_export_to_json_request_item import (
+        StartEntraIdTenantExportToJsonRequestItem,
+    )
 
 
 T = TypeVar("T", bound="StartEntraIdTenantExportToJsonRequest")
@@ -49,14 +51,18 @@ class StartEntraIdTenantExportToJsonRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.start_entra_id_tenant_export_to_json_request_item import StartEntraIdTenantExportToJsonRequestItem
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.start_entra_id_tenant_export_to_json_request_item import (
+            StartEntraIdTenantExportToJsonRequestItem,
+        )
 
         d = dict(src_dict)
         items = []
         _items = d.pop("items")
         for items_item_data in _items:
-            items_item = StartEntraIdTenantExportToJsonRequestItem.from_dict(items_item_data)
+            items_item = StartEntraIdTenantExportToJsonRequestItem.from_dict(
+                items_item_data
+            )
 
             items.append(items_item)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,8 +10,12 @@ from ..models.e_entra_id_tenant_item_type import EEntraIdTenantItemType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_tenant_user_filter_browse_spec import EntraIdTenantUserFilterBrowseSpec
-    from ..models.entra_id_tenant_user_sorting_browse_spec import EntraIdTenantUserSortingBrowseSpec
+    from ..models.entra_id_tenant_user_filter_browse_spec import (
+        EntraIdTenantUserFilterBrowseSpec,
+    )
+    from ..models.entra_id_tenant_user_sorting_browse_spec import (
+        EntraIdTenantUserSortingBrowseSpec,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantUserBrowseSpec")
@@ -69,9 +73,13 @@ class EntraIdTenantUserBrowseSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_tenant_user_filter_browse_spec import EntraIdTenantUserFilterBrowseSpec
-        from ..models.entra_id_tenant_user_sorting_browse_spec import EntraIdTenantUserSortingBrowseSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_tenant_user_filter_browse_spec import (
+            EntraIdTenantUserFilterBrowseSpec,
+        )
+        from ..models.entra_id_tenant_user_sorting_browse_spec import (
+            EntraIdTenantUserSortingBrowseSpec,
+        )
 
         d = dict(src_dict)
         type_ = EEntraIdTenantItemType(d.pop("type"))

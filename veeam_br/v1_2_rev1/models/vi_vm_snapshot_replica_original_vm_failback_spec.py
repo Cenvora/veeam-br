@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,7 +12,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.replica_failback_mode_spec import ReplicaFailbackModeSpec
-    from ..models.vi_vm_snapshot_replica_failback_target_vm_spec import ViVMSnapshotReplicaFailbackTargetVMSpec
+    from ..models.vi_vm_snapshot_replica_failback_target_vm_spec import (
+        ViVMSnapshotReplicaFailbackTargetVMSpec,
+    )
 
 
 T = TypeVar("T", bound="ViVMSnapshotReplicaOriginalVMFailbackSpec")
@@ -102,9 +104,11 @@ class ViVMSnapshotReplicaOriginalVMFailbackSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.replica_failback_mode_spec import ReplicaFailbackModeSpec
-        from ..models.vi_vm_snapshot_replica_failback_target_vm_spec import ViVMSnapshotReplicaFailbackTargetVMSpec
+        from ..models.vi_vm_snapshot_replica_failback_target_vm_spec import (
+            ViVMSnapshotReplicaFailbackTargetVMSpec,
+        )
 
         d = dict(src_dict)
         type_ = EReplicaFailbackType(d.pop("type"))
@@ -143,7 +147,9 @@ class ViVMSnapshotReplicaOriginalVMFailbackSpec:
         if _target_vm is not UNSET:
             target_vm = []
             for target_vm_item_data in _target_vm:
-                target_vm_item = ViVMSnapshotReplicaFailbackTargetVMSpec.from_dict(target_vm_item_data)
+                target_vm_item = ViVMSnapshotReplicaFailbackTargetVMSpec.from_dict(
+                    target_vm_item_data
+                )
 
                 target_vm.append(target_vm_item)
 

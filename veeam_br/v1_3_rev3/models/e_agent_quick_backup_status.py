@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentQuickBackupStatus(str, Enum):
+class EAgentQuickBackupStatus(StrEnum):
     BACKUPJOBINPROGRESS = "BackupJobInProgress"
     BACKUPJOBNOTFOUND = "BackupJobNotFound"
     FULLBACKUPNOTFOUND = "FullBackupNotFound"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -33,7 +33,9 @@ class InstantHvVMOtherPlatformRecoveryDatastoreSpec:
     """
 
     configuration_files_path: str | Unset = UNSET
-    disk_mappings: list[InstantHvVMOtherPlatformRecoveryDatastoreMapping] | Unset = UNSET
+    disk_mappings: list[InstantHvVMOtherPlatformRecoveryDatastoreMapping] | Unset = (
+        UNSET
+    )
     allocate_required_disk_space: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -62,7 +64,7 @@ class InstantHvVMOtherPlatformRecoveryDatastoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.instant_hv_vm_other_platform_recovery_datastore_mapping import (
             InstantHvVMOtherPlatformRecoveryDatastoreMapping,
         )
@@ -71,11 +73,17 @@ class InstantHvVMOtherPlatformRecoveryDatastoreSpec:
         configuration_files_path = d.pop("configurationFilesPath", UNSET)
 
         _disk_mappings = d.pop("diskMappings", UNSET)
-        disk_mappings: list[InstantHvVMOtherPlatformRecoveryDatastoreMapping] | Unset = UNSET
+        disk_mappings: (
+            list[InstantHvVMOtherPlatformRecoveryDatastoreMapping] | Unset
+        ) = UNSET
         if _disk_mappings is not UNSET:
             disk_mappings = []
             for disk_mappings_item_data in _disk_mappings:
-                disk_mappings_item = InstantHvVMOtherPlatformRecoveryDatastoreMapping.from_dict(disk_mappings_item_data)
+                disk_mappings_item = (
+                    InstantHvVMOtherPlatformRecoveryDatastoreMapping.from_dict(
+                        disk_mappings_item_data
+                    )
+                )
 
                 disk_mappings.append(disk_mappings_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EObjectRestorePointsFiltersOrderColumn(str, Enum):
+class EObjectRestorePointsFiltersOrderColumn(StrEnum):
     BACKUPID = "BackupId"
     CREATIONTIME = "CreationTime"
     PLATFORMID = "PlatformId"

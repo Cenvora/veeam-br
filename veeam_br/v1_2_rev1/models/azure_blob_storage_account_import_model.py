@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cloud_credentials_import_model import CloudCredentialsImportModel
-    from ..models.object_storage_connection_import_spec import ObjectStorageConnectionImportSpec
+    from ..models.object_storage_connection_import_spec import (
+        ObjectStorageConnectionImportSpec,
+    )
 
 
 T = TypeVar("T", bound="AzureBlobStorageAccountImportModel")
@@ -55,9 +57,11 @@ class AzureBlobStorageAccountImportModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_credentials_import_model import CloudCredentialsImportModel
-        from ..models.object_storage_connection_import_spec import ObjectStorageConnectionImportSpec
+        from ..models.object_storage_connection_import_spec import (
+            ObjectStorageConnectionImportSpec,
+        )
 
         d = dict(src_dict)
         credentials = CloudCredentialsImportModel.from_dict(d.pop("credentials"))
@@ -69,7 +73,9 @@ class AzureBlobStorageAccountImportModel:
         if isinstance(_connection_settings, Unset):
             connection_settings = UNSET
         else:
-            connection_settings = ObjectStorageConnectionImportSpec.from_dict(_connection_settings)
+            connection_settings = ObjectStorageConnectionImportSpec.from_dict(
+                _connection_settings
+            )
 
         azure_blob_storage_account_import_model = cls(
             credentials=credentials,

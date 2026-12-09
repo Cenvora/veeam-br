@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_entra_id_tenant_item_type import EEntraIdTenantItemType
 from ..types import UNSET, Unset
@@ -92,7 +91,7 @@ class EntraIdTenantOrgContactBrowseModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -112,7 +111,7 @@ class EntraIdTenantOrgContactBrowseModel:
         if isinstance(_restore_point_date, Unset):
             restore_point_date = UNSET
         else:
-            restore_point_date = isoparse(_restore_point_date)
+            restore_point_date = datetime.datetime.fromisoformat(_restore_point_date)
 
         company_name = d.pop("companyName", UNSET)
 

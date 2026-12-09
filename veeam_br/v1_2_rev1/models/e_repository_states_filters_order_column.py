@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryStatesFiltersOrderColumn(str, Enum):
+class ERepositoryStatesFiltersOrderColumn(StrEnum):
     CAPACITYGB = "CapacityGB"
     DESCRIPTION = "Description"
     FREEGB = "FreeGB"

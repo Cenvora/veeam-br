@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.unstructured_data_restore_permissions_model import UnstructuredDataRestorePermissionsModel
+    from ..models.unstructured_data_restore_permissions_model import (
+        UnstructuredDataRestorePermissionsModel,
+    )
 
 
 T = TypeVar("T", bound="UnstructuredDataRestoreOptionsModel")
@@ -57,8 +59,10 @@ class UnstructuredDataRestoreOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.unstructured_data_restore_permissions_model import UnstructuredDataRestorePermissionsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.unstructured_data_restore_permissions_model import (
+            UnstructuredDataRestorePermissionsModel,
+        )
 
         d = dict(src_dict)
         restore_point_id = UUID(d.pop("restorePointId"))
@@ -75,7 +79,9 @@ class UnstructuredDataRestoreOptionsModel:
         if isinstance(_permissions, Unset):
             permissions = UNSET
         else:
-            permissions = UnstructuredDataRestorePermissionsModel.from_dict(_permissions)
+            permissions = UnstructuredDataRestorePermissionsModel.from_dict(
+                _permissions
+            )
 
         unstructured_data_restore_options_model = cls(
             restore_point_id=restore_point_id,

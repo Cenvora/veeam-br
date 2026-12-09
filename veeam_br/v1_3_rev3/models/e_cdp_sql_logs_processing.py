@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpSQLLogsProcessing(str, Enum):
+class ECdpSQLLogsProcessing(StrEnum):
     NEVERTRUNCATE = "NeverTruncate"
     TRUNCATE = "Truncate"
 

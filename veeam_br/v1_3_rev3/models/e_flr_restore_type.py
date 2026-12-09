@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrRestoreType(str, Enum):
+class EFlrRestoreType(StrEnum):
     CHANGEDONLYKEEP = "ChangedOnlyKeep"
     CHANGEDONLYOVERWRITE = "ChangedOnlyOverwrite"
     KEEP = "Keep"

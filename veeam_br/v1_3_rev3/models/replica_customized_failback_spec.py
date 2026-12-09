@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,9 +12,15 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
     from ..models.replica_failback_mode_spec import ReplicaFailbackModeSpec
-    from ..models.replica_failback_network_mapping_model import ReplicaFailbackNetworkMappingModel
-    from ..models.replica_failback_target_datastore_spec import ReplicaFailbackTargetDatastoreSpec
-    from ..models.replica_failback_target_folder_spec import ReplicaFailbackTargetFolderSpec
+    from ..models.replica_failback_network_mapping_model import (
+        ReplicaFailbackNetworkMappingModel,
+    )
+    from ..models.replica_failback_target_datastore_spec import (
+        ReplicaFailbackTargetDatastoreSpec,
+    )
+    from ..models.replica_failback_target_folder_spec import (
+        ReplicaFailbackTargetFolderSpec,
+    )
 
 
 T = TypeVar("T", bound="ReplicaCustomizedFailbackSpec")
@@ -116,12 +122,18 @@ class ReplicaCustomizedFailbackSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
         from ..models.replica_failback_mode_spec import ReplicaFailbackModeSpec
-        from ..models.replica_failback_network_mapping_model import ReplicaFailbackNetworkMappingModel
-        from ..models.replica_failback_target_datastore_spec import ReplicaFailbackTargetDatastoreSpec
-        from ..models.replica_failback_target_folder_spec import ReplicaFailbackTargetFolderSpec
+        from ..models.replica_failback_network_mapping_model import (
+            ReplicaFailbackNetworkMappingModel,
+        )
+        from ..models.replica_failback_target_datastore_spec import (
+            ReplicaFailbackTargetDatastoreSpec,
+        )
+        from ..models.replica_failback_target_folder_spec import (
+            ReplicaFailbackTargetFolderSpec,
+        )
 
         d = dict(src_dict)
         type_ = EReplicaFailbackType(d.pop("type"))
@@ -147,7 +159,9 @@ class ReplicaCustomizedFailbackSpec:
         if _datastore is not UNSET:
             datastore = []
             for datastore_item_data in _datastore:
-                datastore_item = ReplicaFailbackTargetDatastoreSpec.from_dict(datastore_item_data)
+                datastore_item = ReplicaFailbackTargetDatastoreSpec.from_dict(
+                    datastore_item_data
+                )
 
                 datastore.append(datastore_item)
 
@@ -163,7 +177,9 @@ class ReplicaCustomizedFailbackSpec:
         if _network is not UNSET:
             network = []
             for network_item_data in _network:
-                network_item = ReplicaFailbackNetworkMappingModel.from_dict(network_item_data)
+                network_item = ReplicaFailbackNetworkMappingModel.from_dict(
+                    network_item_data
+                )
 
                 network.append(network_item)
 

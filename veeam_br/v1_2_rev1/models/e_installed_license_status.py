@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstalledLicenseStatus(str, Enum):
+class EInstalledLicenseStatus(StrEnum):
     EXPIRED = "Expired"
     INVALID = "Invalid"
     VALID = "Valid"

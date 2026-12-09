@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_approval_event_state import EApprovalEventState
 from ..types import UNSET, Unset
@@ -96,7 +95,7 @@ class ApprovalEventModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -121,7 +120,7 @@ class ApprovalEventModel:
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         created_by = d.pop("createdBy", UNSET)
 
@@ -130,7 +129,7 @@ class ApprovalEventModel:
         if isinstance(_expiration_time, Unset):
             expiration_time = UNSET
         else:
-            expiration_time = isoparse(_expiration_time)
+            expiration_time = datetime.datetime.fromisoformat(_expiration_time)
 
         processed_by = d.pop("processedBy", UNSET)
 
@@ -139,7 +138,7 @@ class ApprovalEventModel:
         if isinstance(_processed_time, Unset):
             processed_time = UNSET
         else:
-            processed_time = isoparse(_processed_time)
+            processed_time = datetime.datetime.fromisoformat(_processed_time)
 
         approval_event_model = cls(
             id=id,

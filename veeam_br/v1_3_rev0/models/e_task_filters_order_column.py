@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskFiltersOrderColumn(str, Enum):
+class ETaskFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     ENDTIME = "EndTime"
     NAME = "Name"

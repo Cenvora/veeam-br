@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.failover_plan_script_model import FailoverPlanScriptModel
-    from ..models.vmware_failover_plan_virtual_machine_model import VmwareFailoverPlanVirtualMachineModel
+    from ..models.vmware_failover_plan_virtual_machine_model import (
+        VmwareFailoverPlanVirtualMachineModel,
+    )
 
 
 T = TypeVar("T", bound="VmwareFailoverPlanSpec")
@@ -81,9 +83,11 @@ class VmwareFailoverPlanSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.failover_plan_script_model import FailoverPlanScriptModel
-        from ..models.vmware_failover_plan_virtual_machine_model import VmwareFailoverPlanVirtualMachineModel
+        from ..models.vmware_failover_plan_virtual_machine_model import (
+            VmwareFailoverPlanVirtualMachineModel,
+        )
 
         d = dict(src_dict)
         type_ = EFailoverPlanType(d.pop("type"))
@@ -97,21 +101,27 @@ class VmwareFailoverPlanSpec:
         if isinstance(_pre_failover_script, Unset):
             pre_failover_script = UNSET
         else:
-            pre_failover_script = FailoverPlanScriptModel.from_dict(_pre_failover_script)
+            pre_failover_script = FailoverPlanScriptModel.from_dict(
+                _pre_failover_script
+            )
 
         _post_failover_script = d.pop("postFailoverScript", UNSET)
         post_failover_script: FailoverPlanScriptModel | Unset
         if isinstance(_post_failover_script, Unset):
             post_failover_script = UNSET
         else:
-            post_failover_script = FailoverPlanScriptModel.from_dict(_post_failover_script)
+            post_failover_script = FailoverPlanScriptModel.from_dict(
+                _post_failover_script
+            )
 
         _virtual_machines = d.pop("virtualMachines", UNSET)
         virtual_machines: list[VmwareFailoverPlanVirtualMachineModel] | Unset = UNSET
         if _virtual_machines is not UNSET:
             virtual_machines = []
             for virtual_machines_item_data in _virtual_machines:
-                virtual_machines_item = VmwareFailoverPlanVirtualMachineModel.from_dict(virtual_machines_item_data)
+                virtual_machines_item = VmwareFailoverPlanVirtualMachineModel.from_dict(
+                    virtual_machines_item_data
+                )
 
                 virtual_machines.append(virtual_machines_item)
 

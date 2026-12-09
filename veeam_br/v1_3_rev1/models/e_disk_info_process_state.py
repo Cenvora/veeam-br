@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiskInfoProcessState(str, Enum):
+class EDiskInfoProcessState(StrEnum):
     INPROCESSING = "InProcessing"
     NOTPROCESSED = "NotProcessed"
     PARTIALLYPROCESSED = "PartiallyProcessed"

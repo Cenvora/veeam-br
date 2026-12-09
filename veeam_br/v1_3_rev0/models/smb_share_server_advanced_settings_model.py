@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,13 +14,13 @@ T = TypeVar("T", bound="SMBShareServerAdvancedSettingsModel")
 
 @_attrs_define
 class SMBShareServerAdvancedSettingsModel:
-    r"""Advanced settings for SMB share.
+    """Advanced settings for SMB share.
 
     Attributes:
         processing_mode (ESMBShareServerProcessingMode | Unset): Processing mode for SMB share.
         direct_backup_failover_enabled (bool | Unset): If `true`, Veeam Backup & Replication will read data for backup
             directly from the file share when the snapshot is unavailable. Otherwise, the file backup job will fail.
-        storage_snapshot_path (str | Unset): Path in the `\\<server>\<snapshotfolder>\<snapshotname>` format to the
+        storage_snapshot_path (str | Unset): Path in the `\\\\<server>\\<snapshotfolder>\\<snapshotname>` format to the
             snapshot stored on the SMB file share.
     """
 
@@ -51,7 +51,7 @@ class SMBShareServerAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _processing_mode = d.pop("processingMode", UNSET)
         processing_mode: ESMBShareServerProcessingMode | Unset

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantOrgContactSortingProperty(str, Enum):
+class EEntraIdTenantOrgContactSortingProperty(StrEnum):
     COMPANYNAME = "companyName"
     DEPARTMENT = "department"
     DISPLAYNAME = "displayName"

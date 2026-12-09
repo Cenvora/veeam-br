@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.e_oracle_rman_archived_logs_action import EOracleRmanArchivedLogsA
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.application_backup_policy_object_model import ApplicationBackupPolicyObjectModel
-    from ..models.pluggable_databases_options_model import PluggableDatabasesOptionsModel
+    from ..models.application_backup_policy_object_model import (
+        ApplicationBackupPolicyObjectModel,
+    )
+    from ..models.pluggable_databases_options_model import (
+        PluggableDatabasesOptionsModel,
+    )
 
 
 T = TypeVar("T", bound="OracleRmanProcessingOptionsModel")
@@ -95,7 +99,9 @@ class OracleRmanProcessingOptionsModel:
         if archived_logs_action is not UNSET:
             field_dict["archivedLogsAction"] = archived_logs_action
         if archived_logs_backup_period_minutes is not UNSET:
-            field_dict["archivedLogsBackupPeriodMinutes"] = archived_logs_backup_period_minutes
+            field_dict["archivedLogsBackupPeriodMinutes"] = (
+                archived_logs_backup_period_minutes
+            )
         if parallel_channels_count is not UNSET:
             field_dict["parallelChannelsCount"] = parallel_channels_count
         if pluggable_databases is not UNSET:
@@ -104,9 +110,13 @@ class OracleRmanProcessingOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.application_backup_policy_object_model import ApplicationBackupPolicyObjectModel
-        from ..models.pluggable_databases_options_model import PluggableDatabasesOptionsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.application_backup_policy_object_model import (
+            ApplicationBackupPolicyObjectModel,
+        )
+        from ..models.pluggable_databases_options_model import (
+            PluggableDatabasesOptionsModel,
+        )
 
         d = dict(src_dict)
         object_ = ApplicationBackupPolicyObjectModel.from_dict(d.pop("object"))
@@ -132,7 +142,9 @@ class OracleRmanProcessingOptionsModel:
         else:
             archived_logs_action = EOracleRmanArchivedLogsAction(_archived_logs_action)
 
-        archived_logs_backup_period_minutes = d.pop("archivedLogsBackupPeriodMinutes", UNSET)
+        archived_logs_backup_period_minutes = d.pop(
+            "archivedLogsBackupPeriodMinutes", UNSET
+        )
 
         parallel_channels_count = d.pop("parallelChannelsCount", UNSET)
 
@@ -141,7 +153,9 @@ class OracleRmanProcessingOptionsModel:
         if isinstance(_pluggable_databases, Unset):
             pluggable_databases = UNSET
         else:
-            pluggable_databases = PluggableDatabasesOptionsModel.from_dict(_pluggable_databases)
+            pluggable_databases = PluggableDatabasesOptionsModel.from_dict(
+                _pluggable_databases
+            )
 
         oracle_rman_processing_options_model = cls(
             object_=object_,

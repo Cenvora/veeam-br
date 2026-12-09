@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPlatform9InventoryType(str, Enum):
+class EPlatform9InventoryType(StrEnum):
     CLUSTER = "Cluster"
     DATACENTER = "DataCenter"
     SUBCLUSTER = "SubCluster"

@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_object_restore_point_operation import EObjectRestorePointOperation
 from ..models.e_platform_type import EPlatformType
@@ -92,7 +91,7 @@ class ReplicaPointModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -102,14 +101,16 @@ class ReplicaPointModel:
 
         platform_id = UUID(d.pop("platformId"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         replica_id = UUID(d.pop("replicaId"))
 
         allowed_operations = []
         _allowed_operations = d.pop("allowedOperations")
         for allowed_operations_item_data in _allowed_operations:
-            allowed_operations_item = EObjectRestorePointOperation(allowed_operations_item_data)
+            allowed_operations_item = EObjectRestorePointOperation(
+                allowed_operations_item_data
+            )
 
             allowed_operations.append(allowed_operations_item)
 

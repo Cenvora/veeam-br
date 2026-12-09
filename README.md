@@ -62,7 +62,7 @@ This project is an independent, open source Python client for the Veeam Backup &
 
 ## How to support new API versions
 1. Download the OpenAPI schema into openapi_schemas
-2. Install the openapi-python-client package
+2. Install the openapi-python-client package (0.30.0 or newer, which generates httpx2 code)
 3. Run `python fix_openapi_yaml.py .\openapi_schemas\vbr_rest_{version}.json .\openapi_schemas\vbr_rest_{version}_fixed.json` 
 4. Run `openapi-python-client generate --path ".\openapi_schemas\vbr_rest_{version}_fixed.json" --output-path ".\veeam_br" --overwrite`
 5. Fix any warnings/errors
@@ -131,15 +131,15 @@ async with VeeamClient(host, username, password, api_version="1.3-rev1") as vc:
 
 #### Timeouts
 Every request times out after 30 seconds by default. Pass `timeout` as a number of seconds
-or an `httpx.Timeout` for finer control; `timeout=None` disables timeouts entirely:
+or an `httpx2.Timeout` for finer control; `timeout=None` disables timeouts entirely:
 
 ```python
-import httpx
+import httpx2
 
-vc = VeeamClient(..., timeout=httpx.Timeout(30.0, connect=5.0))
+vc = VeeamClient(..., timeout=httpx2.Timeout(30.0, connect=5.0))
 ```
 
-A timed-out request raises `httpx.TimeoutException`.
+A timed-out request raises `httpx2.TimeoutException`.
 
 #### Errors
 Authentication is handled for you: an expired token is refreshed (once, even when several
@@ -150,7 +150,7 @@ What reaches you is one of:
 | --- | --- | --- |
 | `veeam_br.exceptions.VeeamAuthenticationError` | The server refused the username/password. | Ask for new credentials. |
 | `veeam_br.exceptions.VeeamSessionError` | The server rejected the session mid-use. The session is dropped and the next call logs in again. The failed call is not retried. | Retry later; not a credentials problem. |
-| `httpx.HTTPError`, `OSError`, `TimeoutError` | The server could not be reached. Passed through unchanged. | Treat as transient. |
+| `httpx2.HTTPError`, `OSError`, `TimeoutError` | The server could not be reached. Passed through unchanged. | Treat as transient. |
 
 Both Veeam exceptions subclass `veeam_br.exceptions.VeeamError` and `PermissionError`, so
 code that catches `PermissionError` keeps working.

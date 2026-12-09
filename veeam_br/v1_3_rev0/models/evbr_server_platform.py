@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVBRServerPlatform(str, Enum):
+class EVBRServerPlatform(StrEnum):
     LINUX = "Linux"
     WINDOWS = "Windows"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -64,7 +64,7 @@ class ADObjectsProtectionGroupExclusionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ad_object_model import ADObjectModel
 
         d = dict(src_dict)
@@ -79,7 +79,9 @@ class ADObjectsProtectionGroupExclusionsModel:
         if _excluded_objects is not UNSET:
             excluded_objects = []
             for excluded_objects_item_data in _excluded_objects:
-                excluded_objects_item = ADObjectModel.from_dict(excluded_objects_item_data)
+                excluded_objects_item = ADObjectModel.from_dict(
+                    excluded_objects_item_data
+                )
 
                 excluded_objects.append(excluded_objects_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrSearchForResultOrderType(str, Enum):
+class EFlrSearchForResultOrderType(StrEnum):
     COMPARESTATE = "CompareState"
     CREATIONTIME = "CreationTime"
     EXTENSION = "Extension"

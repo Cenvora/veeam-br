@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskLogRecordStatus(str, Enum):
+class ETaskLogRecordStatus(StrEnum):
     FAILED = "Failed"
     NONE = "None"
     SUCCEEDED = "Succeeded"

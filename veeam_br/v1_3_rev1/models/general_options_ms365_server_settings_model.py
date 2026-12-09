@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_email_settings_server_type import EEmailSettingsServerType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.general_options_email_settings_model import GeneralOptionsEmailSettingsModel
+    from ..models.general_options_email_settings_model import (
+        GeneralOptionsEmailSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="GeneralOptionsMS365ServerSettingsModel")
@@ -70,8 +72,10 @@ class GeneralOptionsMS365ServerSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.general_options_email_settings_model import GeneralOptionsEmailSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.general_options_email_settings_model import (
+            GeneralOptionsEmailSettingsModel,
+        )
 
         d = dict(src_dict)
         notifications_enabled = d.pop("notificationsEnabled")

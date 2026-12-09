@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDDBoostEncryptionType(str, Enum):
+class EDDBoostEncryptionType(StrEnum):
     HIGH = "High"
     MEDIUM = "Medium"
 

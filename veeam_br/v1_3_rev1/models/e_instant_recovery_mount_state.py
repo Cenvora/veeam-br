@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstantRecoveryMountState(str, Enum):
+class EInstantRecoveryMountState(StrEnum):
     DISMOUNTING = "Dismounting"
     FAILED = "Failed"
     MOUNTED = "Mounted"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantRestoreSessionState(str, Enum):
+class EEntraIdTenantRestoreSessionState(StrEnum):
     CANCELED = "Canceled"
     FAILED = "Failed"
     NEVEREXECUTED = "NeverExecuted"

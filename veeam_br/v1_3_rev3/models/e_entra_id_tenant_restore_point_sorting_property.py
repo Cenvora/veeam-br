@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantRestorePointSortingProperty(str, Enum):
+class EEntraIdTenantRestorePointSortingProperty(StrEnum):
     CREATIONTIME = "CreationTime"
 
     def __str__(self) -> str:

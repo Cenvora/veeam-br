@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnixPackageFiltersOrderColumn(str, Enum):
+class EUnixPackageFiltersOrderColumn(StrEnum):
     NAME = "Name"
 
     def __str__(self) -> str:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -67,7 +67,7 @@ class BackupCopyIncludeObjectsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_object_model import BackupObjectModel
         from ..models.job_object_model import JobObjectModel
         from ..models.repository_object_model import RepositoryObjectModel
@@ -87,7 +87,9 @@ class BackupCopyIncludeObjectsModel:
         if _repositories is not UNSET:
             repositories = []
             for repositories_item_data in _repositories:
-                repositories_item = RepositoryObjectModel.from_dict(repositories_item_data)
+                repositories_item = RepositoryObjectModel.from_dict(
+                    repositories_item_data
+                )
 
                 repositories.append(repositories_item)
 

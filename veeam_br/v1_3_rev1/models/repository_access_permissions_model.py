@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_repository_access_type import ERepositoryAccessType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    from ..models.backup_storage_settings_encryption_model import (
+        BackupStorageSettingsEncryptionModel,
+    )
 
 
 T = TypeVar("T", bound="RepositoryAccessPermissionsModel")
@@ -58,8 +60,10 @@ class RepositoryAccessPermissionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_storage_settings_encryption_model import (
+            BackupStorageSettingsEncryptionModel,
+        )
 
         d = dict(src_dict)
         access_policy = ERepositoryAccessType(d.pop("accessPolicy"))
@@ -71,7 +75,9 @@ class RepositoryAccessPermissionsModel:
         if isinstance(_encryption_settings, Unset):
             encryption_settings = UNSET
         else:
-            encryption_settings = BackupStorageSettingsEncryptionModel.from_dict(_encryption_settings)
+            encryption_settings = BackupStorageSettingsEncryptionModel.from_dict(
+                _encryption_settings
+            )
 
         repository_access_permissions_model = cls(
             access_policy=access_policy,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOracleRmanBackupMode(str, Enum):
+class EOracleRmanBackupMode(StrEnum):
     CUMULATIVE = "Cumulative"
     DIFFERENTIAL = "Differential"
 

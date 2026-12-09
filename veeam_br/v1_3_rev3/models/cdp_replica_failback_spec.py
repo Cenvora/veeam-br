@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cdp_replica_failback_item_spec import CdpReplicaFailbackItemSpec
-    from ..models.replica_failback_general_settings_spec import ReplicaFailbackGeneralSettingsSpec
+    from ..models.replica_failback_general_settings_spec import (
+        ReplicaFailbackGeneralSettingsSpec,
+    )
 
 
 T = TypeVar("T", bound="CdpReplicaFailbackSpec")
@@ -33,7 +35,9 @@ class CdpReplicaFailbackSpec:
     def to_dict(self) -> dict[str, Any]:
         cdp_replica_failback_items = []
         for cdp_replica_failback_items_item_data in self.cdp_replica_failback_items:
-            cdp_replica_failback_items_item = cdp_replica_failback_items_item_data.to_dict()
+            cdp_replica_failback_items_item = (
+                cdp_replica_failback_items_item_data.to_dict()
+            )
             cdp_replica_failback_items.append(cdp_replica_failback_items_item)
 
         general_settings: dict[str, Any] | Unset = UNSET
@@ -53,15 +57,19 @@ class CdpReplicaFailbackSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cdp_replica_failback_item_spec import CdpReplicaFailbackItemSpec
-        from ..models.replica_failback_general_settings_spec import ReplicaFailbackGeneralSettingsSpec
+        from ..models.replica_failback_general_settings_spec import (
+            ReplicaFailbackGeneralSettingsSpec,
+        )
 
         d = dict(src_dict)
         cdp_replica_failback_items = []
         _cdp_replica_failback_items = d.pop("cdpReplicaFailbackItems")
         for cdp_replica_failback_items_item_data in _cdp_replica_failback_items:
-            cdp_replica_failback_items_item = CdpReplicaFailbackItemSpec.from_dict(cdp_replica_failback_items_item_data)
+            cdp_replica_failback_items_item = CdpReplicaFailbackItemSpec.from_dict(
+                cdp_replica_failback_items_item_data
+            )
 
             cdp_replica_failback_items.append(cdp_replica_failback_items_item)
 
@@ -70,7 +78,9 @@ class CdpReplicaFailbackSpec:
         if isinstance(_general_settings, Unset):
             general_settings = UNSET
         else:
-            general_settings = ReplicaFailbackGeneralSettingsSpec.from_dict(_general_settings)
+            general_settings = ReplicaFailbackGeneralSettingsSpec.from_dict(
+                _general_settings
+            )
 
         cdp_replica_failback_spec = cls(
             cdp_replica_failback_items=cdp_replica_failback_items,

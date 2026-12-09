@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataRetentionPolicyType(str, Enum):
+class EUnstructuredDataRetentionPolicyType(StrEnum):
     DAYS = "Days"
     MONTHS = "Months"
 

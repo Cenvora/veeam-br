@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHostComponentType(str, Enum):
+class EHostComponentType(StrEnum):
     AGENT = "Agent"
     AGENTSHAREDMGMTOBJECTS = "AgentSharedMgmtObjects"
     AGENTSQLLOCALDB = "AgentSqlLocalDB"

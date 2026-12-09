@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPostBackupAction(str, Enum):
+class EPostBackupAction(StrEnum):
     HIBERNATE = "Hibernate"
     KEEPRUNNING = "KeepRunning"
     SHUTDOWN = "Shutdown"

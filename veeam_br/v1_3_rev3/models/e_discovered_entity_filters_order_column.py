@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiscoveredEntityFiltersOrderColumn(str, Enum):
+class EDiscoveredEntityFiltersOrderColumn(StrEnum):
     AGENTSTATUS = "AgentStatus"
     DRIVERSTATUS = "DriverStatus"
     NAME = "Name"

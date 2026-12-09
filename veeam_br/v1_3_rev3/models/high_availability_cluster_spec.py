@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -84,12 +84,14 @@ class HighAvailabilityClusterSpec:
         if primary_node_external_endpoint is not UNSET:
             field_dict["primaryNodeExternalEndpoint"] = primary_node_external_endpoint
         if secondary_node_external_endpoint is not UNSET:
-            field_dict["secondaryNodeExternalEndpoint"] = secondary_node_external_endpoint
+            field_dict["secondaryNodeExternalEndpoint"] = (
+                secondary_node_external_endpoint
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ha_certificate_upload_spec import HaCertificateUploadSpec
 
         d = dict(src_dict)

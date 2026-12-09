@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupFilesFiltersOrderColumn(str, Enum):
+class EBackupFilesFiltersOrderColumn(StrEnum):
     BACKUPSIZE = "BackupSize"
     COMPRESSRATIO = "CompressRatio"
     CREATIONTIME = "CreationTime"

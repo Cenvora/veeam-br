@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -60,14 +60,16 @@ class UnstructuredDataColdStorageRetrievalSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _cold_storage_retrieval_mode = d.pop("coldStorageRetrievalMode", UNSET)
         cold_storage_retrieval_mode: EColdStorageRetrievalMode | Unset
         if isinstance(_cold_storage_retrieval_mode, Unset):
             cold_storage_retrieval_mode = UNSET
         else:
-            cold_storage_retrieval_mode = EColdStorageRetrievalMode(_cold_storage_retrieval_mode)
+            cold_storage_retrieval_mode = EColdStorageRetrievalMode(
+                _cold_storage_retrieval_mode
+            )
 
         availability_period_days = d.pop("availabilityPeriodDays", UNSET)
 

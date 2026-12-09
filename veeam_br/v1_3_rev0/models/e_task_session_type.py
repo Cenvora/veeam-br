@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskSessionType(str, Enum):
+class ETaskSessionType(StrEnum):
     ANTIVIRUS = "Antivirus"
     BACKUP = "Backup"
     REPLICA = "Replica"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiskInfoType(str, Enum):
+class EDiskInfoType(StrEnum):
     ENDPOINT = "EndPoint"
     HV = "Hv"
     HVRAWDISKFILE = "HvRawDiskFile"

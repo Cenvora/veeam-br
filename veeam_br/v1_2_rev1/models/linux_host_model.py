@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -93,7 +93,7 @@ class LinuxHostModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_credentials_spec import LinuxCredentialsSpec
         from ..models.linux_host_ssh_settings_model import LinuxHostSSHSettingsModel
 
@@ -108,7 +108,9 @@ class LinuxHostModel:
 
         status = EManagedServersStatus(d.pop("status"))
 
-        credentials_storage_type = ECredentialsStorageType(d.pop("credentialsStorageType"))
+        credentials_storage_type = ECredentialsStorageType(
+            d.pop("credentialsStorageType")
+        )
 
         _credentials_id = d.pop("credentialsId", UNSET)
         credentials_id: UUID | Unset
@@ -122,7 +124,9 @@ class LinuxHostModel:
         if isinstance(_single_use_credentials, Unset):
             single_use_credentials = UNSET
         else:
-            single_use_credentials = LinuxCredentialsSpec.from_dict(_single_use_credentials)
+            single_use_credentials = LinuxCredentialsSpec.from_dict(
+                _single_use_credentials
+            )
 
         _ssh_settings = d.pop("sshSettings", UNSET)
         ssh_settings: LinuxHostSSHSettingsModel | Unset

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -57,8 +56,10 @@ class TenantReservationResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_load_calculator_response import TenantLoadCalculatorResponse
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_load_calculator_response import (
+            TenantLoadCalculatorResponse,
+        )
 
         d = dict(src_dict)
         azure_tenant_id = d.pop("azureTenantId")
@@ -68,14 +69,16 @@ class TenantReservationResponse:
         if isinstance(_expiration, Unset):
             expiration = UNSET
         else:
-            expiration = isoparse(_expiration)
+            expiration = datetime.datetime.fromisoformat(_expiration)
 
         _calculated_consumption = d.pop("calculatedConsumption", UNSET)
         calculated_consumption: TenantLoadCalculatorResponse | Unset
         if isinstance(_calculated_consumption, Unset):
             calculated_consumption = UNSET
         else:
-            calculated_consumption = TenantLoadCalculatorResponse.from_dict(_calculated_consumption)
+            calculated_consumption = TenantLoadCalculatorResponse.from_dict(
+                _calculated_consumption
+            )
 
         tenant_reservation_response = cls(
             azure_tenant_id=azure_tenant_id,

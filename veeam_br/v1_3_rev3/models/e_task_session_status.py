@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskSessionStatus(str, Enum):
+class ETaskSessionStatus(StrEnum):
     FAILED = "Failed"
     INPROGRESS = "InProgress"
     PENDING = "Pending"

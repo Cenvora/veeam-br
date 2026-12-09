@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpComponentStatus(str, Enum):
+class ECdpComponentStatus(StrEnum):
     EXCLUDED = "Excluded"
     FAILED = "Failed"
     INSTALLED = "Installed"

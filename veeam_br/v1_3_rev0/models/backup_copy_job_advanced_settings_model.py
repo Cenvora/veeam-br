@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,10 +9,16 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_copy_job_notification_settings_model import BackupCopyJobNotificationSettingsModel
+    from ..models.backup_copy_job_notification_settings_model import (
+        BackupCopyJobNotificationSettingsModel,
+    )
     from ..models.backup_copy_job_rpo_monitor_model import BackupCopyJobRPOMonitorModel
-    from ..models.backup_copy_job_storage_settings_model import BackupCopyJobStorageSettingsModel
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
+    from ..models.backup_copy_job_storage_settings_model import (
+        BackupCopyJobStorageSettingsModel,
+    )
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
     from ..models.full_backup_maintenance_model import FullBackupMaintenanceModel
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
 
@@ -94,11 +100,19 @@ class BackupCopyJobAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_copy_job_notification_settings_model import BackupCopyJobNotificationSettingsModel
-        from ..models.backup_copy_job_rpo_monitor_model import BackupCopyJobRPOMonitorModel
-        from ..models.backup_copy_job_storage_settings_model import BackupCopyJobStorageSettingsModel
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_copy_job_notification_settings_model import (
+            BackupCopyJobNotificationSettingsModel,
+        )
+        from ..models.backup_copy_job_rpo_monitor_model import (
+            BackupCopyJobRPOMonitorModel,
+        )
+        from ..models.backup_copy_job_storage_settings_model import (
+            BackupCopyJobStorageSettingsModel,
+        )
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
         from ..models.full_backup_maintenance_model import FullBackupMaintenanceModel
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
 
@@ -115,7 +129,9 @@ class BackupCopyJobAdvancedSettingsModel:
         if isinstance(_full_backup_maintenance, Unset):
             full_backup_maintenance = UNSET
         else:
-            full_backup_maintenance = FullBackupMaintenanceModel.from_dict(_full_backup_maintenance)
+            full_backup_maintenance = FullBackupMaintenanceModel.from_dict(
+                _full_backup_maintenance
+            )
 
         _storage_data = d.pop("storageData", UNSET)
         storage_data: BackupCopyJobStorageSettingsModel | Unset
@@ -136,7 +152,9 @@ class BackupCopyJobAdvancedSettingsModel:
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = BackupCopyJobNotificationSettingsModel.from_dict(_notifications)
+            notifications = BackupCopyJobNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         _scripts = d.pop("scripts", UNSET)
         scripts: JobScriptsSettingsModel | Unset

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_instant_recovery_mount_state import EInstantRecoveryMountState
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.vmware_fcd_instant_recovery_disk_info import VmwareFcdInstantRecoveryDiskInfo
+    from ..models.vmware_fcd_instant_recovery_disk_info import (
+        VmwareFcdInstantRecoveryDiskInfo,
+    )
     from ..models.vmware_fcd_instant_recovery_spec import VmwareFcdInstantRecoverySpec
 
 
@@ -77,9 +79,13 @@ class VmwareFcdInstantRecoveryMount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vmware_fcd_instant_recovery_disk_info import VmwareFcdInstantRecoveryDiskInfo
-        from ..models.vmware_fcd_instant_recovery_spec import VmwareFcdInstantRecoverySpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vmware_fcd_instant_recovery_disk_info import (
+            VmwareFcdInstantRecoveryDiskInfo,
+        )
+        from ..models.vmware_fcd_instant_recovery_spec import (
+            VmwareFcdInstantRecoverySpec,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -97,7 +103,9 @@ class VmwareFcdInstantRecoveryMount:
         if _mounted_disks is not UNSET:
             mounted_disks = []
             for mounted_disks_item_data in _mounted_disks:
-                mounted_disks_item = VmwareFcdInstantRecoveryDiskInfo.from_dict(mounted_disks_item_data)
+                mounted_disks_item = VmwareFcdInstantRecoveryDiskInfo.from_dict(
+                    mounted_disks_item_data
+                )
 
                 mounted_disks.append(mounted_disks_item)
 

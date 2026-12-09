@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_job_status import EJobStatus
 from ..models.e_job_type import EJobType
@@ -115,7 +114,7 @@ class JobStateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -138,14 +137,14 @@ class JobStateModel:
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
-            last_run = isoparse(_last_run)
+            last_run = datetime.datetime.fromisoformat(_last_run)
 
         _next_run = d.pop("nextRun", UNSET)
         next_run: datetime.datetime | Unset
         if isinstance(_next_run, Unset):
             next_run = UNSET
         else:
-            next_run = isoparse(_next_run)
+            next_run = datetime.datetime.fromisoformat(_next_run)
 
         _repository_id = d.pop("repositoryId", UNSET)
         repository_id: UUID | Unset

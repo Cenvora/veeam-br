@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EScaleComputingInventoryType(str, Enum):
+class EScaleComputingInventoryType(StrEnum):
     CLUSTER = "Cluster"
     VIRTUALMACHINE = "VirtualMachine"
     VIRTUALMACHINETAG = "VirtualMachineTag"

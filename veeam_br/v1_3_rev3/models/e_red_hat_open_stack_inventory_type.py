@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERedHatOpenStackInventoryType(str, Enum):
+class ERedHatOpenStackInventoryType(StrEnum):
     AVAILABILITYZONE = "AvailabilityZone"
     DOMAIN = "Domain"
     FLAVOR = "Flavor"

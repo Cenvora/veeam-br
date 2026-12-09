@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryExtentStatusType(str, Enum):
+class ERepositoryExtentStatusType(StrEnum):
     EVACUATE = "Evacuate"
     MAINTENANCE = "Maintenance"
     NORMAL = "Normal"

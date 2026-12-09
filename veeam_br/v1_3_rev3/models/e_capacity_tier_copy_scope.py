@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECapacityTierCopyScope(str, Enum):
+class ECapacityTierCopyScope(StrEnum):
     ALL = "All"
     LATEST = "Latest"
 

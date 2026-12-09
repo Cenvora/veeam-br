@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIDTenantCreationMode(str, Enum):
+class EEntraIDTenantCreationMode(StrEnum):
     EXISTINGACCOUNT = "existingAccount"
     NEWACCOUNT = "newAccount"
 

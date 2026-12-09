@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESoftwareApplianceEventSeverity(str, Enum):
+class ESoftwareApplianceEventSeverity(StrEnum):
     INFO = "Info"
     WARNING = "Warning"
 

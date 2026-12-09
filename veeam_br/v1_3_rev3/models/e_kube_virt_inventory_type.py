@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EKubeVirtInventoryType(str, Enum):
+class EKubeVirtInventoryType(StrEnum):
     CLUSTER = "Cluster"
     LABEL = "Label"
     NAMESPACE = "Namespace"

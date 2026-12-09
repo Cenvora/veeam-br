@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_suspicious_activity_events_filters_order_column import ESuspiciousActivityEventsFiltersOrderColumn
+from ..models.e_suspicious_activity_events_filters_order_column import (
+    ESuspiciousActivityEventsFiltersOrderColumn,
+)
 from ..models.e_suspicious_activity_severity import ESuspiciousActivitySeverity
 from ..models.e_suspicious_activity_source_type import ESuspiciousActivitySourceType
 from ..models.e_suspicious_activity_state import ESuspiciousActivityState
@@ -80,19 +81,27 @@ class SuspiciousActivityEventsFilters:
 
         detected_after_time_utc_filter: str | Unset = UNSET
         if not isinstance(self.detected_after_time_utc_filter, Unset):
-            detected_after_time_utc_filter = self.detected_after_time_utc_filter.isoformat()
+            detected_after_time_utc_filter = (
+                self.detected_after_time_utc_filter.isoformat()
+            )
 
         detected_before_time_utc_filter: str | Unset = UNSET
         if not isinstance(self.detected_before_time_utc_filter, Unset):
-            detected_before_time_utc_filter = self.detected_before_time_utc_filter.isoformat()
+            detected_before_time_utc_filter = (
+                self.detected_before_time_utc_filter.isoformat()
+            )
 
         created_after_time_utc_filter: str | Unset = UNSET
         if not isinstance(self.created_after_time_utc_filter, Unset):
-            created_after_time_utc_filter = self.created_after_time_utc_filter.isoformat()
+            created_after_time_utc_filter = (
+                self.created_after_time_utc_filter.isoformat()
+            )
 
         created_before_time_utc_filter: str | Unset = UNSET
         if not isinstance(self.created_before_time_utc_filter, Unset):
-            created_before_time_utc_filter = self.created_before_time_utc_filter.isoformat()
+            created_before_time_utc_filter = (
+                self.created_before_time_utc_filter.isoformat()
+            )
 
         backup_object_id_filter: str | Unset = UNSET
         if not isinstance(self.backup_object_id_filter, Unset):
@@ -164,7 +173,7 @@ class SuspiciousActivityEventsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -193,28 +202,36 @@ class SuspiciousActivityEventsFilters:
         if isinstance(_detected_after_time_utc_filter, Unset):
             detected_after_time_utc_filter = UNSET
         else:
-            detected_after_time_utc_filter = isoparse(_detected_after_time_utc_filter)
+            detected_after_time_utc_filter = datetime.datetime.fromisoformat(
+                _detected_after_time_utc_filter
+            )
 
         _detected_before_time_utc_filter = d.pop("detectedBeforeTimeUtcFilter", UNSET)
         detected_before_time_utc_filter: datetime.datetime | Unset
         if isinstance(_detected_before_time_utc_filter, Unset):
             detected_before_time_utc_filter = UNSET
         else:
-            detected_before_time_utc_filter = isoparse(_detected_before_time_utc_filter)
+            detected_before_time_utc_filter = datetime.datetime.fromisoformat(
+                _detected_before_time_utc_filter
+            )
 
         _created_after_time_utc_filter = d.pop("createdAfterTimeUtcFilter", UNSET)
         created_after_time_utc_filter: datetime.datetime | Unset
         if isinstance(_created_after_time_utc_filter, Unset):
             created_after_time_utc_filter = UNSET
         else:
-            created_after_time_utc_filter = isoparse(_created_after_time_utc_filter)
+            created_after_time_utc_filter = datetime.datetime.fromisoformat(
+                _created_after_time_utc_filter
+            )
 
         _created_before_time_utc_filter = d.pop("createdBeforeTimeUtcFilter", UNSET)
         created_before_time_utc_filter: datetime.datetime | Unset
         if isinstance(_created_before_time_utc_filter, Unset):
             created_before_time_utc_filter = UNSET
         else:
-            created_before_time_utc_filter = isoparse(_created_before_time_utc_filter)
+            created_before_time_utc_filter = datetime.datetime.fromisoformat(
+                _created_before_time_utc_filter
+            )
 
         _backup_object_id_filter = d.pop("backupObjectIdFilter", UNSET)
         backup_object_id_filter: UUID | Unset
@@ -237,7 +254,9 @@ class SuspiciousActivityEventsFilters:
         if _source_filter is not UNSET:
             source_filter = []
             for source_filter_item_data in _source_filter:
-                source_filter_item = ESuspiciousActivitySourceType(source_filter_item_data)
+                source_filter_item = ESuspiciousActivitySourceType(
+                    source_filter_item_data
+                )
 
                 source_filter.append(source_filter_item)
 
@@ -246,7 +265,9 @@ class SuspiciousActivityEventsFilters:
         if _severity_filter is not UNSET:
             severity_filter = []
             for severity_filter_item_data in _severity_filter:
-                severity_filter_item = ESuspiciousActivitySeverity(severity_filter_item_data)
+                severity_filter_item = ESuspiciousActivitySeverity(
+                    severity_filter_item_data
+                )
 
                 severity_filter.append(severity_filter_item)
 

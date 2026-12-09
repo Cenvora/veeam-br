@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -96,7 +96,9 @@ class StorageHostViBackupOptionsModel:
                 excluded_volumes_item = excluded_volumes_item_data.to_dict()
                 excluded_volumes.append(excluded_volumes_item)
 
-        create_nfs_export_rules_automatically = self.create_nfs_export_rules_automatically
+        create_nfs_export_rules_automatically = (
+            self.create_nfs_export_rules_automatically
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -114,12 +116,14 @@ class StorageHostViBackupOptionsModel:
         if excluded_volumes is not UNSET:
             field_dict["excludedVolumes"] = excluded_volumes
         if create_nfs_export_rules_automatically is not UNSET:
-            field_dict["createNfsExportRulesAutomatically"] = create_nfs_export_rules_automatically
+            field_dict["createNfsExportRulesAutomatically"] = (
+                create_nfs_export_rules_automatically
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.storage_mount_server_model import StorageMountServerModel
         from ..models.storage_volume_filter_entry import StorageVolumeFilterEntry
 
@@ -138,7 +142,9 @@ class StorageHostViBackupOptionsModel:
         if _mount_servers is not UNSET:
             mount_servers = []
             for mount_servers_item_data in _mount_servers:
-                mount_servers_item = StorageMountServerModel.from_dict(mount_servers_item_data)
+                mount_servers_item = StorageMountServerModel.from_dict(
+                    mount_servers_item_data
+                )
 
                 mount_servers.append(mount_servers_item)
 
@@ -163,7 +169,9 @@ class StorageHostViBackupOptionsModel:
         if _included_volumes is not UNSET:
             included_volumes = []
             for included_volumes_item_data in _included_volumes:
-                included_volumes_item = StorageVolumeFilterEntry.from_dict(included_volumes_item_data)
+                included_volumes_item = StorageVolumeFilterEntry.from_dict(
+                    included_volumes_item_data
+                )
 
                 included_volumes.append(included_volumes_item)
 
@@ -172,11 +180,15 @@ class StorageHostViBackupOptionsModel:
         if _excluded_volumes is not UNSET:
             excluded_volumes = []
             for excluded_volumes_item_data in _excluded_volumes:
-                excluded_volumes_item = StorageVolumeFilterEntry.from_dict(excluded_volumes_item_data)
+                excluded_volumes_item = StorageVolumeFilterEntry.from_dict(
+                    excluded_volumes_item_data
+                )
 
                 excluded_volumes.append(excluded_volumes_item)
 
-        create_nfs_export_rules_automatically = d.pop("createNfsExportRulesAutomatically", UNSET)
+        create_nfs_export_rules_automatically = d.pop(
+            "createNfsExportRulesAutomatically", UNSET
+        )
 
         storage_host_vi_backup_options_model = cls(
             protocols=protocols,

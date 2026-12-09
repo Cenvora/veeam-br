@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,9 +11,13 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.google_cloud_storage_account_model import GoogleCloudStorageAccountModel
+    from ..models.google_cloud_storage_account_model import (
+        GoogleCloudStorageAccountModel,
+    )
     from ..models.google_cloud_storage_bucket_model import GoogleCloudStorageBucketModel
-    from ..models.google_cloud_storage_proxy_appliance_model import GoogleCloudStorageProxyApplianceModel
+    from ..models.google_cloud_storage_proxy_appliance_model import (
+        GoogleCloudStorageProxyApplianceModel,
+    )
     from ..models.mount_servers_settings_model import MountServersSettingsModel
 
 
@@ -111,10 +115,16 @@ class GoogleCloudStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.google_cloud_storage_account_model import GoogleCloudStorageAccountModel
-        from ..models.google_cloud_storage_bucket_model import GoogleCloudStorageBucketModel
-        from ..models.google_cloud_storage_proxy_appliance_model import GoogleCloudStorageProxyApplianceModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.google_cloud_storage_account_model import (
+            GoogleCloudStorageAccountModel,
+        )
+        from ..models.google_cloud_storage_bucket_model import (
+            GoogleCloudStorageBucketModel,
+        )
+        from ..models.google_cloud_storage_proxy_appliance_model import (
+            GoogleCloudStorageProxyApplianceModel,
+        )
         from ..models.mount_servers_settings_model import MountServersSettingsModel
 
         d = dict(src_dict)
@@ -150,7 +160,9 @@ class GoogleCloudStorageModel:
         if isinstance(_proxy_appliance, Unset):
             proxy_appliance = UNSET
         else:
-            proxy_appliance = GoogleCloudStorageProxyApplianceModel.from_dict(_proxy_appliance)
+            proxy_appliance = GoogleCloudStorageProxyApplianceModel.from_dict(
+                _proxy_appliance
+            )
 
         google_cloud_storage_model = cls(
             id=id,

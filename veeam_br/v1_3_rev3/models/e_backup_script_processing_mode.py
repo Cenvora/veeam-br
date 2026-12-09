@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupScriptProcessingMode(str, Enum):
+class EBackupScriptProcessingMode(StrEnum):
     DISABLEEXEC = "DisableExec"
     IGNOREEXECFAILURES = "IgnoreExecFailures"
     REQUIRESUCCESS = "RequireSuccess"

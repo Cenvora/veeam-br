@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESpeedUnit(str, Enum):
+class ESpeedUnit(StrEnum):
     KBYTEPERSEC = "KbytePerSec"
     MBITPERSPEC = "MbitPerSpec"
     MBYTEPERSEC = "MbytePerSec"

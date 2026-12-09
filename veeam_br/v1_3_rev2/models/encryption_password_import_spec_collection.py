@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -43,8 +43,10 @@ class EncryptionPasswordImportSpecCollection:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.encryption_password_import_spec import EncryptionPasswordImportSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.encryption_password_import_spec import (
+            EncryptionPasswordImportSpec,
+        )
 
         d = dict(src_dict)
         _encryption_passwords = d.pop("encryptionPasswords", UNSET)
@@ -52,7 +54,9 @@ class EncryptionPasswordImportSpecCollection:
         if _encryption_passwords is not UNSET:
             encryption_passwords = []
             for encryption_passwords_item_data in _encryption_passwords:
-                encryption_passwords_item = EncryptionPasswordImportSpec.from_dict(encryption_passwords_item_data)
+                encryption_passwords_item = EncryptionPasswordImportSpec.from_dict(
+                    encryption_passwords_item_data
+                )
 
                 encryption_passwords.append(encryption_passwords_item)
 

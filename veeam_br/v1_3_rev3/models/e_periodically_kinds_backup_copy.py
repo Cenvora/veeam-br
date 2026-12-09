@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPeriodicallyKindsBackupCopy(str, Enum):
+class EPeriodicallyKindsBackupCopy(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGlobalVMExclusionsFiltersOrderColumn(str, Enum):
+class EGlobalVMExclusionsFiltersOrderColumn(StrEnum):
     NAME = "Name"
     NOTE = "Note"
 

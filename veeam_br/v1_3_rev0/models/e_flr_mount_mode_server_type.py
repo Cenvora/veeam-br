@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrMountModeServerType(str, Enum):
+class EFlrMountModeServerType(StrEnum):
     HELPERAPPLIANCE = "HelperAppliance"
     HELPERHOST = "HelperHost"
     MOUNTSERVER = "MountServer"

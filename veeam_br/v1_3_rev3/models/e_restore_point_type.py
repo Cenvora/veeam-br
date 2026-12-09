@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERestorePointType(str, Enum):
+class ERestorePointType(StrEnum):
     CDP = "Cdp"
     DIFFERENT = "Different"
     FULL = "Full"

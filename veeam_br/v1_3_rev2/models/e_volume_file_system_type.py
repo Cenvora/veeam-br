@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVolumeFileSystemType(str, Enum):
+class EVolumeFileSystemType(StrEnum):
     CDFS = "CDFS"
     EXFAT = "exFAT"
     FAT = "FAT"

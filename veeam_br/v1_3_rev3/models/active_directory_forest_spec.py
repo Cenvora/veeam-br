@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,11 +10,21 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_catch_all_jobs_spec import ActiveDirectoryForestCatchAllJobsSpec
-    from ..models.active_directory_forest_dc_mapping_spec import ActiveDirectoryForestDcMappingSpec
-    from ..models.active_directory_forest_schedule_spec import ActiveDirectoryForestScheduleSpec
-    from ..models.active_directory_forest_sla_monitoring_spec import ActiveDirectoryForestSlaMonitoringSpec
-    from ..models.active_directory_forest_sla_requirements_spec import ActiveDirectoryForestSlaRequirementsSpec
+    from ..models.active_directory_forest_catch_all_jobs_spec import (
+        ActiveDirectoryForestCatchAllJobsSpec,
+    )
+    from ..models.active_directory_forest_dc_mapping_spec import (
+        ActiveDirectoryForestDcMappingSpec,
+    )
+    from ..models.active_directory_forest_schedule_spec import (
+        ActiveDirectoryForestScheduleSpec,
+    )
+    from ..models.active_directory_forest_sla_monitoring_spec import (
+        ActiveDirectoryForestSlaMonitoringSpec,
+    )
+    from ..models.active_directory_forest_sla_requirements_spec import (
+        ActiveDirectoryForestSlaRequirementsSpec,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestSpec")
@@ -118,12 +128,22 @@ class ActiveDirectoryForestSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_catch_all_jobs_spec import ActiveDirectoryForestCatchAllJobsSpec
-        from ..models.active_directory_forest_dc_mapping_spec import ActiveDirectoryForestDcMappingSpec
-        from ..models.active_directory_forest_schedule_spec import ActiveDirectoryForestScheduleSpec
-        from ..models.active_directory_forest_sla_monitoring_spec import ActiveDirectoryForestSlaMonitoringSpec
-        from ..models.active_directory_forest_sla_requirements_spec import ActiveDirectoryForestSlaRequirementsSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_catch_all_jobs_spec import (
+            ActiveDirectoryForestCatchAllJobsSpec,
+        )
+        from ..models.active_directory_forest_dc_mapping_spec import (
+            ActiveDirectoryForestDcMappingSpec,
+        )
+        from ..models.active_directory_forest_schedule_spec import (
+            ActiveDirectoryForestScheduleSpec,
+        )
+        from ..models.active_directory_forest_sla_monitoring_spec import (
+            ActiveDirectoryForestSlaMonitoringSpec,
+        )
+        from ..models.active_directory_forest_sla_requirements_spec import (
+            ActiveDirectoryForestSlaRequirementsSpec,
+        )
 
         d = dict(src_dict)
         root_domain_fqdn = d.pop("rootDomainFqdn")
@@ -132,9 +152,13 @@ class ActiveDirectoryForestSpec:
 
         root_domain_ad_id = UUID(d.pop("rootDomainAdId"))
 
-        sla_monitoring = ActiveDirectoryForestSlaMonitoringSpec.from_dict(d.pop("slaMonitoring"))
+        sla_monitoring = ActiveDirectoryForestSlaMonitoringSpec.from_dict(
+            d.pop("slaMonitoring")
+        )
 
-        sla_requirements = ActiveDirectoryForestSlaRequirementsSpec.from_dict(d.pop("slaRequirements"))
+        sla_requirements = ActiveDirectoryForestSlaRequirementsSpec.from_dict(
+            d.pop("slaRequirements")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -143,7 +167,9 @@ class ActiveDirectoryForestSpec:
         if _domain_controllers is not UNSET:
             domain_controllers = []
             for domain_controllers_item_data in _domain_controllers:
-                domain_controllers_item = ActiveDirectoryForestDcMappingSpec.from_dict(domain_controllers_item_data)
+                domain_controllers_item = ActiveDirectoryForestDcMappingSpec.from_dict(
+                    domain_controllers_item_data
+                )
 
                 domain_controllers.append(domain_controllers_item)
 
@@ -152,7 +178,9 @@ class ActiveDirectoryForestSpec:
         if isinstance(_catch_all_jobs, Unset):
             catch_all_jobs = UNSET
         else:
-            catch_all_jobs = ActiveDirectoryForestCatchAllJobsSpec.from_dict(_catch_all_jobs)
+            catch_all_jobs = ActiveDirectoryForestCatchAllJobsSpec.from_dict(
+                _catch_all_jobs
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: ActiveDirectoryForestScheduleSpec | Unset

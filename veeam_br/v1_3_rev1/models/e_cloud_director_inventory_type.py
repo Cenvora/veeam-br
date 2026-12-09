@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudDirectorInventoryType(str, Enum):
+class ECloudDirectorInventoryType(StrEnum):
     CLOUDDIRECTORSERVER = "CloudDirectorServer"
     DATASTORE = "Datastore"
     NETWORK = "Network"

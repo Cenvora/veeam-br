@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EResourceTagEntityType(str, Enum):
+class EResourceTagEntityType(StrEnum):
     BACKUP = "Backup"
     BACKUPREPOSITORY = "BackupRepository"
     CREDENTIALS = "Credentials"

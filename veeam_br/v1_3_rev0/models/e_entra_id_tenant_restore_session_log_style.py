@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantRestoreSessionLogStyle(str, Enum):
+class EEntraIdTenantRestoreSessionLogStyle(StrEnum):
     BOLD = "Bold"
     GRAY = "Gray"
     NONE = "None"

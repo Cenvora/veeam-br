@@ -1,12 +1,14 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error import Error
-from ...models.general_options_host_authentication_import_model import GeneralOptionsHostAuthenticationImportModel
+from ...models.general_options_host_authentication_import_model import (
+    GeneralOptionsHostAuthenticationImportModel,
+)
 from ...models.general_options_host_authentication_import_result_model import (
     GeneralOptionsHostAuthenticationImportResultModel,
 )
@@ -35,10 +37,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | GeneralOptionsHostAuthenticationImportResultModel | None:
     if response.status_code == 200:
-        response_200 = GeneralOptionsHostAuthenticationImportResultModel.from_dict(response.json())
+        response_200 = GeneralOptionsHostAuthenticationImportResultModel.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -74,7 +78,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | GeneralOptionsHostAuthenticationImportResultModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -103,7 +107,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GeneralOptionsHostAuthenticationImportResultModel]
@@ -140,7 +144,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GeneralOptionsHostAuthenticationImportResultModel
@@ -172,7 +176,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GeneralOptionsHostAuthenticationImportResultModel]
@@ -207,7 +211,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GeneralOptionsHostAuthenticationImportResultModel

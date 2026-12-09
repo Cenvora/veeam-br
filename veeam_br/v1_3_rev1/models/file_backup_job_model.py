@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,7 +13,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.backup_schedule_model import BackupScheduleModel
     from ..models.file_backup_job_object_model import FileBackupJobObjectModel
-    from ..models.file_backup_job_primary_repository_model import FileBackupJobPrimaryRepositoryModel
+    from ..models.file_backup_job_primary_repository_model import (
+        FileBackupJobPrimaryRepositoryModel,
+    )
     from ..models.unstructured_data_backup_job_archive_repository_model import (
         UnstructuredDataBackupJobArchiveRepositoryModel,
     )
@@ -112,10 +114,12 @@ class FileBackupJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_schedule_model import BackupScheduleModel
         from ..models.file_backup_job_object_model import FileBackupJobObjectModel
-        from ..models.file_backup_job_primary_repository_model import FileBackupJobPrimaryRepositoryModel
+        from ..models.file_backup_job_primary_repository_model import (
+            FileBackupJobPrimaryRepositoryModel,
+        )
         from ..models.unstructured_data_backup_job_archive_repository_model import (
             UnstructuredDataBackupJobArchiveRepositoryModel,
         )
@@ -147,14 +151,20 @@ class FileBackupJobModel:
         if isinstance(_backup_repository, Unset):
             backup_repository = UNSET
         else:
-            backup_repository = FileBackupJobPrimaryRepositoryModel.from_dict(_backup_repository)
+            backup_repository = FileBackupJobPrimaryRepositoryModel.from_dict(
+                _backup_repository
+            )
 
         _archive_repository = d.pop("archiveRepository", UNSET)
         archive_repository: UnstructuredDataBackupJobArchiveRepositoryModel | Unset
         if isinstance(_archive_repository, Unset):
             archive_repository = UNSET
         else:
-            archive_repository = UnstructuredDataBackupJobArchiveRepositoryModel.from_dict(_archive_repository)
+            archive_repository = (
+                UnstructuredDataBackupJobArchiveRepositoryModel.from_dict(
+                    _archive_repository
+                )
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupScheduleModel | Unset

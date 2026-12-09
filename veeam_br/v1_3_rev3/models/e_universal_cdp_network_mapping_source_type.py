@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUniversalCdpNetworkMappingSourceType(str, Enum):
+class EUniversalCdpNetworkMappingSourceType(StrEnum):
     DISCOVEREDCOMPUTER = "DiscoveredComputer"
     PHYSICALADAPTER = "PhysicalAdapter"
 

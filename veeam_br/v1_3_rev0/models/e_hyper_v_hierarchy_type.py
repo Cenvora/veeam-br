@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHyperVHierarchyType(str, Enum):
+class EHyperVHierarchyType(StrEnum):
     GROUPS = "Groups"
     HOSTSANDVMS = "HostsAndVms"
     HOSTSANDVOLUMES = "HostsAndVolumes"

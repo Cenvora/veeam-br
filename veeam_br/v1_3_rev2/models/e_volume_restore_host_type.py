@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVolumeRestoreHostType(str, Enum):
+class EVolumeRestoreHostType(StrEnum):
     AGENT = "Agent"
     RECOVERYAPPLIANCE = "RecoveryAppliance"
 

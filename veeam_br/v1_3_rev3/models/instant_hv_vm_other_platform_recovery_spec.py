@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,12 +12,16 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.hv_restore_target_name_spec import HvRestoreTargetNameSpec
-    from ..models.hv_restore_target_network_adapter_spec import HvRestoreTargetNetworkAdapterSpec
+    from ..models.hv_restore_target_network_adapter_spec import (
+        HvRestoreTargetNetworkAdapterSpec,
+    )
     from ..models.hyper_v_object_model import HyperVObjectModel
     from ..models.instant_hv_vm_other_platform_recovery_datastore_spec import (
         InstantHvVMOtherPlatformRecoveryDatastoreSpec,
     )
-    from ..models.instant_hv_vm_recovery_helper_appliance_spec import InstantHvVMRecoveryHelperApplianceSpec
+    from ..models.instant_hv_vm_recovery_helper_appliance_spec import (
+        InstantHvVMRecoveryHelperApplianceSpec,
+    )
     from ..models.secure_restore_spec import SecureRestoreSpec
 
 
@@ -134,14 +138,18 @@ class InstantHvVMOtherPlatformRecoverySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.hv_restore_target_name_spec import HvRestoreTargetNameSpec
-        from ..models.hv_restore_target_network_adapter_spec import HvRestoreTargetNetworkAdapterSpec
+        from ..models.hv_restore_target_network_adapter_spec import (
+            HvRestoreTargetNetworkAdapterSpec,
+        )
         from ..models.hyper_v_object_model import HyperVObjectModel
         from ..models.instant_hv_vm_other_platform_recovery_datastore_spec import (
             InstantHvVMOtherPlatformRecoveryDatastoreSpec,
         )
-        from ..models.instant_hv_vm_recovery_helper_appliance_spec import InstantHvVMRecoveryHelperApplianceSpec
+        from ..models.instant_hv_vm_recovery_helper_appliance_spec import (
+            InstantHvVMRecoveryHelperApplianceSpec,
+        )
         from ..models.secure_restore_spec import SecureRestoreSpec
 
         d = dict(src_dict)
@@ -174,7 +182,9 @@ class InstantHvVMOtherPlatformRecoverySpec:
         if isinstance(_datastore, Unset):
             datastore = UNSET
         else:
-            datastore = InstantHvVMOtherPlatformRecoveryDatastoreSpec.from_dict(_datastore)
+            datastore = InstantHvVMOtherPlatformRecoveryDatastoreSpec.from_dict(
+                _datastore
+            )
 
         _network = d.pop("network", UNSET)
         network: HvRestoreTargetNetworkAdapterSpec | Unset
@@ -195,7 +205,9 @@ class InstantHvVMOtherPlatformRecoverySpec:
         if isinstance(_helper_appliance, Unset):
             helper_appliance = UNSET
         else:
-            helper_appliance = InstantHvVMRecoveryHelperApplianceSpec.from_dict(_helper_appliance)
+            helper_appliance = InstantHvVMRecoveryHelperApplianceSpec.from_dict(
+                _helper_appliance
+            )
 
         instant_hv_vm_other_platform_recovery_spec = cls(
             restore_point_id=restore_point_id,

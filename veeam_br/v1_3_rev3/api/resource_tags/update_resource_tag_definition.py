@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -38,7 +38,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | ResourceTagDefinitionModel | None:
     if response.status_code == 200:
         response_200 = ResourceTagDefinitionModel.from_dict(response.json())
@@ -77,7 +77,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | ResourceTagDefinitionModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -94,15 +94,15 @@ def sync_detailed(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ResourceTagDefinitionModel]:
-    r"""Edit Tag Definition
+    """Edit Tag Definition
 
      The HTTP PUT request to the `/api/v1/resourceTags/definitions/{id}` endpoint edits the settings of
     the tag definition that has the specified `id`. The changes apply to all values of the definition.
     Properties that the request does not contain keep their current values. To rename the definition,
     specify a new `key`. The key must not be used by another definition. You cannot change
     `isMultivalue` from `true` to `false` while an entity has more than one value of the key.<div
-    class=\"note\"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions,
-    and only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
+    class="note"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions, and
+    only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
     definitions, such as the definition of the Location tag.</div><p>**Available to**&#58; Backup
     Administrator.</p>
 
@@ -115,7 +115,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResourceTagDefinitionModel]
@@ -141,15 +141,15 @@ def sync(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ResourceTagDefinitionModel | None:
-    r"""Edit Tag Definition
+    """Edit Tag Definition
 
      The HTTP PUT request to the `/api/v1/resourceTags/definitions/{id}` endpoint edits the settings of
     the tag definition that has the specified `id`. The changes apply to all values of the definition.
     Properties that the request does not contain keep their current values. To rename the definition,
     specify a new `key`. The key must not be used by another definition. You cannot change
     `isMultivalue` from `true` to `false` while an entity has more than one value of the key.<div
-    class=\"note\"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions,
-    and only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
+    class="note"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions, and
+    only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
     definitions, such as the definition of the Location tag.</div><p>**Available to**&#58; Backup
     Administrator.</p>
 
@@ -162,7 +162,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResourceTagDefinitionModel
@@ -183,15 +183,15 @@ async def asyncio_detailed(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ResourceTagDefinitionModel]:
-    r"""Edit Tag Definition
+    """Edit Tag Definition
 
      The HTTP PUT request to the `/api/v1/resourceTags/definitions/{id}` endpoint edits the settings of
     the tag definition that has the specified `id`. The changes apply to all values of the definition.
     Properties that the request does not contain keep their current values. To rename the definition,
     specify a new `key`. The key must not be used by another definition. You cannot change
     `isMultivalue` from `true` to `false` while an entity has more than one value of the key.<div
-    class=\"note\"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions,
-    and only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
+    class="note"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions, and
+    only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
     definitions, such as the definition of the Location tag.</div><p>**Available to**&#58; Backup
     Administrator.</p>
 
@@ -204,7 +204,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResourceTagDefinitionModel]
@@ -228,15 +228,15 @@ async def asyncio(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ResourceTagDefinitionModel | None:
-    r"""Edit Tag Definition
+    """Edit Tag Definition
 
      The HTTP PUT request to the `/api/v1/resourceTags/definitions/{id}` endpoint edits the settings of
     the tag definition that has the specified `id`. The changes apply to all values of the definition.
     Properties that the request does not contain keep their current values. To rename the definition,
     specify a new `key`. The key must not be used by another definition. You cannot change
     `isMultivalue` from `true` to `false` while an entity has more than one value of the key.<div
-    class=\"note\"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions,
-    and only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
+    class="note"><strong>NOTE</strong><br>In this version, you can edit only system tag definitions, and
+    only on a backup server managed by Veeam Service Provider Console. You cannot edit predefined
     definitions, such as the definition of the Location tag.</div><p>**Available to**&#58; Backup
     Administrator.</p>
 
@@ -249,7 +249,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResourceTagDefinitionModel

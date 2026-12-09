@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VolumeRestoreHostErrorCode(str, Enum):
+class VolumeRestoreHostErrorCode(StrEnum):
     DISKMANAGEMENTSESSIONNOTFOUND = "DiskManagementSessionNotFound"
     DUPLICATERESTORETARGET = "DuplicateRestoreTarget"
     DUPLICATESESSION = "DuplicateSession"

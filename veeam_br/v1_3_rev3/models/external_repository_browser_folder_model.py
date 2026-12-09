@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.external_repository_folder_encryption_model import ExternalRepositoryFolderEncryptionModel
-    from ..models.external_repository_folder_owner_model import ExternalRepositoryFolderOwnerModel
+    from ..models.external_repository_folder_encryption_model import (
+        ExternalRepositoryFolderEncryptionModel,
+    )
+    from ..models.external_repository_folder_owner_model import (
+        ExternalRepositoryFolderOwnerModel,
+    )
 
 
 T = TypeVar("T", bound="ExternalRepositoryBrowserFolderModel")
@@ -65,9 +69,13 @@ class ExternalRepositoryBrowserFolderModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.external_repository_folder_encryption_model import ExternalRepositoryFolderEncryptionModel
-        from ..models.external_repository_folder_owner_model import ExternalRepositoryFolderOwnerModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.external_repository_folder_encryption_model import (
+            ExternalRepositoryFolderEncryptionModel,
+        )
+        from ..models.external_repository_folder_owner_model import (
+            ExternalRepositoryFolderOwnerModel,
+        )
 
         d = dict(src_dict)
         folder_name = d.pop("folderName")

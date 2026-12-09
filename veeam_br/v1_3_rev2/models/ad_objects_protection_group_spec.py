@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,9 +10,15 @@ from ..models.e_protection_group_type import EProtectionGroupType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.active_directory_object_container_model import ActiveDirectoryObjectContainerModel
-    from ..models.ad_objects_protection_group_credential_model import ADObjectsProtectionGroupCredentialModel
-    from ..models.ad_objects_protection_group_exclusions_model import ADObjectsProtectionGroupExclusionsModel
+    from ..models.active_directory_object_container_model import (
+        ActiveDirectoryObjectContainerModel,
+    )
+    from ..models.ad_objects_protection_group_credential_model import (
+        ADObjectsProtectionGroupCredentialModel,
+    )
+    from ..models.ad_objects_protection_group_exclusions_model import (
+        ADObjectsProtectionGroupExclusionsModel,
+    )
     from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
 
@@ -86,10 +92,16 @@ class ADObjectsProtectionGroupSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_object_container_model import ActiveDirectoryObjectContainerModel
-        from ..models.ad_objects_protection_group_credential_model import ADObjectsProtectionGroupCredentialModel
-        from ..models.ad_objects_protection_group_exclusions_model import ADObjectsProtectionGroupExclusionsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_object_container_model import (
+            ActiveDirectoryObjectContainerModel,
+        )
+        from ..models.ad_objects_protection_group_credential_model import (
+            ADObjectsProtectionGroupCredentialModel,
+        )
+        from ..models.ad_objects_protection_group_exclusions_model import (
+            ADObjectsProtectionGroupExclusionsModel,
+        )
         from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
         d = dict(src_dict)
@@ -99,9 +111,13 @@ class ADObjectsProtectionGroupSpec:
 
         type_ = EProtectionGroupType(d.pop("type"))
 
-        active_directory = ActiveDirectoryObjectContainerModel.from_dict(d.pop("activeDirectory"))
+        active_directory = ActiveDirectoryObjectContainerModel.from_dict(
+            d.pop("activeDirectory")
+        )
 
-        credentials = ADObjectsProtectionGroupCredentialModel.from_dict(d.pop("credentials"))
+        credentials = ADObjectsProtectionGroupCredentialModel.from_dict(
+            d.pop("credentials")
+        )
 
         tag = d.pop("tag", UNSET)
 

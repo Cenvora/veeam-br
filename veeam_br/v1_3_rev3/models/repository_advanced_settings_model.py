@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -74,7 +74,7 @@ class RepositoryAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         align_data_blocks = d.pop("alignDataBlocks", UNSET)
 
@@ -89,7 +89,9 @@ class RepositoryAdvancedSettingsModel:
         if isinstance(_rotated_drive_cleanup_mode, Unset):
             rotated_drive_cleanup_mode = UNSET
         else:
-            rotated_drive_cleanup_mode = ERotatedDriveCleanupMode(_rotated_drive_cleanup_mode)
+            rotated_drive_cleanup_mode = ERotatedDriveCleanupMode(
+                _rotated_drive_cleanup_mode
+            )
 
         repository_advanced_settings_model = cls(
             align_data_blocks=align_data_blocks,

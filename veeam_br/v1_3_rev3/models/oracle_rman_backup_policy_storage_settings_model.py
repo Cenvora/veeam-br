@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..models.e_oracle_rman_compression_mode import EOracleRmanCompressionMode
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    from ..models.backup_storage_settings_encryption_model import (
+        BackupStorageSettingsEncryptionModel,
+    )
 
 
 T = TypeVar("T", bound="OracleRmanBackupPolicyStorageSettingsModel")
@@ -66,8 +68,10 @@ class OracleRmanBackupPolicyStorageSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_storage_settings_encryption_model import (
+            BackupStorageSettingsEncryptionModel,
+        )
 
         d = dict(src_dict)
         _encryption = d.pop("encryption", UNSET)
@@ -91,7 +95,9 @@ class OracleRmanBackupPolicyStorageSettingsModel:
         if isinstance(_rman_compression_level, Unset):
             rman_compression_level = UNSET
         else:
-            rman_compression_level = EOracleRmanCompressionLevel(_rman_compression_level)
+            rman_compression_level = EOracleRmanCompressionLevel(
+                _rman_compression_level
+            )
 
         oracle_rman_backup_policy_storage_settings_model = cls(
             encryption=encryption,

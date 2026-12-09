@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_email_notification_type import EEmailNotificationType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.security_analyzer_email_notification_settings import SecurityAnalyzerEmailNotificationSettings
+    from ..models.security_analyzer_email_notification_settings import (
+        SecurityAnalyzerEmailNotificationSettings,
+    )
 
 
 T = TypeVar("T", bound="SecurityAnalyzerScheduleSettingsModel")
@@ -35,7 +37,9 @@ class SecurityAnalyzerScheduleSettingsModel:
     send_scan_results: bool | Unset = UNSET
     recipients: str | Unset = UNSET
     notification_type: EEmailNotificationType | Unset = UNSET
-    custom_notification_settings: SecurityAnalyzerEmailNotificationSettings | Unset = UNSET
+    custom_notification_settings: SecurityAnalyzerEmailNotificationSettings | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -74,8 +78,10 @@ class SecurityAnalyzerScheduleSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.security_analyzer_email_notification_settings import SecurityAnalyzerEmailNotificationSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.security_analyzer_email_notification_settings import (
+            SecurityAnalyzerEmailNotificationSettings,
+        )
 
         d = dict(src_dict)
         daily_scan_enabled = d.pop("dailyScanEnabled", UNSET)
@@ -98,8 +104,10 @@ class SecurityAnalyzerScheduleSettingsModel:
         if isinstance(_custom_notification_settings, Unset):
             custom_notification_settings = UNSET
         else:
-            custom_notification_settings = SecurityAnalyzerEmailNotificationSettings.from_dict(
-                _custom_notification_settings
+            custom_notification_settings = (
+                SecurityAnalyzerEmailNotificationSettings.from_dict(
+                    _custom_notification_settings
+                )
             )
 
         security_analyzer_schedule_settings_model = cls(

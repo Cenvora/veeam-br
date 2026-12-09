@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EChangeSwitchoverModeType(str, Enum):
+class EChangeSwitchoverModeType(StrEnum):
     MANUAL = "Manual"
     SCHEDULED = "Scheduled"
 

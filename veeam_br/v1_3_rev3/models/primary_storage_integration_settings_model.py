@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -69,7 +69,7 @@ class PrimaryStorageIntegrationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.snapshot_immutability_model import SnapshotImmutabilityModel
 
         d = dict(src_dict)
@@ -86,7 +86,9 @@ class PrimaryStorageIntegrationSettingsModel:
         if isinstance(_snapshots_immutability, Unset):
             snapshots_immutability = UNSET
         else:
-            snapshots_immutability = SnapshotImmutabilityModel.from_dict(_snapshots_immutability)
+            snapshots_immutability = SnapshotImmutabilityModel.from_dict(
+                _snapshots_immutability
+            )
 
         primary_storage_integration_settings_model = cls(
             is_enabled=is_enabled,

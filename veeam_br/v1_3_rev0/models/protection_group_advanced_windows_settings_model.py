@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -53,7 +53,9 @@ class ProtectionGroupAdvancedWindowsSettingsModel:
 
         throttling_value = self.throttling_value
 
-        restrict_backup_over_metered_connection = self.restrict_backup_over_metered_connection
+        restrict_backup_over_metered_connection = (
+            self.restrict_backup_over_metered_connection
+        )
 
         restrict_backup_over_vpn_connection = self.restrict_backup_over_vpn_connection
 
@@ -81,9 +83,13 @@ class ProtectionGroupAdvancedWindowsSettingsModel:
         if throttling_value is not UNSET:
             field_dict["throttlingValue"] = throttling_value
         if restrict_backup_over_metered_connection is not UNSET:
-            field_dict["restrictBackupOverMeteredConnection"] = restrict_backup_over_metered_connection
+            field_dict["restrictBackupOverMeteredConnection"] = (
+                restrict_backup_over_metered_connection
+            )
         if restrict_backup_over_vpn_connection is not UNSET:
-            field_dict["restrictBackupOverVPNConnection"] = restrict_backup_over_vpn_connection
+            field_dict["restrictBackupOverVPNConnection"] = (
+                restrict_backup_over_vpn_connection
+            )
         if use_specified_wifi_networks is not UNSET:
             field_dict["useSpecifiedWifiNetworks"] = use_specified_wifi_networks
         if wifi_networks is not UNSET:
@@ -93,12 +99,14 @@ class ProtectionGroupAdvancedWindowsSettingsModel:
         if agent_throttling_target is not UNSET:
             field_dict["agentThrottlingTarget"] = agent_throttling_target
         if flr_without_admin_account_enabled is not UNSET:
-            field_dict["FLRWithoutAdminAccountEnabled"] = flr_without_admin_account_enabled
+            field_dict["FLRWithoutAdminAccountEnabled"] = (
+                flr_without_admin_account_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         throttling_enabled = d.pop("throttlingEnabled", UNSET)
 
@@ -111,9 +119,13 @@ class ProtectionGroupAdvancedWindowsSettingsModel:
 
         throttling_value = d.pop("throttlingValue", UNSET)
 
-        restrict_backup_over_metered_connection = d.pop("restrictBackupOverMeteredConnection", UNSET)
+        restrict_backup_over_metered_connection = d.pop(
+            "restrictBackupOverMeteredConnection", UNSET
+        )
 
-        restrict_backup_over_vpn_connection = d.pop("restrictBackupOverVPNConnection", UNSET)
+        restrict_backup_over_vpn_connection = d.pop(
+            "restrictBackupOverVPNConnection", UNSET
+        )
 
         use_specified_wifi_networks = d.pop("useSpecifiedWifiNetworks", UNSET)
 
@@ -126,9 +138,13 @@ class ProtectionGroupAdvancedWindowsSettingsModel:
         if isinstance(_agent_throttling_target, Unset):
             agent_throttling_target = UNSET
         else:
-            agent_throttling_target = EAgentThrottlingTargetType(_agent_throttling_target)
+            agent_throttling_target = EAgentThrottlingTargetType(
+                _agent_throttling_target
+            )
 
-        flr_without_admin_account_enabled = d.pop("FLRWithoutAdminAccountEnabled", UNSET)
+        flr_without_admin_account_enabled = d.pop(
+            "FLRWithoutAdminAccountEnabled", UNSET
+        )
 
         protection_group_advanced_windows_settings_model = cls(
             throttling_enabled=throttling_enabled,

@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.e_amazon_region_type import EAmazonRegionType
-from ..models.e_protection_group_cloud_account_type import EProtectionGroupCloudAccountType
+from ..models.e_protection_group_cloud_account_type import (
+    EProtectionGroupCloudAccountType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -76,7 +78,7 @@ class AWSMachinesBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_machine_model import CloudMachineModel
 
         d = dict(src_dict)
@@ -103,7 +105,9 @@ class AWSMachinesBrowserModel:
         if _virtual_machines is not UNSET:
             virtual_machines = []
             for virtual_machines_item_data in _virtual_machines:
-                virtual_machines_item = CloudMachineModel.from_dict(virtual_machines_item_data)
+                virtual_machines_item = CloudMachineModel.from_dict(
+                    virtual_machines_item_data
+                )
 
                 virtual_machines.append(virtual_machines_item)
 

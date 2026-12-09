@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAuthorizationRequestState(str, Enum):
+class EAuthorizationRequestState(StrEnum):
     APPROVED = "Approved"
     EXPIRED = "Expired"
     NEW = "New"

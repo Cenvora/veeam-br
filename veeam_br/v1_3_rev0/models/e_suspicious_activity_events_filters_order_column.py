@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESuspiciousActivityEventsFiltersOrderColumn(str, Enum):
+class ESuspiciousActivityEventsFiltersOrderColumn(StrEnum):
     BACKUPOBJECTID = "BackupObjectId"
     CREATEDBY = "CreatedBy"
     CREATIONTIMEUTC = "CreationTimeUtc"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -61,8 +61,10 @@ class CSVFileProtectionGroupCredentialModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.csv_file_custom_credentials_model import CSVFileCustomCredentialsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.csv_file_custom_credentials_model import (
+            CSVFileCustomCredentialsModel,
+        )
 
         d = dict(src_dict)
         master_credentials_id = UUID(d.pop("masterCredentialsId"))
@@ -74,7 +76,9 @@ class CSVFileProtectionGroupCredentialModel:
         if _custom_credentials is not UNSET:
             custom_credentials = []
             for custom_credentials_item_data in _custom_credentials:
-                custom_credentials_item = CSVFileCustomCredentialsModel.from_dict(custom_credentials_item_data)
+                custom_credentials_item = CSVFileCustomCredentialsModel.from_dict(
+                    custom_credentials_item_data
+                )
 
                 custom_credentials.append(custom_credentials_item)
 

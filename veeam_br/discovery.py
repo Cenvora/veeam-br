@@ -25,7 +25,7 @@ import logging
 from collections.abc import Iterable, Sequence
 from typing import NamedTuple
 
-import httpx
+import httpx2
 
 from .versions import VERSION_TO_PACKAGE
 
@@ -105,7 +105,7 @@ async def detect_api_version(
     verify_ssl: bool = True,
     timeout: float = DEFAULT_TIMEOUT,
     versions: Sequence[str] | None = None,
-    client: "httpx.AsyncClient | None" = None,
+    client: "httpx2.AsyncClient | None" = None,
 ) -> str | None:
     """Return the newest API version this server serves and this package supports.
 
@@ -115,7 +115,7 @@ async def detect_api_version(
             given, since the caller's client carries its own settings.
         timeout: Per-request timeout in seconds. Probes are concurrent.
         versions: Candidate versions. Defaults to everything this package can speak.
-        client: An existing httpx.AsyncClient to reuse instead of opening one.
+        client: An existing httpx2.AsyncClient to reuse instead of opening one.
 
     Returns:
         A version string such as "1.3-rev2", or None if no Swagger document answered — the
@@ -127,7 +127,7 @@ async def detect_api_version(
 
     owns_client = client is None
     if owns_client:
-        client = httpx.AsyncClient(verify=verify_ssl)
+        client = httpx2.AsyncClient(verify=verify_ssl)
 
     try:
         results = await asyncio.gather(
@@ -156,7 +156,7 @@ async def detect_rest_api(
     versions: Sequence[str] | None = None,
     verify_ssl: bool = True,
     timeout: float = DEFAULT_TIMEOUT,
-    client: "httpx.AsyncClient | None" = None,
+    client: "httpx2.AsyncClient | None" = None,
 ) -> RestApiEndpoint | None:
     """Find where a server answers: which port, and which API version.
 
@@ -174,7 +174,7 @@ async def detect_rest_api(
         verify_ssl: Whether to verify the server certificate. Ignored when ``client`` is
             given, since the caller's client carries its own settings.
         timeout: Per-request timeout in seconds. Probes are concurrent.
-        client: An existing httpx.AsyncClient to reuse instead of opening one.
+        client: An existing httpx2.AsyncClient to reuse instead of opening one.
 
     Returns:
         A RestApiEndpoint(port, api_version), or None if nothing answered.
@@ -185,7 +185,7 @@ async def detect_rest_api(
 
     owns_client = client is None
     if owns_client:
-        client = httpx.AsyncClient(verify=verify_ssl)
+        client = httpx2.AsyncClient(verify=verify_ssl)
 
     attempts = [(port, version) for port in ports for version in candidates]
 

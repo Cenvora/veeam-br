@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -79,7 +79,7 @@ class RedHatOpenStackRestoreTargetNetworkMappingModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.red_hat_open_stack_object_model import RedHatOpenStackObjectModel
 
         d = dict(src_dict)
@@ -92,7 +92,9 @@ class RedHatOpenStackRestoreTargetNetworkMappingModel:
         if _security_groups is not UNSET:
             security_groups = []
             for security_groups_item_data in _security_groups:
-                security_groups_item = RedHatOpenStackObjectModel.from_dict(security_groups_item_data)
+                security_groups_item = RedHatOpenStackObjectModel.from_dict(
+                    security_groups_item_data
+                )
 
                 security_groups.append(security_groups_item)
 
@@ -101,7 +103,9 @@ class RedHatOpenStackRestoreTargetNetworkMappingModel:
         if isinstance(_floating_ip_network, Unset):
             floating_ip_network = UNSET
         else:
-            floating_ip_network = RedHatOpenStackObjectModel.from_dict(_floating_ip_network)
+            floating_ip_network = RedHatOpenStackObjectModel.from_dict(
+                _floating_ip_network
+            )
 
         floating_ip = d.pop("floatingIp", UNSET)
 

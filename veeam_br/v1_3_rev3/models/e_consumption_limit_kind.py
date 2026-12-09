@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EConsumptionLimitKind(str, Enum):
+class EConsumptionLimitKind(StrEnum):
     PB = "PB"
     TB = "TB"
 

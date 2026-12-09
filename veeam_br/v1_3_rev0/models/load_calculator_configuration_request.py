@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -67,10 +67,14 @@ class LoadCalculatorConfigurationRequest:
     avg_users_per_minute_backup_count: int | Unset = UNSET
     avg_unified_role_assignments_per_minute_backup_count: int | Unset = UNSET
     avg_unified_role_assignment_schedules_per_minute_backup_count: int | Unset = UNSET
-    avg_unified_role_assignment_schedule_instances_per_minute_backup_count: int | Unset = UNSET
+    avg_unified_role_assignment_schedule_instances_per_minute_backup_count: (
+        int | Unset
+    ) = UNSET
     avg_unified_role_definitions_per_minute_backup_count: int | Unset = UNSET
     avg_unified_role_eligibility_schedule_per_minute_backup_count: int | Unset = UNSET
-    avg_unified_role_eligibility_schedule_instance_per_minute_backup_count: int | Unset = UNSET
+    avg_unified_role_eligibility_schedule_instance_per_minute_backup_count: (
+        int | Unset
+    ) = UNSET
     avg_cpu_consumption_count: int | Unset = UNSET
     avg_ram_consumption_mb: int | Unset = UNSET
     vbr_reserved_ram_consumption_mb: int | Unset = UNSET
@@ -85,11 +89,17 @@ class LoadCalculatorConfigurationRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avg_administrative_units_per_minute_backup_count = self.avg_administrative_units_per_minute_backup_count
+        avg_administrative_units_per_minute_backup_count = (
+            self.avg_administrative_units_per_minute_backup_count
+        )
 
-        avg_arm_role_assignments_per_minute_backup_count = self.avg_arm_role_assignments_per_minute_backup_count
+        avg_arm_role_assignments_per_minute_backup_count = (
+            self.avg_arm_role_assignments_per_minute_backup_count
+        )
 
-        avg_applications_per_minute_backup_count = self.avg_applications_per_minute_backup_count
+        avg_applications_per_minute_backup_count = (
+            self.avg_applications_per_minute_backup_count
+        )
 
         avg_conditional_access_policies_per_minute_backup_count = (
             self.avg_conditional_access_policies_per_minute_backup_count
@@ -97,13 +107,19 @@ class LoadCalculatorConfigurationRequest:
 
         avg_groups_per_minute_backup_count = self.avg_groups_per_minute_backup_count
 
-        avg_schema_extensions_per_minute_backup_count = self.avg_schema_extensions_per_minute_backup_count
+        avg_schema_extensions_per_minute_backup_count = (
+            self.avg_schema_extensions_per_minute_backup_count
+        )
 
-        avg_service_principals_per_minute_backup_count = self.avg_service_principals_per_minute_backup_count
+        avg_service_principals_per_minute_backup_count = (
+            self.avg_service_principals_per_minute_backup_count
+        )
 
         avg_users_per_minute_backup_count = self.avg_users_per_minute_backup_count
 
-        avg_unified_role_assignments_per_minute_backup_count = self.avg_unified_role_assignments_per_minute_backup_count
+        avg_unified_role_assignments_per_minute_backup_count = (
+            self.avg_unified_role_assignments_per_minute_backup_count
+        )
 
         avg_unified_role_assignment_schedules_per_minute_backup_count = (
             self.avg_unified_role_assignment_schedules_per_minute_backup_count
@@ -113,7 +129,9 @@ class LoadCalculatorConfigurationRequest:
             self.avg_unified_role_assignment_schedule_instances_per_minute_backup_count
         )
 
-        avg_unified_role_definitions_per_minute_backup_count = self.avg_unified_role_definitions_per_minute_backup_count
+        avg_unified_role_definitions_per_minute_backup_count = (
+            self.avg_unified_role_definitions_per_minute_backup_count
+        )
 
         avg_unified_role_eligibility_schedule_per_minute_backup_count = (
             self.avg_unified_role_eligibility_schedule_per_minute_backup_count
@@ -129,9 +147,13 @@ class LoadCalculatorConfigurationRequest:
 
         vbr_reserved_ram_consumption_mb = self.vbr_reserved_ram_consumption_mb
 
-        resources_consumption_soft_issue_threshold = self.resources_consumption_soft_issue_threshold
+        resources_consumption_soft_issue_threshold = (
+            self.resources_consumption_soft_issue_threshold
+        )
 
-        resources_consumption_hard_issue_threshold = self.resources_consumption_hard_issue_threshold
+        resources_consumption_hard_issue_threshold = (
+            self.resources_consumption_hard_issue_threshold
+        )
 
         tenant_restore_cpu_consumption = self.tenant_restore_cpu_consumption
 
@@ -151,23 +173,37 @@ class LoadCalculatorConfigurationRequest:
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if avg_administrative_units_per_minute_backup_count is not UNSET:
-            field_dict["avgAdministrativeUnitsPerMinuteBackupCount"] = avg_administrative_units_per_minute_backup_count
+            field_dict["avgAdministrativeUnitsPerMinuteBackupCount"] = (
+                avg_administrative_units_per_minute_backup_count
+            )
         if avg_arm_role_assignments_per_minute_backup_count is not UNSET:
-            field_dict["avgArmRoleAssignmentsPerMinuteBackupCount"] = avg_arm_role_assignments_per_minute_backup_count
+            field_dict["avgArmRoleAssignmentsPerMinuteBackupCount"] = (
+                avg_arm_role_assignments_per_minute_backup_count
+            )
         if avg_applications_per_minute_backup_count is not UNSET:
-            field_dict["avgApplicationsPerMinuteBackupCount"] = avg_applications_per_minute_backup_count
+            field_dict["avgApplicationsPerMinuteBackupCount"] = (
+                avg_applications_per_minute_backup_count
+            )
         if avg_conditional_access_policies_per_minute_backup_count is not UNSET:
             field_dict["avgConditionalAccessPoliciesPerMinuteBackupCount"] = (
                 avg_conditional_access_policies_per_minute_backup_count
             )
         if avg_groups_per_minute_backup_count is not UNSET:
-            field_dict["avgGroupsPerMinuteBackupCount"] = avg_groups_per_minute_backup_count
+            field_dict["avgGroupsPerMinuteBackupCount"] = (
+                avg_groups_per_minute_backup_count
+            )
         if avg_schema_extensions_per_minute_backup_count is not UNSET:
-            field_dict["avgSchemaExtensionsPerMinuteBackupCount"] = avg_schema_extensions_per_minute_backup_count
+            field_dict["avgSchemaExtensionsPerMinuteBackupCount"] = (
+                avg_schema_extensions_per_minute_backup_count
+            )
         if avg_service_principals_per_minute_backup_count is not UNSET:
-            field_dict["avgServicePrincipalsPerMinuteBackupCount"] = avg_service_principals_per_minute_backup_count
+            field_dict["avgServicePrincipalsPerMinuteBackupCount"] = (
+                avg_service_principals_per_minute_backup_count
+            )
         if avg_users_per_minute_backup_count is not UNSET:
-            field_dict["avgUsersPerMinuteBackupCount"] = avg_users_per_minute_backup_count
+            field_dict["avgUsersPerMinuteBackupCount"] = (
+                avg_users_per_minute_backup_count
+            )
         if avg_unified_role_assignments_per_minute_backup_count is not UNSET:
             field_dict["avgUnifiedRoleAssignmentsPerMinuteBackupCount"] = (
                 avg_unified_role_assignments_per_minute_backup_count
@@ -176,10 +212,13 @@ class LoadCalculatorConfigurationRequest:
             field_dict["avgUnifiedRoleAssignmentSchedulesPerMinuteBackupCount"] = (
                 avg_unified_role_assignment_schedules_per_minute_backup_count
             )
-        if avg_unified_role_assignment_schedule_instances_per_minute_backup_count is not UNSET:
-            field_dict["avgUnifiedRoleAssignmentScheduleInstancesPerMinuteBackupCount"] = (
-                avg_unified_role_assignment_schedule_instances_per_minute_backup_count
-            )
+        if (
+            avg_unified_role_assignment_schedule_instances_per_minute_backup_count
+            is not UNSET
+        ):
+            field_dict[
+                "avgUnifiedRoleAssignmentScheduleInstancesPerMinuteBackupCount"
+            ] = avg_unified_role_assignment_schedule_instances_per_minute_backup_count
         if avg_unified_role_definitions_per_minute_backup_count is not UNSET:
             field_dict["avgUnifiedRoleDefinitionsPerMinuteBackupCount"] = (
                 avg_unified_role_definitions_per_minute_backup_count
@@ -188,10 +227,13 @@ class LoadCalculatorConfigurationRequest:
             field_dict["avgUnifiedRoleEligibilitySchedulePerMinuteBackupCount"] = (
                 avg_unified_role_eligibility_schedule_per_minute_backup_count
             )
-        if avg_unified_role_eligibility_schedule_instance_per_minute_backup_count is not UNSET:
-            field_dict["avgUnifiedRoleEligibilityScheduleInstancePerMinuteBackupCount"] = (
-                avg_unified_role_eligibility_schedule_instance_per_minute_backup_count
-            )
+        if (
+            avg_unified_role_eligibility_schedule_instance_per_minute_backup_count
+            is not UNSET
+        ):
+            field_dict[
+                "avgUnifiedRoleEligibilityScheduleInstancePerMinuteBackupCount"
+            ] = avg_unified_role_eligibility_schedule_instance_per_minute_backup_count
         if avg_cpu_consumption_count is not UNSET:
             field_dict["avgCpuConsumptionCount"] = avg_cpu_consumption_count
         if avg_ram_consumption_mb is not UNSET:
@@ -199,9 +241,13 @@ class LoadCalculatorConfigurationRequest:
         if vbr_reserved_ram_consumption_mb is not UNSET:
             field_dict["vbrReservedRamConsumptionMb"] = vbr_reserved_ram_consumption_mb
         if resources_consumption_soft_issue_threshold is not UNSET:
-            field_dict["resourcesConsumptionSoftIssueThreshold"] = resources_consumption_soft_issue_threshold
+            field_dict["resourcesConsumptionSoftIssueThreshold"] = (
+                resources_consumption_soft_issue_threshold
+            )
         if resources_consumption_hard_issue_threshold is not UNSET:
-            field_dict["resourcesConsumptionHardIssueThreshold"] = resources_consumption_hard_issue_threshold
+            field_dict["resourcesConsumptionHardIssueThreshold"] = (
+                resources_consumption_hard_issue_threshold
+            )
         if tenant_restore_cpu_consumption is not UNSET:
             field_dict["tenantRestoreCpuConsumption"] = tenant_restore_cpu_consumption
         if tenant_restore_percentage is not UNSET:
@@ -213,28 +259,42 @@ class LoadCalculatorConfigurationRequest:
         if dummy_azure_tenant_id is not UNSET:
             field_dict["dummyAzureTenantId"] = dummy_azure_tenant_id
         if tenant_reservation_lifetime_minutes is not UNSET:
-            field_dict["tenantReservationLifetimeMinutes"] = tenant_reservation_lifetime_minutes
+            field_dict["tenantReservationLifetimeMinutes"] = (
+                tenant_reservation_lifetime_minutes
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        avg_administrative_units_per_minute_backup_count = d.pop("avgAdministrativeUnitsPerMinuteBackupCount", UNSET)
+        avg_administrative_units_per_minute_backup_count = d.pop(
+            "avgAdministrativeUnitsPerMinuteBackupCount", UNSET
+        )
 
-        avg_arm_role_assignments_per_minute_backup_count = d.pop("avgArmRoleAssignmentsPerMinuteBackupCount", UNSET)
+        avg_arm_role_assignments_per_minute_backup_count = d.pop(
+            "avgArmRoleAssignmentsPerMinuteBackupCount", UNSET
+        )
 
-        avg_applications_per_minute_backup_count = d.pop("avgApplicationsPerMinuteBackupCount", UNSET)
+        avg_applications_per_minute_backup_count = d.pop(
+            "avgApplicationsPerMinuteBackupCount", UNSET
+        )
 
         avg_conditional_access_policies_per_minute_backup_count = d.pop(
             "avgConditionalAccessPoliciesPerMinuteBackupCount", UNSET
         )
 
-        avg_groups_per_minute_backup_count = d.pop("avgGroupsPerMinuteBackupCount", UNSET)
+        avg_groups_per_minute_backup_count = d.pop(
+            "avgGroupsPerMinuteBackupCount", UNSET
+        )
 
-        avg_schema_extensions_per_minute_backup_count = d.pop("avgSchemaExtensionsPerMinuteBackupCount", UNSET)
+        avg_schema_extensions_per_minute_backup_count = d.pop(
+            "avgSchemaExtensionsPerMinuteBackupCount", UNSET
+        )
 
-        avg_service_principals_per_minute_backup_count = d.pop("avgServicePrincipalsPerMinuteBackupCount", UNSET)
+        avg_service_principals_per_minute_backup_count = d.pop(
+            "avgServicePrincipalsPerMinuteBackupCount", UNSET
+        )
 
         avg_users_per_minute_backup_count = d.pop("avgUsersPerMinuteBackupCount", UNSET)
 
@@ -268,9 +328,13 @@ class LoadCalculatorConfigurationRequest:
 
         vbr_reserved_ram_consumption_mb = d.pop("vbrReservedRamConsumptionMb", UNSET)
 
-        resources_consumption_soft_issue_threshold = d.pop("resourcesConsumptionSoftIssueThreshold", UNSET)
+        resources_consumption_soft_issue_threshold = d.pop(
+            "resourcesConsumptionSoftIssueThreshold", UNSET
+        )
 
-        resources_consumption_hard_issue_threshold = d.pop("resourcesConsumptionHardIssueThreshold", UNSET)
+        resources_consumption_hard_issue_threshold = d.pop(
+            "resourcesConsumptionHardIssueThreshold", UNSET
+        )
 
         tenant_restore_cpu_consumption = d.pop("tenantRestoreCpuConsumption", UNSET)
 
@@ -287,7 +351,9 @@ class LoadCalculatorConfigurationRequest:
         else:
             dummy_azure_tenant_id = UUID(_dummy_azure_tenant_id)
 
-        tenant_reservation_lifetime_minutes = d.pop("tenantReservationLifetimeMinutes", UNSET)
+        tenant_reservation_lifetime_minutes = d.pop(
+            "tenantReservationLifetimeMinutes", UNSET
+        )
 
         load_calculator_configuration_request = cls(
             avg_administrative_units_per_minute_backup_count=avg_administrative_units_per_minute_backup_count,

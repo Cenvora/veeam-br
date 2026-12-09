@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.unstructured_data_restore_options_model import UnstructuredDataRestoreOptionsModel
+    from ..models.unstructured_data_restore_options_model import (
+        UnstructuredDataRestoreOptionsModel,
+    )
 
 
 T = TypeVar("T", bound="InstantUnstructuredDataRestoreSpec")
@@ -56,14 +58,18 @@ class InstantUnstructuredDataRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.unstructured_data_restore_options_model import UnstructuredDataRestoreOptionsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.unstructured_data_restore_options_model import (
+            UnstructuredDataRestoreOptionsModel,
+        )
 
         d = dict(src_dict)
         restore_options = []
         _restore_options = d.pop("restoreOptions")
         for restore_options_item_data in _restore_options:
-            restore_options_item = UnstructuredDataRestoreOptionsModel.from_dict(restore_options_item_data)
+            restore_options_item = UnstructuredDataRestoreOptionsModel.from_dict(
+                restore_options_item_data
+            )
 
             restore_options.append(restore_options_item)
 

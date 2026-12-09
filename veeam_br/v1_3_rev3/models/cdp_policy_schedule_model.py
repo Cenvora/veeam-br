@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.cdp_policy_long_term_retention_model import CdpPolicyLongTermRetentionModel
+    from ..models.cdp_policy_long_term_retention_model import (
+        CdpPolicyLongTermRetentionModel,
+    )
     from ..models.cdp_policy_rpo_options_model import CdpPolicyRpoOptionsModel
-    from ..models.cdp_policy_short_term_retention_model import CdpPolicyShortTermRetentionModel
+    from ..models.cdp_policy_short_term_retention_model import (
+        CdpPolicyShortTermRetentionModel,
+    )
 
 
 T = TypeVar("T", bound="CdpPolicyScheduleModel")
@@ -50,17 +54,25 @@ class CdpPolicyScheduleModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cdp_policy_long_term_retention_model import CdpPolicyLongTermRetentionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cdp_policy_long_term_retention_model import (
+            CdpPolicyLongTermRetentionModel,
+        )
         from ..models.cdp_policy_rpo_options_model import CdpPolicyRpoOptionsModel
-        from ..models.cdp_policy_short_term_retention_model import CdpPolicyShortTermRetentionModel
+        from ..models.cdp_policy_short_term_retention_model import (
+            CdpPolicyShortTermRetentionModel,
+        )
 
         d = dict(src_dict)
         rpo_options = CdpPolicyRpoOptionsModel.from_dict(d.pop("rpoOptions"))
 
-        short_term_retention = CdpPolicyShortTermRetentionModel.from_dict(d.pop("shortTermRetention"))
+        short_term_retention = CdpPolicyShortTermRetentionModel.from_dict(
+            d.pop("shortTermRetention")
+        )
 
-        long_term_retention = CdpPolicyLongTermRetentionModel.from_dict(d.pop("longTermRetention"))
+        long_term_retention = CdpPolicyLongTermRetentionModel.from_dict(
+            d.pop("longTermRetention")
+        )
 
         cdp_policy_schedule_model = cls(
             rpo_options=rpo_options,

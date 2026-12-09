@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantBitlockerKeySortingProperty(str, Enum):
+class EEntraIdTenantBitlockerKeySortingProperty(StrEnum):
     DEVICEDISPLAYNAME = "DeviceDisplayName"
     DEVICEID = "DeviceId"
     KEY = "Key"

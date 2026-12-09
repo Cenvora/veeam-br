@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.app_registration_tenant_sign_in_device_code_model import AppRegistrationTenantSignInDeviceCodeModel
+    from ..models.app_registration_tenant_sign_in_device_code_model import (
+        AppRegistrationTenantSignInDeviceCodeModel,
+    )
 
 
 T = TypeVar("T", bound="AppRegistrationTenantSignInModel")
@@ -61,7 +63,7 @@ class AppRegistrationTenantSignInModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.app_registration_tenant_sign_in_device_code_model import (
             AppRegistrationTenantSignInDeviceCodeModel,
         )
@@ -76,7 +78,9 @@ class AppRegistrationTenantSignInModel:
         if isinstance(_device_code, Unset):
             device_code = UNSET
         else:
-            device_code = AppRegistrationTenantSignInDeviceCodeModel.from_dict(_device_code)
+            device_code = AppRegistrationTenantSignInDeviceCodeModel.from_dict(
+                _device_code
+            )
 
         app_registration_tenant_sign_in_model = cls(
             interaction_required=interaction_required,

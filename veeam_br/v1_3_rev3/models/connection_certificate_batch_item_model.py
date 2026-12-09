@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -71,7 +71,7 @@ class ConnectionCertificateBatchItemModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.connection_certificate_model import ConnectionCertificateModel
 
         d = dict(src_dict)
@@ -88,7 +88,9 @@ class ConnectionCertificateBatchItemModel:
         if isinstance(_connection_certificate, Unset):
             connection_certificate = UNSET
         else:
-            connection_certificate = ConnectionCertificateModel.from_dict(_connection_certificate)
+            connection_certificate = ConnectionCertificateModel.from_dict(
+                _connection_certificate
+            )
 
         error_message = d.pop("errorMessage", UNSET)
 

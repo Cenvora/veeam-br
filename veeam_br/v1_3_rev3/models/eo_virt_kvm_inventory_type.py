@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOVirtKvmInventoryType(str, Enum):
+class EOVirtKvmInventoryType(StrEnum):
     CLUSTER = "Cluster"
     DATACENTER = "DataCenter"
     SUBCLUSTER = "SubCluster"

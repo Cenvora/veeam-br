@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,10 +9,14 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    from ..models.backup_storage_settings_encryption_model import (
+        BackupStorageSettingsEncryptionModel,
+    )
     from ..models.backup_window_setting_model import BackupWindowSettingModel
     from ..models.capacity_extent_model import CapacityExtentModel
-    from ..models.capacity_tier_override_policy_model import CapacityTierOverridePolicyModel
+    from ..models.capacity_tier_override_policy_model import (
+        CapacityTierOverridePolicyModel,
+    )
 
 
 T = TypeVar("T", bound="CapacityTierModel")
@@ -102,11 +106,15 @@ class CapacityTierModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_storage_settings_encryption_model import (
+            BackupStorageSettingsEncryptionModel,
+        )
         from ..models.backup_window_setting_model import BackupWindowSettingModel
         from ..models.capacity_extent_model import CapacityExtentModel
-        from ..models.capacity_tier_override_policy_model import CapacityTierOverridePolicyModel
+        from ..models.capacity_tier_override_policy_model import (
+            CapacityTierOverridePolicyModel,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
@@ -138,7 +146,9 @@ class CapacityTierModel:
         if isinstance(_override_policy, Unset):
             override_policy = UNSET
         else:
-            override_policy = CapacityTierOverridePolicyModel.from_dict(_override_policy)
+            override_policy = CapacityTierOverridePolicyModel.from_dict(
+                _override_policy
+            )
 
         _encryption = d.pop("encryption", UNSET)
         encryption: BackupStorageSettingsEncryptionModel | Unset

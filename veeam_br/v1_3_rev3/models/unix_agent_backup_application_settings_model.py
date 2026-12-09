@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.agent_object_model import AgentObjectModel
-    from ..models.unix_agent_backup_script_settings_model import UnixAgentBackupScriptSettingsModel
+    from ..models.unix_agent_backup_script_settings_model import (
+        UnixAgentBackupScriptSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="UnixAgentBackupApplicationSettingsModel")
@@ -52,9 +54,11 @@ class UnixAgentBackupApplicationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.agent_object_model import AgentObjectModel
-        from ..models.unix_agent_backup_script_settings_model import UnixAgentBackupScriptSettingsModel
+        from ..models.unix_agent_backup_script_settings_model import (
+            UnixAgentBackupScriptSettingsModel,
+        )
 
         d = dict(src_dict)
         machine_object = AgentObjectModel.from_dict(d.pop("machineObject"))

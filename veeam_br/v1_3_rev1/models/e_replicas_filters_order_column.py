@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EReplicasFiltersOrderColumn(str, Enum):
+class EReplicasFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     JOBID = "JobId"
     NAME = "Name"

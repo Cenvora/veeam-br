@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELinuxVolumeType(str, Enum):
+class ELinuxVolumeType(StrEnum):
     BTRFS = "BTRFS"
     DEVICE = "Device"
     LVM = "LVM"

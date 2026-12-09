@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 if TYPE_CHECKING:
-    from ..models.entra_id_tenant_item_comparison_property_model import EntraIdTenantItemComparisonPropertyModel
-    from ..models.entra_id_tenant_item_comparison_reference_model import EntraIdTenantItemComparisonReferenceModel
+    from ..models.entra_id_tenant_item_comparison_property_model import (
+        EntraIdTenantItemComparisonPropertyModel,
+    )
+    from ..models.entra_id_tenant_item_comparison_reference_model import (
+        EntraIdTenantItemComparisonReferenceModel,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantItemComparisonModel")
@@ -68,9 +71,13 @@ class EntraIdTenantItemComparisonModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_tenant_item_comparison_property_model import EntraIdTenantItemComparisonPropertyModel
-        from ..models.entra_id_tenant_item_comparison_reference_model import EntraIdTenantItemComparisonReferenceModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_tenant_item_comparison_property_model import (
+            EntraIdTenantItemComparisonPropertyModel,
+        )
+        from ..models.entra_id_tenant_item_comparison_reference_model import (
+            EntraIdTenantItemComparisonReferenceModel,
+        )
 
         d = dict(src_dict)
         exists_in_old_restore_point = d.pop("existsInOldRestorePoint")
@@ -80,18 +87,22 @@ class EntraIdTenantItemComparisonModel:
         properties = []
         _properties = d.pop("properties")
         for properties_item_data in _properties:
-            properties_item = EntraIdTenantItemComparisonPropertyModel.from_dict(properties_item_data)
+            properties_item = EntraIdTenantItemComparisonPropertyModel.from_dict(
+                properties_item_data
+            )
 
             properties.append(properties_item)
 
         references = []
         _references = d.pop("references")
         for references_item_data in _references:
-            references_item = EntraIdTenantItemComparisonReferenceModel.from_dict(references_item_data)
+            references_item = EntraIdTenantItemComparisonReferenceModel.from_dict(
+                references_item_data
+            )
 
             references.append(references_item)
 
-        cache_timestamp = isoparse(d.pop("cacheTimestamp"))
+        cache_timestamp = datetime.datetime.fromisoformat(d.pop("cacheTimestamp"))
 
         entra_id_tenant_item_comparison_model = cls(
             exists_in_old_restore_point=exists_in_old_restore_point,

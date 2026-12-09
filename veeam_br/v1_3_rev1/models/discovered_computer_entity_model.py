@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_agent_status import EAgentStatus
 from ..models.e_discovered_computer_state import EDiscoveredComputerState
@@ -174,8 +173,10 @@ class DiscoveredComputerEntityModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.discovered_computer_plugin_model import DiscoveredComputerPluginModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.discovered_computer_plugin_model import (
+            DiscoveredComputerPluginModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -223,7 +224,7 @@ class DiscoveredComputerEntityModel:
         if isinstance(_last_connected, Unset):
             last_connected = UNSET
         else:
-            last_connected = isoparse(_last_connected)
+            last_connected = datetime.datetime.fromisoformat(_last_connected)
 
         _operating_system = d.pop("operatingSystem", UNSET)
         operating_system: EOperatingSystem | Unset
@@ -237,7 +238,9 @@ class DiscoveredComputerEntityModel:
         if isinstance(_operating_system_platform, Unset):
             operating_system_platform = UNSET
         else:
-            operating_system_platform = EOperatingSystemPlatform(_operating_system_platform)
+            operating_system_platform = EOperatingSystemPlatform(
+                _operating_system_platform
+            )
 
         operating_system_version = d.pop("operatingSystemVersion", UNSET)
 

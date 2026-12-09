@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstantViVmRecoveryBiosUuidPolicyType(str, Enum):
+class EInstantViVmRecoveryBiosUuidPolicyType(StrEnum):
     GENERATENEW = "GenerateNew"
     PRESERVE = "Preserve"
 

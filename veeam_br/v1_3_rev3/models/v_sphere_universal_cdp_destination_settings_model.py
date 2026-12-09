@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -86,7 +86,7 @@ class VSphereUniversalCdpDestinationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
         from ..models.v_sphere_universal_cdp_destination_mapping_rule_model import (
             VSphereUniversalCdpDestinationMappingRuleModel,
@@ -119,11 +119,17 @@ class VSphereUniversalCdpDestinationSettingsModel:
             datastore = InventoryObjectModel.from_dict(_datastore)
 
         _mapping_rules = d.pop("mappingRules", UNSET)
-        mapping_rules: list[VSphereUniversalCdpDestinationMappingRuleModel] | Unset = UNSET
+        mapping_rules: list[VSphereUniversalCdpDestinationMappingRuleModel] | Unset = (
+            UNSET
+        )
         if _mapping_rules is not UNSET:
             mapping_rules = []
             for mapping_rules_item_data in _mapping_rules:
-                mapping_rules_item = VSphereUniversalCdpDestinationMappingRuleModel.from_dict(mapping_rules_item_data)
+                mapping_rules_item = (
+                    VSphereUniversalCdpDestinationMappingRuleModel.from_dict(
+                        mapping_rules_item_data
+                    )
+                )
 
                 mapping_rules.append(mapping_rules_item)
 

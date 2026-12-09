@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -37,7 +37,9 @@ class EntraIdTenantDeviceManagementRoleDefinitionBrowseSpec:
     skip: int | Unset = UNSET
     limit: int | Unset = UNSET
     filter_: EntraIdTenantDeviceManagementRoleDefinitionFilterBrowseSpec | Unset = UNSET
-    sorting: EntraIdTenantDeviceManagementRoleDefinitionSortingBrowseSpec | Unset = UNSET
+    sorting: EntraIdTenantDeviceManagementRoleDefinitionSortingBrowseSpec | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -74,7 +76,7 @@ class EntraIdTenantDeviceManagementRoleDefinitionBrowseSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.entra_id_tenant_device_management_role_definition_filter_browse_spec import (
             EntraIdTenantDeviceManagementRoleDefinitionFilterBrowseSpec,
         )
@@ -94,14 +96,22 @@ class EntraIdTenantDeviceManagementRoleDefinitionBrowseSpec:
         if isinstance(_filter_, Unset):
             filter_ = UNSET
         else:
-            filter_ = EntraIdTenantDeviceManagementRoleDefinitionFilterBrowseSpec.from_dict(_filter_)
+            filter_ = (
+                EntraIdTenantDeviceManagementRoleDefinitionFilterBrowseSpec.from_dict(
+                    _filter_
+                )
+            )
 
         _sorting = d.pop("sorting", UNSET)
         sorting: EntraIdTenantDeviceManagementRoleDefinitionSortingBrowseSpec | Unset
         if isinstance(_sorting, Unset):
             sorting = UNSET
         else:
-            sorting = EntraIdTenantDeviceManagementRoleDefinitionSortingBrowseSpec.from_dict(_sorting)
+            sorting = (
+                EntraIdTenantDeviceManagementRoleDefinitionSortingBrowseSpec.from_dict(
+                    _sorting
+                )
+            )
 
         entra_id_tenant_device_management_role_definition_browse_spec = cls(
             type_=type_,

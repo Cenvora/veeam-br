@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupCopyRestorePoints(str, Enum):
+class EBackupCopyRestorePoints(StrEnum):
     ALL = "All"
     LATEST = "Latest"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..models.e_repository_type import ERepositoryType
 
 if TYPE_CHECKING:
-    from ..models.mount_servers_settings_import_spec import MountServersSettingsImportSpec
-    from ..models.windows_local_repository_settings_model import WindowsLocalRepositorySettingsModel
+    from ..models.mount_servers_settings_import_spec import (
+        MountServersSettingsImportSpec,
+    )
+    from ..models.windows_local_repository_settings_model import (
+        WindowsLocalRepositorySettingsModel,
+    )
 
 
 T = TypeVar("T", bound="WindowsLocalStorageImportSpec")
@@ -71,9 +75,13 @@ class WindowsLocalStorageImportSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mount_servers_settings_import_spec import MountServersSettingsImportSpec
-        from ..models.windows_local_repository_settings_model import WindowsLocalRepositorySettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mount_servers_settings_import_spec import (
+            MountServersSettingsImportSpec,
+        )
+        from ..models.windows_local_repository_settings_model import (
+            WindowsLocalRepositorySettingsModel,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")

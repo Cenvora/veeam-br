@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPredicateExpressionOperationType(str, Enum):
+class EPredicateExpressionOperationType(StrEnum):
     CONTAINS = "Contains"
     ENDSWITH = "EndsWith"
     EQUALS = "Equals"

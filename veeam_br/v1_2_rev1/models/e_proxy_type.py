@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProxyType(str, Enum):
+class EProxyType(StrEnum):
     VIPROXY = "ViProxy"
 
     def __str__(self) -> str:

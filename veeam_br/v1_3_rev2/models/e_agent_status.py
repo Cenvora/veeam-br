@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentStatus(str, Enum):
+class EAgentStatus(StrEnum):
     FAILED = "Failed"
     INSTALLED = "Installed"
     NOTINITIALIZED = "NotInitialized"

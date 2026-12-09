@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,7 +16,9 @@ if TYPE_CHECKING:
     from ..models.restore_target_datastores_spec import RestoreTargetDatastoresSpec
     from ..models.restore_target_folder_spec import RestoreTargetFolderSpec
     from ..models.secure_restore_spec import SecureRestoreSpec
-    from ..models.vi_restore_target_network_adapter_mapping_model import ViRestoreTargetNetworkAdapterMappingModel
+    from ..models.vi_restore_target_network_adapter_mapping_model import (
+        ViRestoreTargetNetworkAdapterMappingModel,
+    )
     from ..models.vi_restore_target_network_spec import ViRestoreTargetNetworkSpec
 
 
@@ -98,7 +100,9 @@ class EntireViVMCustomizedRestoreSpec:
     datastore: RestoreTargetDatastoresSpec | Unset = UNSET
     folder: RestoreTargetFolderSpec | Unset = UNSET
     network: ViRestoreTargetNetworkSpec | Unset = UNSET
-    network_adapter_mappings: list[ViRestoreTargetNetworkAdapterMappingModel] | Unset = UNSET
+    network_adapter_mappings: (
+        list[ViRestoreTargetNetworkAdapterMappingModel] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -148,7 +152,9 @@ class EntireViVMCustomizedRestoreSpec:
         if not isinstance(self.network_adapter_mappings, Unset):
             network_adapter_mappings = []
             for network_adapter_mappings_item_data in self.network_adapter_mappings:
-                network_adapter_mappings_item = network_adapter_mappings_item_data.to_dict()
+                network_adapter_mappings_item = (
+                    network_adapter_mappings_item_data.to_dict()
+                )
                 network_adapter_mappings.append(network_adapter_mappings_item)
 
         field_dict: dict[str, Any] = {}
@@ -187,13 +193,15 @@ class EntireViVMCustomizedRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
         from ..models.restore_proxy_spec import RestoreProxySpec
         from ..models.restore_target_datastores_spec import RestoreTargetDatastoresSpec
         from ..models.restore_target_folder_spec import RestoreTargetFolderSpec
         from ..models.secure_restore_spec import SecureRestoreSpec
-        from ..models.vi_restore_target_network_adapter_mapping_model import ViRestoreTargetNetworkAdapterMappingModel
+        from ..models.vi_restore_target_network_adapter_mapping_model import (
+            ViRestoreTargetNetworkAdapterMappingModel,
+        )
         from ..models.vi_restore_target_network_spec import ViRestoreTargetNetworkSpec
 
         d = dict(src_dict)
@@ -264,12 +272,16 @@ class EntireViVMCustomizedRestoreSpec:
             network = ViRestoreTargetNetworkSpec.from_dict(_network)
 
         _network_adapter_mappings = d.pop("networkAdapterMappings", UNSET)
-        network_adapter_mappings: list[ViRestoreTargetNetworkAdapterMappingModel] | Unset = UNSET
+        network_adapter_mappings: (
+            list[ViRestoreTargetNetworkAdapterMappingModel] | Unset
+        ) = UNSET
         if _network_adapter_mappings is not UNSET:
             network_adapter_mappings = []
             for network_adapter_mappings_item_data in _network_adapter_mappings:
-                network_adapter_mappings_item = ViRestoreTargetNetworkAdapterMappingModel.from_dict(
-                    network_adapter_mappings_item_data
+                network_adapter_mappings_item = (
+                    ViRestoreTargetNetworkAdapterMappingModel.from_dict(
+                        network_adapter_mappings_item_data
+                    )
                 )
 
                 network_adapter_mappings.append(network_adapter_mappings_item)

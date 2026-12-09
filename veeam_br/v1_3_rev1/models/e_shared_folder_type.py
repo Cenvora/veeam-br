@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESharedFolderType(str, Enum):
+class ESharedFolderType(StrEnum):
     NFS = "NFS"
     SMB = "SMB"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -66,9 +66,11 @@ class AmazonS3ServerModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.amazon_s3_server_account_model import AmazonS3ServerAccountModel
-        from ..models.amazon_s3_server_processing_model import AmazonS3ServerProcessingModel
+        from ..models.amazon_s3_server_processing_model import (
+            AmazonS3ServerProcessingModel,
+        )
 
         d = dict(src_dict)
         type_ = EUnstructuredDataServerType(d.pop("type"))

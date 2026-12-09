@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_application_aware_processing_model import BackupApplicationAwareProcessingModel
-    from ..models.guest_interaction_proxies_settings_model import GuestInteractionProxiesSettingsModel
+    from ..models.backup_application_aware_processing_model import (
+        BackupApplicationAwareProcessingModel,
+    )
+    from ..models.guest_interaction_proxies_settings_model import (
+        GuestInteractionProxiesSettingsModel,
+    )
     from ..models.guest_os_credentials_model import GuestOsCredentialsModel
 
 
@@ -59,9 +63,13 @@ class ReplicaJobGuestProcessingModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_application_aware_processing_model import BackupApplicationAwareProcessingModel
-        from ..models.guest_interaction_proxies_settings_model import GuestInteractionProxiesSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_application_aware_processing_model import (
+            BackupApplicationAwareProcessingModel,
+        )
+        from ..models.guest_interaction_proxies_settings_model import (
+            GuestInteractionProxiesSettingsModel,
+        )
         from ..models.guest_os_credentials_model import GuestOsCredentialsModel
 
         d = dict(src_dict)
@@ -70,14 +78,18 @@ class ReplicaJobGuestProcessingModel:
         if isinstance(_app_aware_processing, Unset):
             app_aware_processing = UNSET
         else:
-            app_aware_processing = BackupApplicationAwareProcessingModel.from_dict(_app_aware_processing)
+            app_aware_processing = BackupApplicationAwareProcessingModel.from_dict(
+                _app_aware_processing
+            )
 
         _guest_interaction_proxies = d.pop("guestInteractionProxies", UNSET)
         guest_interaction_proxies: GuestInteractionProxiesSettingsModel | Unset
         if isinstance(_guest_interaction_proxies, Unset):
             guest_interaction_proxies = UNSET
         else:
-            guest_interaction_proxies = GuestInteractionProxiesSettingsModel.from_dict(_guest_interaction_proxies)
+            guest_interaction_proxies = GuestInteractionProxiesSettingsModel.from_dict(
+                _guest_interaction_proxies
+            )
 
         _guest_credentials = d.pop("guestCredentials", UNSET)
         guest_credentials: GuestOsCredentialsModel | Unset

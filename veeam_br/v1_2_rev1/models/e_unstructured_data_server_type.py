@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataServerType(str, Enum):
+class EUnstructuredDataServerType(StrEnum):
     AMAZONS3 = "AmazonS3"
     AZUREBLOB = "AzureBlob"
     FILESERVER = "FileServer"

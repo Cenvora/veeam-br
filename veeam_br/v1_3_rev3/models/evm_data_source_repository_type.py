@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVMDataSourceRepositoryType(str, Enum):
+class EVMDataSourceRepositoryType(StrEnum):
     BACKUPFILES = "BackupFiles"
     PRODUCTIONSTORAGE = "ProductionStorage"
 

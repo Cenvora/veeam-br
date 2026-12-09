@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantDeviceManagementRoleDefinitionSortingProperty(str, Enum):
+class EEntraIdTenantDeviceManagementRoleDefinitionSortingProperty(StrEnum):
     DESCRIPTION = "Description"
     DISPLAYNAME = "DisplayName"
     ISBUILTIN = "IsBuiltIn"

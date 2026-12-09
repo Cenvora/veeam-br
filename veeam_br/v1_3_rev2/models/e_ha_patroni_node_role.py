@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHaPatroniNodeRole(str, Enum):
+class EHaPatroniNodeRole(StrEnum):
     LEADER = "Leader"
     REPLICA = "Replica"
     STANDBYLEADER = "StandbyLeader"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EKeyManagementServerType(str, Enum):
+class EKeyManagementServerType(StrEnum):
     KMS = "KMS"
 
     def __str__(self) -> str:

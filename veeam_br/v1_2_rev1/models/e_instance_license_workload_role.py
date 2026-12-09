@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstanceLicenseWorkloadRole(str, Enum):
+class EInstanceLicenseWorkloadRole(StrEnum):
     SERVER = "Server"
     WORKSTATION = "Workstation"
 

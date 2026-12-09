@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentHierarchyType(str, Enum):
+class EAgentHierarchyType(StrEnum):
     CLUSTERS = "Clusters"
     COMPUTERS = "Computers"
 

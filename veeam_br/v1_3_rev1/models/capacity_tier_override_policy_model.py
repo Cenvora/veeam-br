@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -38,16 +38,20 @@ class CapacityTierOverridePolicyModel:
             }
         )
         if override_space_threshold_percents is not UNSET:
-            field_dict["overrideSpaceThresholdPercents"] = override_space_threshold_percents
+            field_dict["overrideSpaceThresholdPercents"] = (
+                override_space_threshold_percents
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        override_space_threshold_percents = d.pop("overrideSpaceThresholdPercents", UNSET)
+        override_space_threshold_percents = d.pop(
+            "overrideSpaceThresholdPercents", UNSET
+        )
 
         capacity_tier_override_policy_model = cls(
             is_enabled=is_enabled,

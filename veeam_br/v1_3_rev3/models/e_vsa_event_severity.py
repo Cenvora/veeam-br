@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVsaEventSeverity(str, Enum):
+class EVsaEventSeverity(StrEnum):
     ALERT = "Alert"
     CRITICAL = "Critical"
     DEBUG = "Debug"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERotatedDriveCleanupMode(str, Enum):
+class ERotatedDriveCleanupMode(StrEnum):
     CLEARBACKUPFOLDER = "ClearBackupFolder"
     CLEARREPOSITORYFOLDER = "ClearRepositoryFolder"
     DISABLED = "Disabled"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataFLRRestoreMode(str, Enum):
+class EUnstructuredDataFLRRestoreMode(StrEnum):
     CUSTOM = "Custom"
     LATESTPOINT = "LatestPoint"
 

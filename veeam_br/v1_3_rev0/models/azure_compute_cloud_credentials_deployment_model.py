@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_azure_compute_credentials_deployment_type import EAzureComputeCredentialsDeploymentType
+from ..models.e_azure_compute_credentials_deployment_type import (
+    EAzureComputeCredentialsDeploymentType,
+)
 from ..models.e_azure_region_type import EAzureRegionType
 from ..types import UNSET, Unset
 
@@ -47,9 +49,11 @@ class AzureComputeCloudCredentialsDeploymentModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        deployment_type = EAzureComputeCredentialsDeploymentType(d.pop("deploymentType"))
+        deployment_type = EAzureComputeCredentialsDeploymentType(
+            d.pop("deploymentType")
+        )
 
         _region = d.pop("region", UNSET)
         region: EAzureRegionType | Unset

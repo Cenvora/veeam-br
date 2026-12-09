@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageOptimization(str, Enum):
+class EStorageOptimization(StrEnum):
     VALUE_0 = "256KB"
     VALUE_1 = "512KB"
     VALUE_2 = "1MB"

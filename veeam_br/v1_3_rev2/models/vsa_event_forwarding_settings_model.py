@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -75,8 +75,10 @@ class VsaEventForwardingSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vsa_event_forwarding_filter_model import VsaEventForwardingFilterModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vsa_event_forwarding_filter_model import (
+            VsaEventForwardingFilterModel,
+        )
         from ..models.vsa_event_server_model import VsaEventServerModel
 
         d = dict(src_dict)
@@ -92,7 +94,9 @@ class VsaEventForwardingSettingsModel:
         advanced_filters = []
         _advanced_filters = d.pop("advancedFilters")
         for advanced_filters_item_data in _advanced_filters:
-            advanced_filters_item = VsaEventForwardingFilterModel.from_dict(advanced_filters_item_data)
+            advanced_filters_item = VsaEventForwardingFilterModel.from_dict(
+                advanced_filters_item_data
+            )
 
             advanced_filters.append(advanced_filters_item)
 

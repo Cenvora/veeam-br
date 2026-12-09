@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDeviceDriverStatusType(str, Enum):
+class EDeviceDriverStatusType(StrEnum):
     DRIVERAVAILABLE = "DriverAvailable"
     DRIVERMISSING = "DriverMissing"
     INSTALLED = "Installed"

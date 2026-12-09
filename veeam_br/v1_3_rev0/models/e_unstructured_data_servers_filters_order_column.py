@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataServersFiltersOrderColumn(str, Enum):
+class EUnstructuredDataServersFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
 

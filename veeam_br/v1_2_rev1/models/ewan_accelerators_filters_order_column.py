@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EWANAcceleratorsFiltersOrderColumn(str, Enum):
+class EWANAcceleratorsFiltersOrderColumn(StrEnum):
     NAME = "Name"
 
     def __str__(self) -> str:

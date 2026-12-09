@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPostgreSQLUserConnectionType(str, Enum):
+class EPostgreSQLUserConnectionType(StrEnum):
     CREDENTIALS = "credentials"
     PASSWORDFILE = "passwordFile"
     PEER = "peer"

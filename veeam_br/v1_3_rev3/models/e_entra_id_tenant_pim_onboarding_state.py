@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantPimOnboardingState(str, Enum):
+class EEntraIdTenantPimOnboardingState(StrEnum):
     NOTONBOARDED = "NotOnboarded"
     ONBOARDED = "Onboarded"
     UNKNOWN = "Unknown"

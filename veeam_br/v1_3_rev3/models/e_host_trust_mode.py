@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHostTrustMode(str, Enum):
+class EHostTrustMode(StrEnum):
     TRUSTALL = "TrustAll"
     TRUSTSPECIFIED = "TrustSpecified"
 

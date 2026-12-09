@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskResult(str, Enum):
+class ETaskResult(StrEnum):
     CANCELLED = "Cancelled"
     FAILED = "Failed"
     NONE = "None"

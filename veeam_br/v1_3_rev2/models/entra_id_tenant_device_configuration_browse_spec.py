@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -74,7 +74,7 @@ class EntraIdTenantDeviceConfigurationBrowseSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.entra_id_tenant_device_configuration_filter_browse_spec import (
             EntraIdTenantDeviceConfigurationFilterBrowseSpec,
         )
@@ -94,14 +94,18 @@ class EntraIdTenantDeviceConfigurationBrowseSpec:
         if isinstance(_filter_, Unset):
             filter_ = UNSET
         else:
-            filter_ = EntraIdTenantDeviceConfigurationFilterBrowseSpec.from_dict(_filter_)
+            filter_ = EntraIdTenantDeviceConfigurationFilterBrowseSpec.from_dict(
+                _filter_
+            )
 
         _sorting = d.pop("sorting", UNSET)
         sorting: EntraIdTenantDeviceConfigurationSortingBrowseSpec | Unset
         if isinstance(_sorting, Unset):
             sorting = UNSET
         else:
-            sorting = EntraIdTenantDeviceConfigurationSortingBrowseSpec.from_dict(_sorting)
+            sorting = EntraIdTenantDeviceConfigurationSortingBrowseSpec.from_dict(
+                _sorting
+            )
 
         entra_id_tenant_device_configuration_browse_spec = cls(
             type_=type_,

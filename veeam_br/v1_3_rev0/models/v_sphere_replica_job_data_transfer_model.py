@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -54,7 +54,7 @@ class VSphereReplicaJobDataTransferModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_proxies_settings_model import BackupProxiesSettingsModel
         from ..models.wan_accelerator_settings_model import WanAcceleratorSettingsModel
 
@@ -68,7 +68,9 @@ class VSphereReplicaJobDataTransferModel:
         if isinstance(_wan_accelerator_settings, Unset):
             wan_accelerator_settings = UNSET
         else:
-            wan_accelerator_settings = WanAcceleratorSettingsModel.from_dict(_wan_accelerator_settings)
+            wan_accelerator_settings = WanAcceleratorSettingsModel.from_dict(
+                _wan_accelerator_settings
+            )
 
         v_sphere_replica_job_data_transfer_model = cls(
             source_proxies=source_proxies,

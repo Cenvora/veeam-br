@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentRecoveryApplianceDevicesOrderColumn(str, Enum):
+class EAgentRecoveryApplianceDevicesOrderColumn(StrEnum):
     DEVICENAME = "DeviceName"
     DEVICETYPE = "DeviceType"
     FRIENDLYNAME = "FriendlyName"

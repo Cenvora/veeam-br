@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -54,7 +54,7 @@ class ViVMSnapshotReplicaFailbackTargetFolderSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vi_vm_snapshot_replica_failback_folder_mapping_spec import (
             ViVMSnapshotReplicaFailbackFolderMappingSpec,
         )
@@ -63,11 +63,17 @@ class ViVMSnapshotReplicaFailbackTargetFolderSpec:
         restore_vm_tags = d.pop("restoreVMTags", UNSET)
 
         _folder_mapping = d.pop("folderMapping", UNSET)
-        folder_mapping: list[ViVMSnapshotReplicaFailbackFolderMappingSpec] | Unset = UNSET
+        folder_mapping: list[ViVMSnapshotReplicaFailbackFolderMappingSpec] | Unset = (
+            UNSET
+        )
         if _folder_mapping is not UNSET:
             folder_mapping = []
             for folder_mapping_item_data in _folder_mapping:
-                folder_mapping_item = ViVMSnapshotReplicaFailbackFolderMappingSpec.from_dict(folder_mapping_item_data)
+                folder_mapping_item = (
+                    ViVMSnapshotReplicaFailbackFolderMappingSpec.from_dict(
+                        folder_mapping_item_data
+                    )
+                )
 
                 folder_mapping.append(folder_mapping_item)
 

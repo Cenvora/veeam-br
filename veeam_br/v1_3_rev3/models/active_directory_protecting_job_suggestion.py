@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.e_active_directory_dc_platform import EActiveDirectoryDcPlatform
-from ..models.e_active_directory_protecting_job_status import EActiveDirectoryProtectingJobStatus
+from ..models.e_active_directory_protecting_job_status import (
+    EActiveDirectoryProtectingJobStatus,
+)
 
 T = TypeVar("T", bound="ActiveDirectoryProtectingJobSuggestion")
 
@@ -70,7 +72,9 @@ class ActiveDirectoryProtectingJobSuggestion:
 
         status = self.status.value
 
-        is_application_aware_processing_enabled = self.is_application_aware_processing_enabled
+        is_application_aware_processing_enabled = (
+            self.is_application_aware_processing_enabled
+        )
 
         domain_controllers = []
         for domain_controllers_item_data in self.domain_controllers:
@@ -93,7 +97,7 @@ class ActiveDirectoryProtectingJobSuggestion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         job_id = UUID(d.pop("jobId"))
 
@@ -103,7 +107,9 @@ class ActiveDirectoryProtectingJobSuggestion:
 
         status = EActiveDirectoryProtectingJobStatus(d.pop("status"))
 
-        is_application_aware_processing_enabled = d.pop("isApplicationAwareProcessingEnabled")
+        is_application_aware_processing_enabled = d.pop(
+            "isApplicationAwareProcessingEnabled"
+        )
 
         domain_controllers = []
         _domain_controllers = d.pop("domainControllers")

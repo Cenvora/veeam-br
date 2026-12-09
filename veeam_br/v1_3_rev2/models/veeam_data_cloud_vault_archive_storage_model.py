@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.veeam_data_cloud_archive_storage_container_model import VeeamDataCloudArchiveStorageContainerModel
-    from ..models.veeam_data_cloud_storage_account_model import VeeamDataCloudStorageAccountModel
+    from ..models.veeam_data_cloud_archive_storage_container_model import (
+        VeeamDataCloudArchiveStorageContainerModel,
+    )
+    from ..models.veeam_data_cloud_storage_account_model import (
+        VeeamDataCloudStorageAccountModel,
+    )
 
 
 T = TypeVar("T", bound="VeeamDataCloudVaultArchiveStorageModel")
@@ -86,9 +90,13 @@ class VeeamDataCloudVaultArchiveStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.veeam_data_cloud_archive_storage_container_model import VeeamDataCloudArchiveStorageContainerModel
-        from ..models.veeam_data_cloud_storage_account_model import VeeamDataCloudStorageAccountModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.veeam_data_cloud_archive_storage_container_model import (
+            VeeamDataCloudArchiveStorageContainerModel,
+        )
+        from ..models.veeam_data_cloud_storage_account_model import (
+            VeeamDataCloudStorageAccountModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -101,7 +109,9 @@ class VeeamDataCloudVaultArchiveStorageModel:
 
         account = VeeamDataCloudStorageAccountModel.from_dict(d.pop("account"))
 
-        container = VeeamDataCloudArchiveStorageContainerModel.from_dict(d.pop("container"))
+        container = VeeamDataCloudArchiveStorageContainerModel.from_dict(
+            d.pop("container")
+        )
 
         unique_id = d.pop("uniqueId", UNSET)
 

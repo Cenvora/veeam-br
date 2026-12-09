@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrRestoreModeType(str, Enum):
+class EFlrRestoreModeType(StrEnum):
     CUSTOMIZED = "Customized"
     ORIGINALLOCATION = "OriginalLocation"
 

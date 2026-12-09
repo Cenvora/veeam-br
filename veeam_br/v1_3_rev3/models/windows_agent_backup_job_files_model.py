@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agent_backup_job_personal_files_settings_model import AgentBackupJobPersonalFilesSettingsModel
+    from ..models.agent_backup_job_personal_files_settings_model import (
+        AgentBackupJobPersonalFilesSettingsModel,
+    )
     from ..models.windows_agent_backup_job_personal_files_advanced_settings_model import (
         WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel,
     )
@@ -34,7 +36,9 @@ class WindowsAgentBackupJobFilesModel:
     backup_os: bool | Unset = UNSET
     personal_files: AgentBackupJobPersonalFilesSettingsModel | Unset = UNSET
     custom_files: list[str] | Unset = UNSET
-    advanced_settings: WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel | Unset = UNSET
+    advanced_settings: (
+        WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,8 +71,10 @@ class WindowsAgentBackupJobFilesModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_job_personal_files_settings_model import AgentBackupJobPersonalFilesSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_job_personal_files_settings_model import (
+            AgentBackupJobPersonalFilesSettingsModel,
+        )
         from ..models.windows_agent_backup_job_personal_files_advanced_settings_model import (
             WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel,
         )
@@ -81,16 +87,24 @@ class WindowsAgentBackupJobFilesModel:
         if isinstance(_personal_files, Unset):
             personal_files = UNSET
         else:
-            personal_files = AgentBackupJobPersonalFilesSettingsModel.from_dict(_personal_files)
+            personal_files = AgentBackupJobPersonalFilesSettingsModel.from_dict(
+                _personal_files
+            )
 
         custom_files = cast(list[str], d.pop("customFiles", UNSET))
 
         _advanced_settings = d.pop("advancedSettings", UNSET)
-        advanced_settings: WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel | Unset
+        advanced_settings: (
+            WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel | Unset
+        )
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = (
+                WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel.from_dict(
+                    _advanced_settings
+                )
+            )
 
         windows_agent_backup_job_files_model = cls(
             backup_os=backup_os,

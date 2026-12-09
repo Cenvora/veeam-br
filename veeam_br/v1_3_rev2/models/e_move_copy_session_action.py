@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EMoveCopySessionAction(str, Enum):
+class EMoveCopySessionAction(StrEnum):
     FORGETFAILED = "ForgetFailed"
     RETRY = "Retry"
     STOPANDUNDO = "StopAndUndo"

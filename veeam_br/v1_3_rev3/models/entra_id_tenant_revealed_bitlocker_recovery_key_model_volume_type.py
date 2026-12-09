@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType(str, Enum):
+class EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType(StrEnum):
     FIXEDDATAVOLUME = "FixedDataVolume"
     OPERATINGSYSTEMVOLUME = "OperatingSystemVolume"
     REMOVABLEDATAVOLUME = "RemovableDataVolume"

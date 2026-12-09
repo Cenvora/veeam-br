@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELinuxPackageFiltersOrderColumn(str, Enum):
+class ELinuxPackageFiltersOrderColumn(StrEnum):
     DISTRIBUTIONNAME = "DistributionName"
     NAME = "Name"
 

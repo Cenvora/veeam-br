@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.tenant_backup_objects_summary_response import TenantBackupObjectsSummaryResponse
+    from ..models.tenant_backup_objects_summary_response import (
+        TenantBackupObjectsSummaryResponse,
+    )
 
 
 T = TypeVar("T", bound="DeploymentBackupObjectsSummaryResponse")
@@ -40,14 +42,18 @@ class DeploymentBackupObjectsSummaryResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_backup_objects_summary_response import TenantBackupObjectsSummaryResponse
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_backup_objects_summary_response import (
+            TenantBackupObjectsSummaryResponse,
+        )
 
         d = dict(src_dict)
         tenants = []
         _tenants = d.pop("tenants")
         for tenants_item_data in _tenants:
-            tenants_item = TenantBackupObjectsSummaryResponse.from_dict(tenants_item_data)
+            tenants_item = TenantBackupObjectsSummaryResponse.from_dict(
+                tenants_item_data
+            )
 
             tenants.append(tenants_item)
 

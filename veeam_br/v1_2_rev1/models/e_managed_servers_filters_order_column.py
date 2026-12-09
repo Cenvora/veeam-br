@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EManagedServersFiltersOrderColumn(str, Enum):
+class EManagedServersFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
     TYPE = "Type"

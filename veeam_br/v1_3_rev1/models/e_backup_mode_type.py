@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupModeType(str, Enum):
+class EBackupModeType(StrEnum):
     FULL = "Full"
     INCREMENTAL = "Incremental"
     REVERSEINCREMENTAL = "ReverseIncremental"

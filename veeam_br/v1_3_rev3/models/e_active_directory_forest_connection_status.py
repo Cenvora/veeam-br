@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActiveDirectoryForestConnectionStatus(str, Enum):
+class EActiveDirectoryForestConnectionStatus(StrEnum):
     CONNECTED = "Connected"
     DISCONNECTED = "Disconnected"
 

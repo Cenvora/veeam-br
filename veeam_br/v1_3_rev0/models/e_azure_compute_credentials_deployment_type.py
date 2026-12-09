@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureComputeCredentialsDeploymentType(str, Enum):
+class EAzureComputeCredentialsDeploymentType(StrEnum):
     MICROSOFTAZURE = "MicrosoftAzure"
     MICROSOFTAZURESTACK = "MicrosoftAzureStack"
 

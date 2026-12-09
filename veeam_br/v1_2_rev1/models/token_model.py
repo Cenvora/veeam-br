@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="TokenModel")
 
@@ -62,7 +61,7 @@ class TokenModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         access_token = d.pop("access_token")
 
@@ -72,9 +71,9 @@ class TokenModel:
 
         expires_in = d.pop("expires_in")
 
-        issued = isoparse(d.pop(".issued"))
+        issued = datetime.datetime.fromisoformat(d.pop(".issued"))
 
-        expires = isoparse(d.pop(".expires"))
+        expires = datetime.datetime.fromisoformat(d.pop(".expires"))
 
         token_model = cls(
             access_token=access_token,

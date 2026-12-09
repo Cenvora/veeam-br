@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_session_state import ESessionState
 from ..models.e_session_type import ESessionType
@@ -97,7 +96,7 @@ class RestoreTaskSessionModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.session_result_model import SessionResultModel
 
         d = dict(src_dict)
@@ -109,7 +108,7 @@ class RestoreTaskSessionModel:
 
         session_type = ESessionType(d.pop("sessionType"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         name = d.pop("name")
 
@@ -122,7 +121,7 @@ class RestoreTaskSessionModel:
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         _result = d.pop("result", UNSET)
         result: SessionResultModel | Unset

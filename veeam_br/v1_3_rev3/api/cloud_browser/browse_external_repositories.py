@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | ExternalRepositoryBrowserModel | None:
     if response.status_code == 200:
         response_200 = ExternalRepositoryBrowserModel.from_dict(response.json())
@@ -67,7 +67,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | ExternalRepositoryBrowserModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,18 +83,18 @@ def sync_detailed(
     body: ExternalRepositoryBrowserSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ExternalRepositoryBrowserModel]:
-    r"""Get External Repository Folders
+    """Get External Repository Folders
 
      The HTTP POST request to the `/api/v1/cloudBrowser/externalRepositories` endpoint gets the storage
     folders that can be added as external repositories, together with the owner and the encryption
     detected on each folder.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint
-    does not return every folder in the bucket or container. It returns only folders that already
-    contain Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that
-    the [Add External Repository](External-Repositories#operation/CreateExternalRepository) request
-    accepts. To create such a folder, run the [Create New External Repository Folder](Cloud-
+    class="note"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint does
+    not return every folder in the bucket or container. It returns only folders that already contain
+    Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that the
+    [Add External Repository](External-Repositories#operation/CreateExternalRepository) request accepts.
+    To create such a folder, run the [Create New External Repository Folder](Cloud-
     Browser#operation/CreateNewExternalRepositoryFolder) request.</div><div
-    class=\"note\"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
+    class="note"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
     details from the storage provider separately for every folder, so the response time grows with the
     number of folders in the bucket or container. If the details of an individual folder cannot be
     obtained, the folder is still returned and the corresponding property is omitted.</div>
@@ -106,7 +106,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ExternalRepositoryBrowserModel]
@@ -130,18 +130,18 @@ def sync(
     body: ExternalRepositoryBrowserSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ExternalRepositoryBrowserModel | None:
-    r"""Get External Repository Folders
+    """Get External Repository Folders
 
      The HTTP POST request to the `/api/v1/cloudBrowser/externalRepositories` endpoint gets the storage
     folders that can be added as external repositories, together with the owner and the encryption
     detected on each folder.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint
-    does not return every folder in the bucket or container. It returns only folders that already
-    contain Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that
-    the [Add External Repository](External-Repositories#operation/CreateExternalRepository) request
-    accepts. To create such a folder, run the [Create New External Repository Folder](Cloud-
+    class="note"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint does
+    not return every folder in the bucket or container. It returns only folders that already contain
+    Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that the
+    [Add External Repository](External-Repositories#operation/CreateExternalRepository) request accepts.
+    To create such a folder, run the [Create New External Repository Folder](Cloud-
     Browser#operation/CreateNewExternalRepositoryFolder) request.</div><div
-    class=\"note\"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
+    class="note"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
     details from the storage provider separately for every folder, so the response time grows with the
     number of folders in the bucket or container. If the details of an individual folder cannot be
     obtained, the folder is still returned and the corresponding property is omitted.</div>
@@ -153,7 +153,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ExternalRepositoryBrowserModel
@@ -172,18 +172,18 @@ async def asyncio_detailed(
     body: ExternalRepositoryBrowserSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ExternalRepositoryBrowserModel]:
-    r"""Get External Repository Folders
+    """Get External Repository Folders
 
      The HTTP POST request to the `/api/v1/cloudBrowser/externalRepositories` endpoint gets the storage
     folders that can be added as external repositories, together with the owner and the encryption
     detected on each folder.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint
-    does not return every folder in the bucket or container. It returns only folders that already
-    contain Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that
-    the [Add External Repository](External-Repositories#operation/CreateExternalRepository) request
-    accepts. To create such a folder, run the [Create New External Repository Folder](Cloud-
+    class="note"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint does
+    not return every folder in the bucket or container. It returns only folders that already contain
+    Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that the
+    [Add External Repository](External-Repositories#operation/CreateExternalRepository) request accepts.
+    To create such a folder, run the [Create New External Repository Folder](Cloud-
     Browser#operation/CreateNewExternalRepositoryFolder) request.</div><div
-    class=\"note\"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
+    class="note"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
     details from the storage provider separately for every folder, so the response time grows with the
     number of folders in the bucket or container. If the details of an individual folder cannot be
     obtained, the folder is still returned and the corresponding property is omitted.</div>
@@ -195,7 +195,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ExternalRepositoryBrowserModel]
@@ -217,18 +217,18 @@ async def asyncio(
     body: ExternalRepositoryBrowserSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ExternalRepositoryBrowserModel | None:
-    r"""Get External Repository Folders
+    """Get External Repository Folders
 
      The HTTP POST request to the `/api/v1/cloudBrowser/externalRepositories` endpoint gets the storage
     folders that can be added as external repositories, together with the owner and the encryption
     detected on each folder.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint
-    does not return every folder in the bucket or container. It returns only folders that already
-    contain Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that
-    the [Add External Repository](External-Repositories#operation/CreateExternalRepository) request
-    accepts. To create such a folder, run the [Create New External Repository Folder](Cloud-
+    class="note"><strong>NOTE</strong><br>Unlike the `/api/v1/cloudBrowser` endpoint, this endpoint does
+    not return every folder in the bucket or container. It returns only folders that already contain
+    Veeam Backup for AWS, Microsoft Azure or Google Cloud repository data, that is, folders that the
+    [Add External Repository](External-Repositories#operation/CreateExternalRepository) request accepts.
+    To create such a folder, run the [Create New External Repository Folder](Cloud-
     Browser#operation/CreateNewExternalRepositoryFolder) request.</div><div
-    class=\"note\"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
+    class="note"><strong>NOTE</strong><br>Veeam Backup & Replication requests the owner and encryption
     details from the storage provider separately for every folder, so the response time grows with the
     number of folders in the bucket or container. If the details of an individual folder cannot be
     obtained, the folder is still returned and the corresponding property is omitted.</div>
@@ -240,7 +240,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ExternalRepositoryBrowserModel

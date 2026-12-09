@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_azure_compute_network_security_group_mode import EAzureComputeNetworkSecurityGroupMode
+from ..models.e_azure_compute_network_security_group_mode import (
+    EAzureComputeNetworkSecurityGroupMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AzureComputeNetworkSecurityGroupModel")
@@ -43,7 +45,7 @@ class AzureComputeNetworkSecurityGroupModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         mode = EAzureComputeNetworkSecurityGroupMode(d.pop("mode"))
 

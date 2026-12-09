@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -49,7 +49,9 @@ class HighAvailabilityClusterStatesModel:
 
         is_first_launch_after_failover = self.is_first_launch_after_failover
 
-        is_cluster_endpoint_migration_in_progress = self.is_cluster_endpoint_migration_in_progress
+        is_cluster_endpoint_migration_in_progress = (
+            self.is_cluster_endpoint_migration_in_progress
+        )
 
         last_online_time_utc = self.last_online_time_utc
 
@@ -78,7 +80,7 @@ class HighAvailabilityClusterStatesModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_creation_in_progress = d.pop("isCreationInProgress")
 
@@ -88,7 +90,9 @@ class HighAvailabilityClusterStatesModel:
 
         is_first_launch_after_failover = d.pop("isFirstLaunchAfterFailover")
 
-        is_cluster_endpoint_migration_in_progress = d.pop("isClusterEndpointMigrationInProgress")
+        is_cluster_endpoint_migration_in_progress = d.pop(
+            "isClusterEndpointMigrationInProgress"
+        )
 
         last_online_time_utc = d.pop("lastOnlineTimeUtc")
 

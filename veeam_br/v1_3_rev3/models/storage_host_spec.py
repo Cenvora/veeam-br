@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_storage_host_role import EStorageHostRole
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.storage_host_vi_backup_options_model import StorageHostViBackupOptionsModel
+    from ..models.storage_host_vi_backup_options_model import (
+        StorageHostViBackupOptionsModel,
+    )
 
 
 T = TypeVar("T", bound="StorageHostSpec")
@@ -85,8 +87,10 @@ class StorageHostSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.storage_host_vi_backup_options_model import StorageHostViBackupOptionsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.storage_host_vi_backup_options_model import (
+            StorageHostViBackupOptionsModel,
+        )
 
         d = dict(src_dict)
         storage_plugin_id = UUID(d.pop("storagePluginId"))

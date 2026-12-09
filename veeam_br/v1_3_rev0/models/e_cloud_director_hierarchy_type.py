@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudDirectorHierarchyType(str, Enum):
+class ECloudDirectorHierarchyType(StrEnum):
     DATASTORES = "Datastores"
     NETWORK = "Network"
     STORAGEPOLICIES = "StoragePolicies"

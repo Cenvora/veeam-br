@@ -1,7 +1,7 @@
 """Guards that pyproject.toml declares what the code actually imports.
 
 Regression test for https://github.com/Cenvora/veeam-br/issues/3, where the
-generated SDK imported attrs and python-dateutil without either being declared.
+generated SDK imported attrs (and, before 0.30.0, python-dateutil) without declaring them.
 """
 
 import ast
@@ -17,7 +17,7 @@ IMPORT_TO_DISTRIBUTION = {
     "attr": "attrs",
     "attrs": "attrs",
     "dateutil": "python-dateutil",
-    "httpx": "httpx",
+    "httpx2": "httpx2",
 }
 
 
@@ -59,15 +59,15 @@ def test_no_unused_dependencies(imported_distributions, declared_dependencies):
 
 
 def test_requires_python_matches_generated_syntax(repo_root):
-    """The generated SDK uses PEP 604 unions (str | None) in signatures, which
-    are evaluated at def time and require 3.10+."""
+    """The generated SDK imports typing.Self and enum.StrEnum, and parses dates with
+    datetime.fromisoformat, all of which require 3.11+."""
     with (repo_root / "pyproject.toml").open("rb") as fh:
         requires = tomllib.load(fh)["project"]["requires-python"]
-    assert requires == ">=3.10"
+    assert requires == ">=3.11"
 
 
 def test_running_interpreter_satisfies_requires_python():
-    assert sys.version_info >= (3, 10)
+    assert sys.version_info >= (3, 11)
 
 
 def _distribution_name(spec: str) -> str:

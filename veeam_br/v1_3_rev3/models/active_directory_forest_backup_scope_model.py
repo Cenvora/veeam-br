@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_inventory_scope_workload_type import EInventoryScopeWorkloadType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_backup_scope_item_model import ActiveDirectoryForestBackupScopeItemModel
+    from ..models.active_directory_forest_backup_scope_item_model import (
+        ActiveDirectoryForestBackupScopeItemModel,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestBackupScopeModel")
@@ -52,8 +54,10 @@ class ActiveDirectoryForestBackupScopeModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_backup_scope_item_model import ActiveDirectoryForestBackupScopeItemModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_backup_scope_item_model import (
+            ActiveDirectoryForestBackupScopeItemModel,
+        )
 
         d = dict(src_dict)
         type_ = EInventoryScopeWorkloadType(d.pop("type"))
@@ -63,7 +67,9 @@ class ActiveDirectoryForestBackupScopeModel:
         if _forests is not UNSET:
             forests = []
             for forests_item_data in _forests:
-                forests_item = ActiveDirectoryForestBackupScopeItemModel.from_dict(forests_item_data)
+                forests_item = ActiveDirectoryForestBackupScopeItemModel.from_dict(
+                    forests_item_data
+                )
 
                 forests.append(forests_item)
 

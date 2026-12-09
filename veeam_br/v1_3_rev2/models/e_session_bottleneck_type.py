@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESessionBottleneckType(str, Enum):
+class ESessionBottleneckType(StrEnum):
     NETWORK = "Network"
     NONE = "None"
     NOTDEFINED = "NotDefined"

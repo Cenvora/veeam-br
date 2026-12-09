@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="CertificateModel")
 
@@ -76,7 +75,7 @@ class CertificateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         thumbprint = d.pop("thumbprint")
 
@@ -92,9 +91,9 @@ class CertificateModel:
 
         issued_by = d.pop("issuedBy")
 
-        valid_from = isoparse(d.pop("validFrom"))
+        valid_from = datetime.datetime.fromisoformat(d.pop("validFrom"))
 
-        valid_by = isoparse(d.pop("validBy"))
+        valid_by = datetime.datetime.fromisoformat(d.pop("validBy"))
 
         certificate_model = cls(
             thumbprint=thumbprint,

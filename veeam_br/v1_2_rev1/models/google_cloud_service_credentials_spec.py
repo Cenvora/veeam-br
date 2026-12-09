@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.e_cloud_credentials_type import ECloudCredentialsType
-from ..models.e_google_cloud_service_credentials_creation_mode import EGoogleCloudServiceCredentialsCreationMode
+from ..models.e_google_cloud_service_credentials_creation_mode import (
+    EGoogleCloudServiceCredentialsCreationMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -63,7 +65,7 @@ class GoogleCloudServiceCredentialsSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.google_cloud_service_credentials_existing_account_spec import (
             GoogleCloudServiceCredentialsExistingAccountSpec,
         )
@@ -71,7 +73,9 @@ class GoogleCloudServiceCredentialsSpec:
         d = dict(src_dict)
         type_ = ECloudCredentialsType(d.pop("type"))
 
-        creation_mode = EGoogleCloudServiceCredentialsCreationMode(d.pop("creationMode"))
+        creation_mode = EGoogleCloudServiceCredentialsCreationMode(
+            d.pop("creationMode")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -80,7 +84,11 @@ class GoogleCloudServiceCredentialsSpec:
         if isinstance(_existing_account, Unset):
             existing_account = UNSET
         else:
-            existing_account = GoogleCloudServiceCredentialsExistingAccountSpec.from_dict(_existing_account)
+            existing_account = (
+                GoogleCloudServiceCredentialsExistingAccountSpec.from_dict(
+                    _existing_account
+                )
+            )
 
         google_cloud_service_credentials_spec = cls(
             type_=type_,

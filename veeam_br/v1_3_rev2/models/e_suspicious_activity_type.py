@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESuspiciousActivityType(str, Enum):
+class ESuspiciousActivityType(StrEnum):
     ANTIVIRUSSCAN = "AntivirusScan"
     DELETEDUSEFULFILES = "DeletedUsefulFiles"
     ENCRYPTEDDATA = "EncryptedData"

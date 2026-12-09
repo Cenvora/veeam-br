@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataInstantRestoreOverwriteMode(str, Enum):
+class EUnstructuredDataInstantRestoreOverwriteMode(StrEnum):
     OVERWRITE = "Overwrite"
     REPLACEOLDER = "ReplaceOlder"
 

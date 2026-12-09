@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHyperVInventoryType(str, Enum):
+class EHyperVInventoryType(StrEnum):
     CLUSTER = "Cluster"
     CLUSTERVOLUME = "ClusterVolume"
     CSV = "CSV"

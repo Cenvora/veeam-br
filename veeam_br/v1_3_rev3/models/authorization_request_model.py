@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_authorization_request_entity_type import EAuthorizationRequestEntityType
 from ..models.e_authorization_request_state import EAuthorizationRequestState
@@ -103,7 +102,7 @@ class AuthorizationRequestModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -111,7 +110,7 @@ class AuthorizationRequestModel:
 
         state = EAuthorizationRequestState(d.pop("state"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         created_by = d.pop("createdBy")
 
@@ -124,14 +123,14 @@ class AuthorizationRequestModel:
         if isinstance(_expiration_time, Unset):
             expiration_time = UNSET
         else:
-            expiration_time = isoparse(_expiration_time)
+            expiration_time = datetime.datetime.fromisoformat(_expiration_time)
 
         _last_changed_time = d.pop("lastChangedTime", UNSET)
         last_changed_time: datetime.datetime | Unset
         if isinstance(_last_changed_time, Unset):
             last_changed_time = UNSET
         else:
-            last_changed_time = isoparse(_last_changed_time)
+            last_changed_time = datetime.datetime.fromisoformat(_last_changed_time)
 
         last_changed_by = d.pop("lastChangedBy", UNSET)
 

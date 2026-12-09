@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,9 +14,15 @@ if TYPE_CHECKING:
     from ..models.agent_backup_policy_storage_model import AgentBackupPolicyStorageModel
     from ..models.agent_object_model import AgentObjectModel
     from ..models.backup_schedule_model_daily import BackupScheduleModelDaily
-    from ..models.linux_agent_backup_job_files_model import LinuxAgentBackupJobFilesModel
-    from ..models.linux_agent_backup_job_guest_processing_model import LinuxAgentBackupJobGuestProcessingModel
-    from ..models.linux_agent_backup_job_volumes_model import LinuxAgentBackupJobVolumesModel
+    from ..models.linux_agent_backup_job_files_model import (
+        LinuxAgentBackupJobFilesModel,
+    )
+    from ..models.linux_agent_backup_job_guest_processing_model import (
+        LinuxAgentBackupJobGuestProcessingModel,
+    )
+    from ..models.linux_agent_backup_job_volumes_model import (
+        LinuxAgentBackupJobVolumesModel,
+    )
 
 
 T = TypeVar("T", bound="LinuxAgentManagementBackupWorkstationPolicySpec")
@@ -105,7 +111,9 @@ class LinuxAgentManagementBackupWorkstationPolicySpec:
         if computers is not UNSET:
             field_dict["computers"] = computers
         if use_snapshotless_file_level_backup is not UNSET:
-            field_dict["useSnapshotlessFileLevelBackup"] = use_snapshotless_file_level_backup
+            field_dict["useSnapshotlessFileLevelBackup"] = (
+                use_snapshotless_file_level_backup
+            )
         if volumes is not UNSET:
             field_dict["volumes"] = volumes
         if files is not UNSET:
@@ -118,13 +126,21 @@ class LinuxAgentManagementBackupWorkstationPolicySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_policy_storage_model import AgentBackupPolicyStorageModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_policy_storage_model import (
+            AgentBackupPolicyStorageModel,
+        )
         from ..models.agent_object_model import AgentObjectModel
         from ..models.backup_schedule_model_daily import BackupScheduleModelDaily
-        from ..models.linux_agent_backup_job_files_model import LinuxAgentBackupJobFilesModel
-        from ..models.linux_agent_backup_job_guest_processing_model import LinuxAgentBackupJobGuestProcessingModel
-        from ..models.linux_agent_backup_job_volumes_model import LinuxAgentBackupJobVolumesModel
+        from ..models.linux_agent_backup_job_files_model import (
+            LinuxAgentBackupJobFilesModel,
+        )
+        from ..models.linux_agent_backup_job_guest_processing_model import (
+            LinuxAgentBackupJobGuestProcessingModel,
+        )
+        from ..models.linux_agent_backup_job_volumes_model import (
+            LinuxAgentBackupJobVolumesModel,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -146,7 +162,9 @@ class LinuxAgentManagementBackupWorkstationPolicySpec:
 
                 computers.append(computers_item)
 
-        use_snapshotless_file_level_backup = d.pop("useSnapshotlessFileLevelBackup", UNSET)
+        use_snapshotless_file_level_backup = d.pop(
+            "useSnapshotlessFileLevelBackup", UNSET
+        )
 
         _volumes = d.pop("volumes", UNSET)
         volumes: LinuxAgentBackupJobVolumesModel | Unset
@@ -167,7 +185,9 @@ class LinuxAgentManagementBackupWorkstationPolicySpec:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = LinuxAgentBackupJobGuestProcessingModel.from_dict(_guest_processing)
+            guest_processing = LinuxAgentBackupJobGuestProcessingModel.from_dict(
+                _guest_processing
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupScheduleModelDaily | Unset

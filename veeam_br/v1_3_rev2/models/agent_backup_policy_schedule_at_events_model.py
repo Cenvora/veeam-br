@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agent_backup_policy_backup_timeout_model import AgentBackupPolicyBackupTimeoutModel
+    from ..models.agent_backup_policy_backup_timeout_model import (
+        AgentBackupPolicyBackupTimeoutModel,
+    )
 
 
 T = TypeVar("T", bound="AgentBackupPolicyScheduleAtEventsModel")
@@ -68,8 +70,10 @@ class AgentBackupPolicyScheduleAtEventsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_policy_backup_timeout_model import AgentBackupPolicyBackupTimeoutModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_policy_backup_timeout_model import (
+            AgentBackupPolicyBackupTimeoutModel,
+        )
 
         d = dict(src_dict)
         backup_at_lock = d.pop("backupAtLock", UNSET)
@@ -85,7 +89,9 @@ class AgentBackupPolicyScheduleAtEventsModel:
         if isinstance(_backup_timeout, Unset):
             backup_timeout = UNSET
         else:
-            backup_timeout = AgentBackupPolicyBackupTimeoutModel.from_dict(_backup_timeout)
+            backup_timeout = AgentBackupPolicyBackupTimeoutModel.from_dict(
+                _backup_timeout
+            )
 
         agent_backup_policy_schedule_at_events_model = cls(
             backup_at_lock=backup_at_lock,

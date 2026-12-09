@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_object_restore_points_filters_order_column import EObjectRestorePointsFiltersOrderColumn
+from ..models.e_object_restore_points_filters_order_column import (
+    EObjectRestorePointsFiltersOrderColumn,
+)
 from ..models.e_platform_type import EPlatformType
 from ..models.e_restore_point_type import ERestorePointType
 from ..models.e_suspicious_activity_severity import ESuspiciousActivitySeverity
@@ -146,7 +147,7 @@ class ObjectRestorePointsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -166,14 +167,18 @@ class ObjectRestorePointsFilters:
         if isinstance(_created_after_filter, Unset):
             created_after_filter = UNSET
         else:
-            created_after_filter = isoparse(_created_after_filter)
+            created_after_filter = datetime.datetime.fromisoformat(
+                _created_after_filter
+            )
 
         _created_before_filter = d.pop("createdBeforeFilter", UNSET)
         created_before_filter: datetime.datetime | Unset
         if isinstance(_created_before_filter, Unset):
             created_before_filter = UNSET
         else:
-            created_before_filter = isoparse(_created_before_filter)
+            created_before_filter = datetime.datetime.fromisoformat(
+                _created_before_filter
+            )
 
         name_filter = d.pop("nameFilter", UNSET)
 
@@ -210,7 +215,9 @@ class ObjectRestorePointsFilters:
         if _malware_status_filter is not UNSET:
             malware_status_filter = []
             for malware_status_filter_item_data in _malware_status_filter:
-                malware_status_filter_item = ESuspiciousActivitySeverity(malware_status_filter_item_data)
+                malware_status_filter_item = ESuspiciousActivitySeverity(
+                    malware_status_filter_item_data
+                )
 
                 malware_status_filter.append(malware_status_filter_item)
 
@@ -223,7 +230,9 @@ class ObjectRestorePointsFilters:
 
                 type_filter.append(type_filter_item)
 
-        exclude_snapshot_type_filter = cast(list[int], d.pop("excludeSnapshotTypeFilter", UNSET))
+        exclude_snapshot_type_filter = cast(
+            list[int], d.pop("excludeSnapshotTypeFilter", UNSET)
+        )
 
         object_restore_points_filters = cls(
             skip=skip,

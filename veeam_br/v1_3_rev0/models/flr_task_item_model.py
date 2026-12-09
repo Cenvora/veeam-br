@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_flr_item_restore_status import EFlrItemRestoreStatus
 from ..models.e_flr_item_type import EFlrItemType
@@ -112,7 +111,7 @@ class FlrTaskItemModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         item_type = EFlrItemType(d.pop("itemType"))
 
@@ -128,9 +127,11 @@ class FlrTaskItemModel:
 
         job_name = d.pop("jobName")
 
-        restore_start_time = isoparse(d.pop("restoreStartTime"))
+        restore_start_time = datetime.datetime.fromisoformat(d.pop("restoreStartTime"))
 
-        restore_finish_time = isoparse(d.pop("restoreFinishTime"))
+        restore_finish_time = datetime.datetime.fromisoformat(
+            d.pop("restoreFinishTime")
+        )
 
         restore_session_id = UUID(d.pop("restoreSessionId"))
 
@@ -150,7 +151,7 @@ class FlrTaskItemModel:
         if isinstance(_restore_point_date, Unset):
             restore_point_date = UNSET
         else:
-            restore_point_date = isoparse(_restore_point_date)
+            restore_point_date = datetime.datetime.fromisoformat(_restore_point_date)
 
         flr_task_item_model = cls(
             item_type=item_type,

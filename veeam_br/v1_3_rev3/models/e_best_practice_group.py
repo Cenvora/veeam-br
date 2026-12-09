@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBestPracticeGroup(str, Enum):
+class EBestPracticeGroup(StrEnum):
     GENERAL = "General"
     PRODUCT = "Product"
 

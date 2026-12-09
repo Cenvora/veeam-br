@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureInstantVMRecoveryMountsFiltersOrderColumn(str, Enum):
+class EAzureInstantVMRecoveryMountsFiltersOrderColumn(StrEnum):
     NAME = "name"
     STATE = "state"
 

@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_cloud_credentials_type import ECloudCredentialsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_compute_cloud_credentials_deployment_model import AzureComputeCloudCredentialsDeploymentModel
+    from ..models.azure_compute_cloud_credentials_deployment_model import (
+        AzureComputeCloudCredentialsDeploymentModel,
+    )
     from ..models.azure_compute_cloud_credentials_subscription_model import (
         AzureComputeCloudCredentialsSubscriptionModel,
     )
@@ -88,7 +89,7 @@ class AzureComputeCloudCredentialsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_compute_cloud_credentials_deployment_model import (
             AzureComputeCloudCredentialsDeploymentModel,
         )
@@ -103,9 +104,13 @@ class AzureComputeCloudCredentialsModel:
 
         connection_name = d.pop("connectionName")
 
-        deployment = AzureComputeCloudCredentialsDeploymentModel.from_dict(d.pop("deployment"))
+        deployment = AzureComputeCloudCredentialsDeploymentModel.from_dict(
+            d.pop("deployment")
+        )
 
-        subscription = AzureComputeCloudCredentialsSubscriptionModel.from_dict(d.pop("subscription"))
+        subscription = AzureComputeCloudCredentialsSubscriptionModel.from_dict(
+            d.pop("subscription")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -114,7 +119,7 @@ class AzureComputeCloudCredentialsModel:
         if isinstance(_last_modified, Unset):
             last_modified = UNSET
         else:
-            last_modified = isoparse(_last_modified)
+            last_modified = datetime.datetime.fromisoformat(_last_modified)
 
         unique_id = d.pop("uniqueId", UNSET)
 

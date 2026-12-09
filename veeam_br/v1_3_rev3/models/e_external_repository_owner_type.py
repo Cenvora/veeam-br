@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EExternalRepositoryOwnerType(str, Enum):
+class EExternalRepositoryOwnerType(StrEnum):
     VAL = "VAL"
     VAW = "VAW"
     VBR = "VBR"

@@ -2,19 +2,22 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_active_directory_forest_connection_status import EActiveDirectoryForestConnectionStatus
+from ..models.e_active_directory_forest_connection_status import (
+    EActiveDirectoryForestConnectionStatus,
+)
 from ..models.e_active_directory_sla_mode import EActiveDirectorySlaMode
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_state_domain_model import ActiveDirectoryForestStateDomainModel
+    from ..models.active_directory_forest_state_domain_model import (
+        ActiveDirectoryForestStateDomainModel,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestStateModel")
@@ -168,8 +171,10 @@ class ActiveDirectoryForestStateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_state_domain_model import ActiveDirectoryForestStateDomainModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_state_domain_model import (
+            ActiveDirectoryForestStateDomainModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -182,7 +187,9 @@ class ActiveDirectoryForestStateModel:
 
         sla_mode = EActiveDirectorySlaMode(d.pop("slaMode"))
 
-        connection_status = EActiveDirectoryForestConnectionStatus(d.pop("connectionStatus"))
+        connection_status = EActiveDirectoryForestConnectionStatus(
+            d.pop("connectionStatus")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -191,7 +198,7 @@ class ActiveDirectoryForestStateModel:
         if isinstance(_last_rescan_time, Unset):
             last_rescan_time = UNSET
         else:
-            last_rescan_time = isoparse(_last_rescan_time)
+            last_rescan_time = datetime.datetime.fromisoformat(_last_rescan_time)
 
         _last_session_id = d.pop("lastSessionId", UNSET)
         last_session_id: UUID | Unset
@@ -205,21 +212,25 @@ class ActiveDirectoryForestStateModel:
         if isinstance(_last_session_time, Unset):
             last_session_time = UNSET
         else:
-            last_session_time = isoparse(_last_session_time)
+            last_session_time = datetime.datetime.fromisoformat(_last_session_time)
 
         _last_connection_check_time = d.pop("lastConnectionCheckTime", UNSET)
         last_connection_check_time: datetime.datetime | Unset
         if isinstance(_last_connection_check_time, Unset):
             last_connection_check_time = UNSET
         else:
-            last_connection_check_time = isoparse(_last_connection_check_time)
+            last_connection_check_time = datetime.datetime.fromisoformat(
+                _last_connection_check_time
+            )
 
         _domains = d.pop("domains", UNSET)
         domains: list[ActiveDirectoryForestStateDomainModel] | Unset = UNSET
         if _domains is not UNSET:
             domains = []
             for domains_item_data in _domains:
-                domains_item = ActiveDirectoryForestStateDomainModel.from_dict(domains_item_data)
+                domains_item = ActiveDirectoryForestStateDomainModel.from_dict(
+                    domains_item_data
+                )
 
                 domains.append(domains_item)
 
@@ -230,7 +241,7 @@ class ActiveDirectoryForestStateModel:
         if isinstance(_next_rescan_time, Unset):
             next_rescan_time = UNSET
         else:
-            next_rescan_time = isoparse(_next_rescan_time)
+            next_rescan_time = datetime.datetime.fromisoformat(_next_rescan_time)
 
         active_directory_forest_state_model = cls(
             id=id,

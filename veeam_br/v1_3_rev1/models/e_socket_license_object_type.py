@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESocketLicenseObjectType(str, Enum):
+class ESocketLicenseObjectType(StrEnum):
     HYPERV = "HyperV"
     UNIVERSAL = "Universal"
     UNLICENSED = "Unlicensed"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EColdStorageRetrievalMode(str, Enum):
+class EColdStorageRetrievalMode(StrEnum):
     AMAZONBULK = "AmazonBulk"
     AMAZONEXPEDITED = "AmazonExpedited"
     AMAZONSTANDARD = "AmazonStandard"

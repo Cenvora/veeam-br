@@ -1,8 +1,9 @@
 import asyncio
 import importlib
 import ssl
+from datetime import UTC
 
-import httpx
+import httpx2
 import pytest
 
 from veeam_br.client import VeeamClient, _camel_to_snake
@@ -75,7 +76,7 @@ def test_camel_to_snake(camel, snake):
 def test_store_token_records_aware_expiry():
     """Expiry is compared against datetime.now(timezone.utc); a naive value
     would raise TypeError on the next refresh check."""
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
 
     class FakeToken:
         access_token = "access"
@@ -83,7 +84,7 @@ def test_store_token_records_aware_expiry():
         expires_in = 900
 
     vc = make_client()
-    before = datetime.now(timezone.utc)
+    before = datetime.now(UTC)
     vc._store_token(FakeToken(), lambda **kwargs: object())
 
     assert vc._expires_at.tzinfo is not None
@@ -125,9 +126,9 @@ async def test_call_respects_explicit_api_version():
 
 def _far_future():
     """Timezone-aware UTC, matching how VeeamClient stores token expiry."""
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
 
-    return datetime.now(timezone.utc) + timedelta(hours=1)
+    return datetime.now(UTC) + timedelta(hours=1)
 
 
 # ---------------------------------------------------------------------------
@@ -316,7 +317,11 @@ def _refusing_login_modules():
 
 
 def test_exception_hierarchy():
-    from veeam_br.exceptions import VeeamAuthenticationError, VeeamError, VeeamSessionError
+    from veeam_br.exceptions import (
+        VeeamAuthenticationError,
+        VeeamError,
+        VeeamSessionError,
+    )
 
     for cls in (VeeamAuthenticationError, VeeamSessionError):
         assert issubclass(cls, VeeamError)
@@ -471,8 +476,8 @@ async def test_non_transport_refresh_exception_falls_back_to_password(monkeypatc
 
 
 TRANSPORT_ERRORS = [
-    httpx.ConnectError("connection refused"),
-    httpx.ReadTimeout("read timed out"),
+    httpx2.ConnectError("connection refused"),
+    httpx2.ReadTimeout("read timed out"),
     OSError("network unreachable"),
     TimeoutError(),
 ]
@@ -525,7 +530,7 @@ async def test_transport_error_during_fallback_login_propagates(monkeypatch):
     """Refresh refused, then the password login cannot reach the server."""
     from veeam_br.exceptions import VeeamError
 
-    error = httpx.ConnectError("connection refused")
+    error = httpx2.ConnectError("connection refused")
 
     async def create_token(grant):
         if grant == "refresh_token":
@@ -536,7 +541,7 @@ async def test_transport_error_during_fallback_login_propagates(monkeypatch):
 
     vc = make_client()
     _expired_session(vc)
-    with pytest.raises(httpx.ConnectError) as excinfo:
+    with pytest.raises(httpx2.ConnectError) as excinfo:
         await vc._refresh_token_if_needed()
     assert excinfo.value is error
     assert not isinstance(excinfo.value, VeeamError)
@@ -647,7 +652,7 @@ async def test_refresh_closes_replaced_client(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_closing_skips_clients_that_never_opened_a_connection():
-    """The generated clients create their httpx client lazily."""
+    """The generated clients create their httpx2 client lazily."""
     vc = make_client()
     unused = RecordingClient.__new__(RecordingClient)
     unused._async_client = None
@@ -692,21 +697,21 @@ async def test_async_context_manager_closes():
 # ---------------------------------------------------------------------------
 # Timeouts
 #
-# The generated clients default to timeout=None, which httpx treats as "wait forever":
+# The generated clients default to timeout=None, which httpx2 treats as "wait forever":
 # one hung server blocked the caller indefinitely.
 # ---------------------------------------------------------------------------
 
 
 def test_default_timeout():
-    assert make_client().timeout == httpx.Timeout(30.0)
+    assert make_client().timeout == httpx2.Timeout(30.0)
 
 
 def test_float_timeout_is_converted():
-    assert make_client(timeout=5).timeout == httpx.Timeout(5)
+    assert make_client(timeout=5).timeout == httpx2.Timeout(5)
 
 
 def test_timeout_object_is_kept():
-    custom = httpx.Timeout(10.0, connect=3.0)
+    custom = httpx2.Timeout(10.0, connect=3.0)
     assert make_client(timeout=custom).timeout is custom
 
 
@@ -731,15 +736,15 @@ async def test_timeout_and_ssl_reach_every_generated_client(monkeypatch):
 
     assert len(instances) == 3  # unauthenticated, authenticated, refreshed
     for instance in instances:
-        assert instance.kwargs["timeout"] == httpx.Timeout(7.5)
+        assert instance.kwargs["timeout"] == httpx2.Timeout(7.5)
         assert instance.kwargs["verify_ssl"] is ctx
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("package", sorted(set(VERSION_TO_PACKAGE.values())))
 async def test_real_generated_clients_apply_timeout(monkeypatch, package):
-    """The generated clients hand timeout= through to the httpx client they build,
-    and close() closes that httpx client."""
+    """The generated clients hand timeout= through to the httpx2 client they build,
+    and close() closes that httpx2 client."""
     version = next(v for v, p in VERSION_TO_PACKAGE.items() if p == package)
     real_import = importlib.import_module
 
@@ -759,7 +764,7 @@ async def test_real_generated_clients_apply_timeout(monkeypatch, package):
     await vc.connect()
 
     httpx_client = vc._client.get_async_httpx_client()
-    assert httpx_client.timeout == httpx.Timeout(4.0)
+    assert httpx_client.timeout == httpx2.Timeout(4.0)
 
     await vc.close()
     assert httpx_client.is_closed

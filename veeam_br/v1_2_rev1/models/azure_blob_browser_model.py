@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,7 +12,9 @@ from ..models.e_cloud_service_type import ECloudServiceType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_blob_container_browser_model import AzureBlobContainerBrowserModel
+    from ..models.azure_blob_container_browser_model import (
+        AzureBlobContainerBrowserModel,
+    )
 
 
 T = TypeVar("T", bound="AzureBlobBrowserModel")
@@ -75,8 +77,10 @@ class AzureBlobBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_blob_container_browser_model import AzureBlobContainerBrowserModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_blob_container_browser_model import (
+            AzureBlobContainerBrowserModel,
+        )
 
         d = dict(src_dict)
         credentials_id = UUID(d.pop("credentialsId"))
@@ -102,7 +106,9 @@ class AzureBlobBrowserModel:
         if _containers is not UNSET:
             containers = []
             for containers_item_data in _containers:
-                containers_item = AzureBlobContainerBrowserModel.from_dict(containers_item_data)
+                containers_item = AzureBlobContainerBrowserModel.from_dict(
+                    containers_item_data
+                )
 
                 containers.append(containers_item)
 

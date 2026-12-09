@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | JobImportSpecCollection | None:
     if response.status_code == 200:
         response_200 = JobImportSpecCollection.from_dict(response.json())
@@ -68,7 +68,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | JobImportSpecCollection]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -84,10 +84,10 @@ def sync_detailed(
     body: JobExportSpec | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Response[Error | JobImportSpecCollection]:
-    r"""Export Jobs
+    """Export Jobs
 
      The HTTP POST request to the `/api/v1/automation/jobs/export` endpoint exports jobs from Veeam
-    Backup & Replication.<p> <div class=\"note\"><strong>NOTE</strong><br>In this REST API version, you
+    Backup & Replication.<p> <div class="note"><strong>NOTE</strong><br>In this REST API version, you
     can export VMware vSphere backup jobs only.</div><p>**Available to**&#58; Backup Administrator.</p>
 
     Args:
@@ -96,7 +96,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | JobImportSpecCollection]
@@ -120,10 +120,10 @@ def sync(
     body: JobExportSpec | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Error | JobImportSpecCollection | None:
-    r"""Export Jobs
+    """Export Jobs
 
      The HTTP POST request to the `/api/v1/automation/jobs/export` endpoint exports jobs from Veeam
-    Backup & Replication.<p> <div class=\"note\"><strong>NOTE</strong><br>In this REST API version, you
+    Backup & Replication.<p> <div class="note"><strong>NOTE</strong><br>In this REST API version, you
     can export VMware vSphere backup jobs only.</div><p>**Available to**&#58; Backup Administrator.</p>
 
     Args:
@@ -132,7 +132,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | JobImportSpecCollection
@@ -151,10 +151,10 @@ async def asyncio_detailed(
     body: JobExportSpec | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Response[Error | JobImportSpecCollection]:
-    r"""Export Jobs
+    """Export Jobs
 
      The HTTP POST request to the `/api/v1/automation/jobs/export` endpoint exports jobs from Veeam
-    Backup & Replication.<p> <div class=\"note\"><strong>NOTE</strong><br>In this REST API version, you
+    Backup & Replication.<p> <div class="note"><strong>NOTE</strong><br>In this REST API version, you
     can export VMware vSphere backup jobs only.</div><p>**Available to**&#58; Backup Administrator.</p>
 
     Args:
@@ -163,7 +163,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | JobImportSpecCollection]
@@ -185,10 +185,10 @@ async def asyncio(
     body: JobExportSpec | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Error | JobImportSpecCollection | None:
-    r"""Export Jobs
+    """Export Jobs
 
      The HTTP POST request to the `/api/v1/automation/jobs/export` endpoint exports jobs from Veeam
-    Backup & Replication.<p> <div class=\"note\"><strong>NOTE</strong><br>In this REST API version, you
+    Backup & Replication.<p> <div class="note"><strong>NOTE</strong><br>In this REST API version, you
     can export VMware vSphere backup jobs only.</div><p>**Available to**&#58; Backup Administrator.</p>
 
     Args:
@@ -197,7 +197,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | JobImportSpecCollection

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAmazonS3GlacierStorageClass(str, Enum):
+class EAmazonS3GlacierStorageClass(StrEnum):
     DEEPARCHIVE = "DeepArchive"
     FLEXIBLERETRIEVAL = "FlexibleRetrieval"
     INSTANTRETRIEVAL = "InstantRetrieval"

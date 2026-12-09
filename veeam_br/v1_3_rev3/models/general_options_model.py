@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,9 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.general_options_email_notifications_model import GeneralOptionsEmailNotificationsModel
-    from ..models.general_options_notifications_model import GeneralOptionsNotificationsModel
-    from ..models.general_options_siem_integration_model import GeneralOptionsSiemIntegrationModel
+    from ..models.general_options_email_notifications_model import (
+        GeneralOptionsEmailNotificationsModel,
+    )
+    from ..models.general_options_notifications_model import (
+        GeneralOptionsNotificationsModel,
+    )
+    from ..models.general_options_siem_integration_model import (
+        GeneralOptionsSiemIntegrationModel,
+    )
 
 
 T = TypeVar("T", bound="GeneralOptionsModel")
@@ -63,24 +69,36 @@ class GeneralOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.general_options_email_notifications_model import GeneralOptionsEmailNotificationsModel
-        from ..models.general_options_notifications_model import GeneralOptionsNotificationsModel
-        from ..models.general_options_siem_integration_model import GeneralOptionsSiemIntegrationModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.general_options_email_notifications_model import (
+            GeneralOptionsEmailNotificationsModel,
+        )
+        from ..models.general_options_notifications_model import (
+            GeneralOptionsNotificationsModel,
+        )
+        from ..models.general_options_siem_integration_model import (
+            GeneralOptionsSiemIntegrationModel,
+        )
 
         d = dict(src_dict)
         notification_enabled = d.pop("notificationEnabled")
 
-        notifications = GeneralOptionsNotificationsModel.from_dict(d.pop("notifications"))
+        notifications = GeneralOptionsNotificationsModel.from_dict(
+            d.pop("notifications")
+        )
 
-        siem_integration = GeneralOptionsSiemIntegrationModel.from_dict(d.pop("siemIntegration"))
+        siem_integration = GeneralOptionsSiemIntegrationModel.from_dict(
+            d.pop("siemIntegration")
+        )
 
         _email_settings = d.pop("emailSettings", UNSET)
         email_settings: GeneralOptionsEmailNotificationsModel | Unset
         if isinstance(_email_settings, Unset):
             email_settings = UNSET
         else:
-            email_settings = GeneralOptionsEmailNotificationsModel.from_dict(_email_settings)
+            email_settings = GeneralOptionsEmailNotificationsModel.from_dict(
+                _email_settings
+            )
 
         general_options_model = cls(
             notification_enabled=notification_enabled,

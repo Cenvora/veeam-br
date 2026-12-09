@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudCredentialsFiltersOrderColumn(str, Enum):
+class ECloudCredentialsFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     LASTMODIFIED = "LastModified"
     NAME = "Name"

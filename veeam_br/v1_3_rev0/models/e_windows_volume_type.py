@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EWindowsVolumeType(str, Enum):
+class EWindowsVolumeType(StrEnum):
     CUSTOM = "Custom"
     OS = "OS"
 

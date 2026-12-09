@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 if TYPE_CHECKING:
     from ..models.advanced_smtp_options_model import AdvancedSmtpOptionsModel
@@ -94,7 +93,7 @@ class GeneralOptionsEmailNotificationsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.advanced_smtp_options_model import AdvancedSmtpOptionsModel
 
         d = dict(src_dict)
@@ -102,7 +101,9 @@ class GeneralOptionsEmailNotificationsModel:
 
         smtp_server_name = d.pop("smtpServerName")
 
-        advanced_smtp_options = AdvancedSmtpOptionsModel.from_dict(d.pop("advancedSmtpOptions"))
+        advanced_smtp_options = AdvancedSmtpOptionsModel.from_dict(
+            d.pop("advancedSmtpOptions")
+        )
 
         from_ = d.pop("from")
 
@@ -110,7 +111,9 @@ class GeneralOptionsEmailNotificationsModel:
 
         subject = d.pop("subject")
 
-        send_daily_reports_at = isoparse(d.pop("sendDailyReportsAt"))
+        send_daily_reports_at = datetime.datetime.fromisoformat(
+            d.pop("sendDailyReportsAt")
+        )
 
         notify_on_success = d.pop("notifyOnSuccess")
 

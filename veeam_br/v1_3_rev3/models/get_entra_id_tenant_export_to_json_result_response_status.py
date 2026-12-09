@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetEntraIdTenantExportToJsonResultResponseStatus(str, Enum):
+class GetEntraIdTenantExportToJsonResultResponseStatus(StrEnum):
     FAILURE = "Failure"
     RUNNING = "Running"
     SUCCESS = "Success"

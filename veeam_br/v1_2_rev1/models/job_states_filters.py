@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_job_states_filters_order_column import EJobStatesFiltersOrderColumn
 from ..models.e_job_status import EJobStatus
@@ -146,7 +145,7 @@ class JobStatesFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -203,14 +202,18 @@ class JobStatesFilters:
         if isinstance(_last_run_after_filter, Unset):
             last_run_after_filter = UNSET
         else:
-            last_run_after_filter = isoparse(_last_run_after_filter)
+            last_run_after_filter = datetime.datetime.fromisoformat(
+                _last_run_after_filter
+            )
 
         _last_run_before_filter = d.pop("lastRunBeforeFilter", UNSET)
         last_run_before_filter: datetime.datetime | Unset
         if isinstance(_last_run_before_filter, Unset):
             last_run_before_filter = UNSET
         else:
-            last_run_before_filter = isoparse(_last_run_before_filter)
+            last_run_before_filter = datetime.datetime.fromisoformat(
+                _last_run_before_filter
+            )
 
         is_high_priority_job_filter = d.pop("isHighPriorityJobFilter", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHaPatroniNodeState(str, Enum):
+class EHaPatroniNodeState(StrEnum):
     CRASHED = "Crashed"
     CREATINGREPLICA = "CreatingReplica"
     INARCHIVERECOVERY = "InArchiveRecovery"

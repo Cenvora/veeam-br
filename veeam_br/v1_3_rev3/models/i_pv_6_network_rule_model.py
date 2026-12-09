@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -74,7 +74,7 @@ class IPv6NetworkRuleModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         source_i_pv_6_address = d.pop("sourceIPv6Address")
 
@@ -91,7 +91,9 @@ class IPv6NetworkRuleModel:
                 return data
             return cast(None | str | Unset, data)
 
-        target_default_gateway = _parse_target_default_gateway(d.pop("targetDefaultGateway", UNSET))
+        target_default_gateway = _parse_target_default_gateway(
+            d.pop("targetDefaultGateway", UNSET)
+        )
 
         preferred_dns_server = d.pop("preferredDNSServer", UNSET)
 

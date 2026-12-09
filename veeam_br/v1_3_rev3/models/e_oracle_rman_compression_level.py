@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOracleRmanCompressionLevel(str, Enum):
+class EOracleRmanCompressionLevel(StrEnum):
     BASIC = "Basic"
     HIGH = "High"
     LOW = "Low"

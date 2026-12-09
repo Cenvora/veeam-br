@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_instant_recovery_mount_state import EInstantRecoveryMountState
 from ..types import UNSET, Unset
@@ -87,7 +86,7 @@ class InstantHvVMRecoveryMount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.instant_hv_vm_recovery_spec import InstantHvVMRecoverySpec
 
         d = dict(src_dict)
@@ -103,7 +102,7 @@ class InstantHvVMRecoveryMount:
 
         job_name = d.pop("jobName")
 
-        restore_point_date = isoparse(d.pop("restorePointDate"))
+        restore_point_date = datetime.datetime.fromisoformat(d.pop("restorePointDate"))
 
         host_name = d.pop("hostName", UNSET)
 

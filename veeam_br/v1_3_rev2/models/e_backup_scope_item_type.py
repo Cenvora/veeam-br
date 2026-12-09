@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupScopeItemType(str, Enum):
+class EBackupScopeItemType(StrEnum):
     BACKUP = "Backup"
     SNAPSHOT = "Snapshot"
 

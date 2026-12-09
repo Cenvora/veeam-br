@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPartitionRole(str, Enum):
+class EPartitionRole(StrEnum):
     BOOT = "Boot"
     MSR = "Msr"
     NONE = "None"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDetectionEngine(str, Enum):
+class EDetectionEngine(StrEnum):
     EXTERNAL = "External"
     VEEAMTHREATHUNTER = "VeeamThreatHunter"
 

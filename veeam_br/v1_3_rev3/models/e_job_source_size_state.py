@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobSourceSizeState(str, Enum):
+class EJobSourceSizeState(StrEnum):
     CALCULATED = "Calculated"
     CALCULATING = "Calculating"
     FAILED = "Failed"

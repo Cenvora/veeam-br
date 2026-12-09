@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_computer_recovery_token_filters_order_column import EComputerRecoveryTokenFiltersOrderColumn
+from ..models.e_computer_recovery_token_filters_order_column import (
+    EComputerRecoveryTokenFiltersOrderColumn,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ComputerRecoveryTokenFilters")
@@ -82,7 +83,7 @@ class ComputerRecoveryTokenFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -104,14 +105,18 @@ class ComputerRecoveryTokenFilters:
         if isinstance(_expiration_date_before, Unset):
             expiration_date_before = UNSET
         else:
-            expiration_date_before = isoparse(_expiration_date_before)
+            expiration_date_before = datetime.datetime.fromisoformat(
+                _expiration_date_before
+            )
 
         _expiration_date_after = d.pop("expirationDateAfter", UNSET)
         expiration_date_after: datetime.datetime | Unset
         if isinstance(_expiration_date_after, Unset):
             expiration_date_after = UNSET
         else:
-            expiration_date_after = isoparse(_expiration_date_after)
+            expiration_date_after = datetime.datetime.fromisoformat(
+                _expiration_date_after
+            )
 
         computer_recovery_token_filters = cls(
             skip=skip,

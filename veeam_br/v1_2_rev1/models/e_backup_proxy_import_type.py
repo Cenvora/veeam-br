@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupProxyImportType(str, Enum):
+class EBackupProxyImportType(StrEnum):
     VMWARE = "vmware"
 
     def __str__(self) -> str:

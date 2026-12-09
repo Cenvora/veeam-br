@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiskCreationMode(str, Enum):
+class EDiskCreationMode(StrEnum):
     SOURCE = "Source"
     THICK = "Thick"
     THICKEAGERZEROED = "ThickEagerZeroed"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -30,7 +30,9 @@ class UnstructuredDataInventoryBrowseSessionsFilters:
 
     skip: int | Unset = UNSET
     limit: int | Unset = UNSET
-    order_column: EUnstructuredDataInventoryBrowseSessionsFiltersOrderColumn | Unset = UNSET
+    order_column: EUnstructuredDataInventoryBrowseSessionsFiltersOrderColumn | Unset = (
+        UNSET
+    )
     order_asc: bool | Unset = UNSET
     session_id_filter: UUID | Unset = UNSET
     server_id_filter: UUID | Unset = UNSET
@@ -79,7 +81,7 @@ class UnstructuredDataInventoryBrowseSessionsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -90,7 +92,9 @@ class UnstructuredDataInventoryBrowseSessionsFilters:
         if isinstance(_order_column, Unset):
             order_column = UNSET
         else:
-            order_column = EUnstructuredDataInventoryBrowseSessionsFiltersOrderColumn(_order_column)
+            order_column = EUnstructuredDataInventoryBrowseSessionsFiltersOrderColumn(
+                _order_column
+            )
 
         order_asc = d.pop("orderAsc", UNSET)
 

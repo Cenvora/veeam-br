@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -64,8 +64,10 @@ class AzureComputeBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_subscription_browser_model import AzureSubscriptionBrowserModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_subscription_browser_model import (
+            AzureSubscriptionBrowserModel,
+        )
 
         d = dict(src_dict)
         credentials_id = UUID(d.pop("credentialsId"))
@@ -79,7 +81,9 @@ class AzureComputeBrowserModel:
         if _subscriptions is not UNSET:
             subscriptions = []
             for subscriptions_item_data in _subscriptions:
-                subscriptions_item = AzureSubscriptionBrowserModel.from_dict(subscriptions_item_data)
+                subscriptions_item = AzureSubscriptionBrowserModel.from_dict(
+                    subscriptions_item_data
+                )
 
                 subscriptions.append(subscriptions_item)
 

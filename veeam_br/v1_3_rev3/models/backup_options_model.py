@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -53,7 +53,7 @@ class BackupOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_option_model import BackupOptionModel
 
         d = dict(src_dict)
@@ -64,7 +64,9 @@ class BackupOptionsModel:
         if _backup_options is not UNSET:
             backup_options = []
             for backup_options_item_data in _backup_options:
-                backup_options_item = BackupOptionModel.from_dict(backup_options_item_data)
+                backup_options_item = BackupOptionModel.from_dict(
+                    backup_options_item_data
+                )
 
                 backup_options.append(backup_options_item)
 

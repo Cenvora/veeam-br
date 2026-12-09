@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EViHostType(str, Enum):
+class EViHostType(StrEnum):
     ESX = "ESX"
     ESXI = "ESXi"
     VC = "VC"

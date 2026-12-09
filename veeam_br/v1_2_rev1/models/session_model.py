@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_platform_type import EPlatformType
 from ..models.e_session_state import ESessionState
@@ -136,7 +135,7 @@ class SessionModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.session_result_model import SessionResultModel
 
         d = dict(src_dict)
@@ -148,7 +147,7 @@ class SessionModel:
 
         session_type = ESessionType(d.pop("sessionType"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         state = ESessionState(d.pop("state"))
 
@@ -159,7 +158,7 @@ class SessionModel:
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         progress_percent = d.pop("progressPercent", UNSET)
 

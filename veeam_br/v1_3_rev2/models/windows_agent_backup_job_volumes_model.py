@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..models.e_agent_volumes_backup_mode import EAgentVolumesBackupMode
 
 if TYPE_CHECKING:
-    from ..models.windows_agent_backup_job_volume_object_model import WindowsAgentBackupJobVolumeObjectModel
+    from ..models.windows_agent_backup_job_volume_object_model import (
+        WindowsAgentBackupJobVolumeObjectModel,
+    )
 
 
 T = TypeVar("T", bound="WindowsAgentBackupJobVolumesModel")
@@ -48,8 +50,10 @@ class WindowsAgentBackupJobVolumesModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_agent_backup_job_volume_object_model import WindowsAgentBackupJobVolumeObjectModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_agent_backup_job_volume_object_model import (
+            WindowsAgentBackupJobVolumeObjectModel,
+        )
 
         d = dict(src_dict)
         volumes_backup_mode = EAgentVolumesBackupMode(d.pop("volumesBackupMode"))
@@ -57,7 +61,9 @@ class WindowsAgentBackupJobVolumesModel:
         volume_object = []
         _volume_object = d.pop("volumeObject")
         for volume_object_item_data in _volume_object:
-            volume_object_item = WindowsAgentBackupJobVolumeObjectModel.from_dict(volume_object_item_data)
+            volume_object_item = WindowsAgentBackupJobVolumeObjectModel.from_dict(
+                volume_object_item_data
+            )
 
             volume_object.append(volume_object_item)
 

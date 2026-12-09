@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupJobSecondaryDestinationType(str, Enum):
+class EBackupJobSecondaryDestinationType(StrEnum):
     PUBLICPLUGIN = "PublicPlugin"
     SANPLUGIN = "SANPlugin"
 

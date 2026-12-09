@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -59,8 +59,10 @@ class PlacementPolicyModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_placement_settings_model import BackupPlacementSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_placement_settings_model import (
+            BackupPlacementSettingsModel,
+        )
 
         d = dict(src_dict)
         type_ = EPlacementPolicyType(d.pop("type"))
@@ -70,7 +72,9 @@ class PlacementPolicyModel:
         if _settings is not UNSET:
             settings = []
             for settings_item_data in _settings:
-                settings_item = BackupPlacementSettingsModel.from_dict(settings_item_data)
+                settings_item = BackupPlacementSettingsModel.from_dict(
+                    settings_item_data
+                )
 
                 settings.append(settings_item)
 

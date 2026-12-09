@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -58,7 +58,7 @@ class AzureSubscriptionBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_location_browser_model import AzureLocationBrowserModel
 
         d = dict(src_dict)
@@ -71,7 +71,9 @@ class AzureSubscriptionBrowserModel:
         if _locations is not UNSET:
             locations = []
             for locations_item_data in _locations:
-                locations_item = AzureLocationBrowserModel.from_dict(locations_item_data)
+                locations_item = AzureLocationBrowserModel.from_dict(
+                    locations_item_data
+                )
 
                 locations.append(locations_item)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,8 +10,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
-    from ..models.replica_source_repositories_model import ReplicaSourceRepositoriesModel
-    from ..models.v_sphere_replica_job_exclusions_spec import VSphereReplicaJobExclusionsSpec
+    from ..models.replica_source_repositories_model import (
+        ReplicaSourceRepositoriesModel,
+    )
+    from ..models.v_sphere_replica_job_exclusions_spec import (
+        VSphereReplicaJobExclusionsSpec,
+    )
 
 
 T = TypeVar("T", bound="VSphereReplicaJobVirtualMachinesSpec")
@@ -61,10 +65,14 @@ class VSphereReplicaJobVirtualMachinesSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
-        from ..models.replica_source_repositories_model import ReplicaSourceRepositoriesModel
-        from ..models.v_sphere_replica_job_exclusions_spec import VSphereReplicaJobExclusionsSpec
+        from ..models.replica_source_repositories_model import (
+            ReplicaSourceRepositoriesModel,
+        )
+        from ..models.v_sphere_replica_job_exclusions_spec import (
+            VSphereReplicaJobExclusionsSpec,
+        )
 
         d = dict(src_dict)
         includes = []
@@ -86,7 +94,9 @@ class VSphereReplicaJobVirtualMachinesSpec:
         if isinstance(_source_repositories, Unset):
             source_repositories = UNSET
         else:
-            source_repositories = ReplicaSourceRepositoriesModel.from_dict(_source_repositories)
+            source_repositories = ReplicaSourceRepositoriesModel.from_dict(
+                _source_repositories
+            )
 
         v_sphere_replica_job_virtual_machines_spec = cls(
             includes=includes,

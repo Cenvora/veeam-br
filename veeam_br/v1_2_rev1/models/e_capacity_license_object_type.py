@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECapacityLicenseObjectType(str, Enum):
+class ECapacityLicenseObjectType(StrEnum):
     FILESHARE = "FileShare"
     OBJECTSTORAGE = "ObjectStorage"
 

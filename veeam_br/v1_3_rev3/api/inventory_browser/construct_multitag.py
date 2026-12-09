@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | VmwareObjectModel | None:
     if response.status_code == 200:
         response_200 = VmwareObjectModel.from_dict(response.json())
@@ -67,7 +67,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | VmwareObjectModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,12 +83,12 @@ def sync_detailed(
     body: ConstructMultitagSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | VmwareObjectModel]:
-    r"""Construct VMware vSphere Tag Combination (Multitag)
+    """Construct VMware vSphere Tag Combination (Multitag)
 
      The HTTP POST request to the `/api/v1/inventory/vSphere/constructMultitag` endpoint constructs a tag
     combination (`Multitag` type) from VMware vSphere tags. A job that includes a tag combination
     processes only the objects that have all of the specified tags. You can add the returned object to a
-    job.<div class=\"note\"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
+    job.<div class="note"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
     vSphere server. Veeam Backup & Replication sorts the tags, so the same set of tags always produces
     the same object. The request does not create any object in the VMware vSphere hierarchy. It only
     constructs the inventory object that you can add to a job.</div><p>**Available to**&#58; Backup
@@ -101,7 +101,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | VmwareObjectModel]
@@ -125,12 +125,12 @@ def sync(
     body: ConstructMultitagSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | VmwareObjectModel | None:
-    r"""Construct VMware vSphere Tag Combination (Multitag)
+    """Construct VMware vSphere Tag Combination (Multitag)
 
      The HTTP POST request to the `/api/v1/inventory/vSphere/constructMultitag` endpoint constructs a tag
     combination (`Multitag` type) from VMware vSphere tags. A job that includes a tag combination
     processes only the objects that have all of the specified tags. You can add the returned object to a
-    job.<div class=\"note\"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
+    job.<div class="note"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
     vSphere server. Veeam Backup & Replication sorts the tags, so the same set of tags always produces
     the same object. The request does not create any object in the VMware vSphere hierarchy. It only
     constructs the inventory object that you can add to a job.</div><p>**Available to**&#58; Backup
@@ -143,7 +143,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | VmwareObjectModel
@@ -162,12 +162,12 @@ async def asyncio_detailed(
     body: ConstructMultitagSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | VmwareObjectModel]:
-    r"""Construct VMware vSphere Tag Combination (Multitag)
+    """Construct VMware vSphere Tag Combination (Multitag)
 
      The HTTP POST request to the `/api/v1/inventory/vSphere/constructMultitag` endpoint constructs a tag
     combination (`Multitag` type) from VMware vSphere tags. A job that includes a tag combination
     processes only the objects that have all of the specified tags. You can add the returned object to a
-    job.<div class=\"note\"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
+    job.<div class="note"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
     vSphere server. Veeam Backup & Replication sorts the tags, so the same set of tags always produces
     the same object. The request does not create any object in the VMware vSphere hierarchy. It only
     constructs the inventory object that you can add to a job.</div><p>**Available to**&#58; Backup
@@ -180,7 +180,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | VmwareObjectModel]
@@ -202,12 +202,12 @@ async def asyncio(
     body: ConstructMultitagSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | VmwareObjectModel | None:
-    r"""Construct VMware vSphere Tag Combination (Multitag)
+    """Construct VMware vSphere Tag Combination (Multitag)
 
      The HTTP POST request to the `/api/v1/inventory/vSphere/constructMultitag` endpoint constructs a tag
     combination (`Multitag` type) from VMware vSphere tags. A job that includes a tag combination
     processes only the objects that have all of the specified tags. You can add the returned object to a
-    job.<div class=\"note\"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
+    job.<div class="note"><strong>NOTE</strong><br>All specified tags must belong to the same VMware
     vSphere server. Veeam Backup & Replication sorts the tags, so the same set of tags always produces
     the same object. The request does not create any object in the VMware vSphere hierarchy. It only
     constructs the inventory object that you can add to a job.</div><p>**Available to**&#58; Backup
@@ -220,7 +220,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | VmwareObjectModel

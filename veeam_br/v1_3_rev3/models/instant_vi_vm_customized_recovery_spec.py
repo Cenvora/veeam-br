@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.e_instant_vm_recovery_mode_type import EInstantVMRecoveryModeType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.instant_vi_vm_customized_recovery_datastore_spec import InstantViVMCustomizedRecoveryDatastoreSpec
-    from ..models.instant_vi_vm_customized_recovery_destination_spec import InstantViVMCustomizedRecoveryDestinationSpec
+    from ..models.instant_vi_vm_customized_recovery_datastore_spec import (
+        InstantViVMCustomizedRecoveryDatastoreSpec,
+    )
+    from ..models.instant_vi_vm_customized_recovery_destination_spec import (
+        InstantViVMCustomizedRecoveryDestinationSpec,
+    )
     from ..models.secure_restore_spec import SecureRestoreSpec
 
 
@@ -123,8 +127,10 @@ class InstantViVMCustomizedRecoverySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.instant_vi_vm_customized_recovery_datastore_spec import InstantViVMCustomizedRecoveryDatastoreSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.instant_vi_vm_customized_recovery_datastore_spec import (
+            InstantViVMCustomizedRecoveryDatastoreSpec,
+        )
         from ..models.instant_vi_vm_customized_recovery_destination_spec import (
             InstantViVMCustomizedRecoveryDestinationSpec,
         )
@@ -137,7 +143,9 @@ class InstantViVMCustomizedRecoverySpec:
 
         secure_restore = SecureRestoreSpec.from_dict(d.pop("secureRestore"))
 
-        datastore = InstantViVMCustomizedRecoveryDatastoreSpec.from_dict(d.pop("datastore"))
+        datastore = InstantViVMCustomizedRecoveryDatastoreSpec.from_dict(
+            d.pop("datastore")
+        )
 
         nics_enabled = d.pop("nicsEnabled", UNSET)
 
@@ -159,7 +167,9 @@ class InstantViVMCustomizedRecoverySpec:
         if isinstance(_destination, Unset):
             destination = UNSET
         else:
-            destination = InstantViVMCustomizedRecoveryDestinationSpec.from_dict(_destination)
+            destination = InstantViVMCustomizedRecoveryDestinationSpec.from_dict(
+                _destination
+            )
 
         vm_tags_restore_enabled = d.pop("vmTagsRestoreEnabled", UNSET)
 

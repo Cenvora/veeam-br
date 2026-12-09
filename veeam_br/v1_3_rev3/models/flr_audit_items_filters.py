@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_flr_audit_items_filters_order_column import EFlrAuditItemsFiltersOrderColumn
+from ..models.e_flr_audit_items_filters_order_column import (
+    EFlrAuditItemsFiltersOrderColumn,
+)
 from ..models.e_flr_item_restore_status import EFlrItemRestoreStatus
 from ..types import UNSET, Unset
 
@@ -100,7 +101,7 @@ class FlrAuditItemsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -120,7 +121,9 @@ class FlrAuditItemsFilters:
         if _restore_status_filter is not UNSET:
             restore_status_filter = []
             for restore_status_filter_item_data in _restore_status_filter:
-                restore_status_filter_item = EFlrItemRestoreStatus(restore_status_filter_item_data)
+                restore_status_filter_item = EFlrItemRestoreStatus(
+                    restore_status_filter_item_data
+                )
 
                 restore_status_filter.append(restore_status_filter_item)
 
@@ -129,14 +132,18 @@ class FlrAuditItemsFilters:
         if isinstance(_restore_ended_before_filter, Unset):
             restore_ended_before_filter = UNSET
         else:
-            restore_ended_before_filter = isoparse(_restore_ended_before_filter)
+            restore_ended_before_filter = datetime.datetime.fromisoformat(
+                _restore_ended_before_filter
+            )
 
         _restore_ended_after_filter = d.pop("restoreEndedAfterFilter", UNSET)
         restore_ended_after_filter: datetime.datetime | Unset
         if isinstance(_restore_ended_after_filter, Unset):
             restore_ended_after_filter = UNSET
         else:
-            restore_ended_after_filter = isoparse(_restore_ended_after_filter)
+            restore_ended_after_filter = datetime.datetime.fromisoformat(
+                _restore_ended_after_filter
+            )
 
         initiator_name_filter = d.pop("initiatorNameFilter", UNSET)
 

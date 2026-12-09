@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.archive_period_days_range_model import ArchivePeriodDaysRangeModel
-    from ..models.archive_tier_advanced_settings_model import ArchiveTierAdvancedSettingsModel
-    from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    from ..models.archive_tier_advanced_settings_model import (
+        ArchiveTierAdvancedSettingsModel,
+    )
+    from ..models.backup_storage_settings_encryption_model import (
+        BackupStorageSettingsEncryptionModel,
+    )
 
 
 T = TypeVar("T", bound="ArchiveTierModel")
@@ -110,10 +114,14 @@ class ArchiveTierModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.archive_period_days_range_model import ArchivePeriodDaysRangeModel
-        from ..models.archive_tier_advanced_settings_model import ArchiveTierAdvancedSettingsModel
-        from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+        from ..models.archive_tier_advanced_settings_model import (
+            ArchiveTierAdvancedSettingsModel,
+        )
+        from ..models.backup_storage_settings_encryption_model import (
+            BackupStorageSettingsEncryptionModel,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
@@ -143,7 +151,9 @@ class ArchiveTierModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = ArchiveTierAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = ArchiveTierAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         _encryption = d.pop("encryption", UNSET)
         encryption: BackupStorageSettingsEncryptionModel | Unset
@@ -157,7 +167,9 @@ class ArchiveTierModel:
         if isinstance(_archive_period_days_range, Unset):
             archive_period_days_range = UNSET
         else:
-            archive_period_days_range = ArchivePeriodDaysRangeModel.from_dict(_archive_period_days_range)
+            archive_period_days_range = ArchivePeriodDaysRangeModel.from_dict(
+                _archive_period_days_range
+            )
 
         archive_tier_model = cls(
             is_enabled=is_enabled,

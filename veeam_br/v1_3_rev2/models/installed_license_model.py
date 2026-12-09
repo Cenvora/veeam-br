@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_installed_license_cloud_connect_mode import EInstalledLicenseCloudConnectMode
+from ..models.e_installed_license_cloud_connect_mode import (
+    EInstalledLicenseCloudConnectMode,
+)
 from ..models.e_installed_license_edition import EInstalledLicenseEdition
 from ..models.e_installed_license_status import EInstalledLicenseStatus
 from ..models.e_installed_license_type import EInstalledLicenseType
@@ -69,7 +71,9 @@ class InstalledLicenseModel:
 
         auto_update_enabled = self.auto_update_enabled
 
-        free_agent_instance_consumption_enabled = self.free_agent_instance_consumption_enabled
+        free_agent_instance_consumption_enabled = (
+            self.free_agent_instance_consumption_enabled
+        )
 
         cloud_connect = self.cloud_connect.value
 
@@ -120,7 +124,7 @@ class InstalledLicenseModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.capacity_license_summary_model import CapacityLicenseSummaryModel
         from ..models.instance_license_summary_model import InstanceLicenseSummaryModel
         from ..models.socket_license_summary_model import SocketLicenseSummaryModel
@@ -136,7 +140,9 @@ class InstalledLicenseModel:
 
         auto_update_enabled = d.pop("autoUpdateEnabled")
 
-        free_agent_instance_consumption_enabled = d.pop("freeAgentInstanceConsumptionEnabled")
+        free_agent_instance_consumption_enabled = d.pop(
+            "freeAgentInstanceConsumptionEnabled"
+        )
 
         cloud_connect = EInstalledLicenseCloudConnectMode(d.pop("cloudConnect"))
 
@@ -156,21 +162,27 @@ class InstalledLicenseModel:
         if isinstance(_socket_license_summary, Unset):
             socket_license_summary = UNSET
         else:
-            socket_license_summary = SocketLicenseSummaryModel.from_dict(_socket_license_summary)
+            socket_license_summary = SocketLicenseSummaryModel.from_dict(
+                _socket_license_summary
+            )
 
         _instance_license_summary = d.pop("instanceLicenseSummary", UNSET)
         instance_license_summary: InstanceLicenseSummaryModel | Unset
         if isinstance(_instance_license_summary, Unset):
             instance_license_summary = UNSET
         else:
-            instance_license_summary = InstanceLicenseSummaryModel.from_dict(_instance_license_summary)
+            instance_license_summary = InstanceLicenseSummaryModel.from_dict(
+                _instance_license_summary
+            )
 
         _capacity_license_summary = d.pop("capacityLicenseSummary", UNSET)
         capacity_license_summary: CapacityLicenseSummaryModel | Unset
         if isinstance(_capacity_license_summary, Unset):
             capacity_license_summary = UNSET
         else:
-            capacity_license_summary = CapacityLicenseSummaryModel.from_dict(_capacity_license_summary)
+            capacity_license_summary = CapacityLicenseSummaryModel.from_dict(
+                _capacity_license_summary
+            )
 
         installed_license_model = cls(
             status=status,

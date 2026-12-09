@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantApplicationSortingProperty(str, Enum):
+class EEntraIdTenantApplicationSortingProperty(StrEnum):
     APPLICATIONTYPE = "applicationType"
     DESCRIPTION = "description"
     DISPLAYNAME = "displayName"

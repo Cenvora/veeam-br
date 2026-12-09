@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBestPracticesFiltersOrderColumn(str, Enum):
+class EBestPracticesFiltersOrderColumn(StrEnum):
     BESTPRACTICE = "BestPractice"
     GROUP = "Group"
     STATUS = "Status"

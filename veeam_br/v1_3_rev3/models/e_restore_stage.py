@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERestoreStage(str, Enum):
+class ERestoreStage(StrEnum):
     CANCELLATION = "Cancellation"
     INITIALIZING = "Initializing"
     RESTOREMESSAGE = "RestoreMessage"

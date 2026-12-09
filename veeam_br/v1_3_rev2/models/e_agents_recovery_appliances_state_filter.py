@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentsRecoveryAppliancesStateFilter(str, Enum):
+class EAgentsRecoveryAppliancesStateFilter(StrEnum):
     ALL = "All"
     CONNECTED = "Connected"
     DISCONNECTED = "Disconnected"

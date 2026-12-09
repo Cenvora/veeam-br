@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -82,11 +82,17 @@ class LoadCalculatorConfigurationResponse:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avg_administrative_units_per_minute_backup_count = self.avg_administrative_units_per_minute_backup_count
+        avg_administrative_units_per_minute_backup_count = (
+            self.avg_administrative_units_per_minute_backup_count
+        )
 
-        avg_arm_role_assignments_per_minute_backup_count = self.avg_arm_role_assignments_per_minute_backup_count
+        avg_arm_role_assignments_per_minute_backup_count = (
+            self.avg_arm_role_assignments_per_minute_backup_count
+        )
 
-        avg_applications_per_minute_backup_count = self.avg_applications_per_minute_backup_count
+        avg_applications_per_minute_backup_count = (
+            self.avg_applications_per_minute_backup_count
+        )
 
         avg_conditional_access_policies_per_minute_backup_count = (
             self.avg_conditional_access_policies_per_minute_backup_count
@@ -94,13 +100,19 @@ class LoadCalculatorConfigurationResponse:
 
         avg_groups_per_minute_backup_count = self.avg_groups_per_minute_backup_count
 
-        avg_schema_extensions_per_minute_backup_count = self.avg_schema_extensions_per_minute_backup_count
+        avg_schema_extensions_per_minute_backup_count = (
+            self.avg_schema_extensions_per_minute_backup_count
+        )
 
-        avg_service_principals_per_minute_backup_count = self.avg_service_principals_per_minute_backup_count
+        avg_service_principals_per_minute_backup_count = (
+            self.avg_service_principals_per_minute_backup_count
+        )
 
         avg_users_per_minute_backup_count = self.avg_users_per_minute_backup_count
 
-        avg_unified_role_assignments_per_minute_backup_count = self.avg_unified_role_assignments_per_minute_backup_count
+        avg_unified_role_assignments_per_minute_backup_count = (
+            self.avg_unified_role_assignments_per_minute_backup_count
+        )
 
         avg_unified_role_assignment_schedules_per_minute_backup_count = (
             self.avg_unified_role_assignment_schedules_per_minute_backup_count
@@ -110,7 +122,9 @@ class LoadCalculatorConfigurationResponse:
             self.avg_unified_role_assignment_schedule_instances_per_minute_backup_count
         )
 
-        avg_unified_role_definitions_per_minute_backup_count = self.avg_unified_role_definitions_per_minute_backup_count
+        avg_unified_role_definitions_per_minute_backup_count = (
+            self.avg_unified_role_definitions_per_minute_backup_count
+        )
 
         avg_unified_role_eligibility_schedule_per_minute_backup_count = (
             self.avg_unified_role_eligibility_schedule_per_minute_backup_count
@@ -126,9 +140,13 @@ class LoadCalculatorConfigurationResponse:
 
         vbr_reserved_ram_consumption_mb = self.vbr_reserved_ram_consumption_mb
 
-        resources_consumption_soft_issue_threshold = self.resources_consumption_soft_issue_threshold
+        resources_consumption_soft_issue_threshold = (
+            self.resources_consumption_soft_issue_threshold
+        )
 
-        resources_consumption_hard_issue_threshold = self.resources_consumption_hard_issue_threshold
+        resources_consumption_hard_issue_threshold = (
+            self.resources_consumption_hard_issue_threshold
+        )
 
         tenant_restore_cpu_consumption = self.tenant_restore_cpu_consumption
 
@@ -177,13 +195,19 @@ class LoadCalculatorConfigurationResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        avg_administrative_units_per_minute_backup_count = d.pop("avgAdministrativeUnitsPerMinuteBackupCount")
+        avg_administrative_units_per_minute_backup_count = d.pop(
+            "avgAdministrativeUnitsPerMinuteBackupCount"
+        )
 
-        avg_arm_role_assignments_per_minute_backup_count = d.pop("avgArmRoleAssignmentsPerMinuteBackupCount")
+        avg_arm_role_assignments_per_minute_backup_count = d.pop(
+            "avgArmRoleAssignmentsPerMinuteBackupCount"
+        )
 
-        avg_applications_per_minute_backup_count = d.pop("avgApplicationsPerMinuteBackupCount")
+        avg_applications_per_minute_backup_count = d.pop(
+            "avgApplicationsPerMinuteBackupCount"
+        )
 
         avg_conditional_access_policies_per_minute_backup_count = d.pop(
             "avgConditionalAccessPoliciesPerMinuteBackupCount"
@@ -191,13 +215,19 @@ class LoadCalculatorConfigurationResponse:
 
         avg_groups_per_minute_backup_count = d.pop("avgGroupsPerMinuteBackupCount")
 
-        avg_schema_extensions_per_minute_backup_count = d.pop("avgSchemaExtensionsPerMinuteBackupCount")
+        avg_schema_extensions_per_minute_backup_count = d.pop(
+            "avgSchemaExtensionsPerMinuteBackupCount"
+        )
 
-        avg_service_principals_per_minute_backup_count = d.pop("avgServicePrincipalsPerMinuteBackupCount")
+        avg_service_principals_per_minute_backup_count = d.pop(
+            "avgServicePrincipalsPerMinuteBackupCount"
+        )
 
         avg_users_per_minute_backup_count = d.pop("avgUsersPerMinuteBackupCount")
 
-        avg_unified_role_assignments_per_minute_backup_count = d.pop("avgUnifiedRoleAssignmentsPerMinuteBackupCount")
+        avg_unified_role_assignments_per_minute_backup_count = d.pop(
+            "avgUnifiedRoleAssignmentsPerMinuteBackupCount"
+        )
 
         avg_unified_role_assignment_schedules_per_minute_backup_count = d.pop(
             "avgUnifiedRoleAssignmentSchedulesPerMinuteBackupCount"
@@ -207,7 +237,9 @@ class LoadCalculatorConfigurationResponse:
             "avgUnifiedRoleAssignmentScheduleInstancesPerMinuteBackupCount"
         )
 
-        avg_unified_role_definitions_per_minute_backup_count = d.pop("avgUnifiedRoleDefinitionsPerMinuteBackupCount")
+        avg_unified_role_definitions_per_minute_backup_count = d.pop(
+            "avgUnifiedRoleDefinitionsPerMinuteBackupCount"
+        )
 
         avg_unified_role_eligibility_schedule_per_minute_backup_count = d.pop(
             "avgUnifiedRoleEligibilitySchedulePerMinuteBackupCount"
@@ -223,9 +255,13 @@ class LoadCalculatorConfigurationResponse:
 
         vbr_reserved_ram_consumption_mb = d.pop("vbrReservedRamConsumptionMb")
 
-        resources_consumption_soft_issue_threshold = d.pop("resourcesConsumptionSoftIssueThreshold")
+        resources_consumption_soft_issue_threshold = d.pop(
+            "resourcesConsumptionSoftIssueThreshold"
+        )
 
-        resources_consumption_hard_issue_threshold = d.pop("resourcesConsumptionHardIssueThreshold")
+        resources_consumption_hard_issue_threshold = d.pop(
+            "resourcesConsumptionHardIssueThreshold"
+        )
 
         tenant_restore_cpu_consumption = d.pop("tenantRestoreCpuConsumption")
 

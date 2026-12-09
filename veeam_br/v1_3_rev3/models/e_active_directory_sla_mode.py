@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActiveDirectorySlaMode(str, Enum):
+class EActiveDirectorySlaMode(StrEnum):
     ACTIVE = "Active"
     PASSIVE = "Passive"
 

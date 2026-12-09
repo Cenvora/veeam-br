@@ -2,16 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_azure_region_type import EAzureRegionType
-from ..models.e_azure_storage_entra_id_authentication_type import EAzureStorageEntraIdAuthenticationType
-from ..models.e_azure_storage_entra_id_credentials_creation_mode import EAzureStorageEntraIdCredentialsCreationMode
+from ..models.e_azure_storage_entra_id_authentication_type import (
+    EAzureStorageEntraIdAuthenticationType,
+)
+from ..models.e_azure_storage_entra_id_credentials_creation_mode import (
+    EAzureStorageEntraIdCredentialsCreationMode,
+)
 from ..models.e_cloud_credentials_type import ECloudCredentialsType
 from ..types import UNSET, Unset
 
@@ -110,7 +113,7 @@ class AzureStorageEntraIdCloudCredentialsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -124,7 +127,9 @@ class AzureStorageEntraIdCloudCredentialsModel:
 
         application_id = d.pop("applicationId")
 
-        authentication_type = EAzureStorageEntraIdAuthenticationType(d.pop("authenticationType"))
+        authentication_type = EAzureStorageEntraIdAuthenticationType(
+            d.pop("authenticationType")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -133,7 +138,7 @@ class AzureStorageEntraIdCloudCredentialsModel:
         if isinstance(_last_modified, Unset):
             last_modified = UNSET
         else:
-            last_modified = isoparse(_last_modified)
+            last_modified = datetime.datetime.fromisoformat(_last_modified)
 
         _unique_id = d.pop("uniqueId", UNSET)
         unique_id: UUID | Unset

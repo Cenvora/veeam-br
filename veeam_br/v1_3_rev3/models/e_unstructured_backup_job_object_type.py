@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredBackupJobObjectType(str, Enum):
+class EUnstructuredBackupJobObjectType(StrEnum):
     CONTAINER = "Container"
     DIRECTORY = "Directory"
     FILE = "File"

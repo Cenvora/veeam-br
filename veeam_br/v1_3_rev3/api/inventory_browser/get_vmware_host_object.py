@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -10,7 +10,9 @@ from ...models.e_hierarchy_type import EHierarchyType
 from ...models.e_inventory_permission_scope import EInventoryPermissionScope
 from ...models.e_vmware_inventory_type import EVmwareInventoryType
 from ...models.error import Error
-from ...models.ev_centers_inventory_filters_order_column import EvCentersInventoryFiltersOrderColumn
+from ...models.ev_centers_inventory_filters_order_column import (
+    EvCentersInventoryFiltersOrderColumn,
+)
 from ...models.v_center_inventory_result import VCenterInventoryResult
 from ...types import UNSET, Response, Unset
 
@@ -86,7 +88,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | VCenterInventoryResult | None:
     if response.status_code == 200:
         response_200 = VCenterInventoryResult.from_dict(response.json())
@@ -120,7 +122,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | VCenterInventoryResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -172,7 +174,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | VCenterInventoryResult]
@@ -242,7 +244,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | VCenterInventoryResult
@@ -307,7 +309,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | VCenterInventoryResult]
@@ -375,7 +377,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | VCenterInventoryResult

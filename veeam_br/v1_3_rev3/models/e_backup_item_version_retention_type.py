@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupItemVersionRetentionType(str, Enum):
+class EBackupItemVersionRetentionType(StrEnum):
     ARCHIVE = "Archive"
     BACKUPANDARCHIVE = "BackupAndArchive"
     NONE = "None"

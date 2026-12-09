@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEmailNotificationType(str, Enum):
+class EEmailNotificationType(StrEnum):
     USECUSTOMNOTIFICATIONSETTINGS = "UseCustomNotificationSettings"
     USEGLOBALNOTIFICATIONSETTINGS = "UseGlobalNotificationSettings"
 

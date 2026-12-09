@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..models.e_retain_log_backups_type import ERetainLogBackupsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_log_shipping_servers_import_model import BackupLogShippingServersImportModel
+    from ..models.backup_log_shipping_servers_import_model import (
+        BackupLogShippingServersImportModel,
+    )
     from ..models.credentials_import_model import CredentialsImportModel
 
 
@@ -106,8 +108,10 @@ class BackupOracleSettingsImportModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_log_shipping_servers_import_model import BackupLogShippingServersImportModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_log_shipping_servers_import_model import (
+            BackupLogShippingServersImportModel,
+        )
         from ..models.credentials_import_model import CredentialsImportModel
 
         d = dict(src_dict)
@@ -144,7 +148,9 @@ class BackupOracleSettingsImportModel:
         if isinstance(_log_shipping_servers, Unset):
             log_shipping_servers = UNSET
         else:
-            log_shipping_servers = BackupLogShippingServersImportModel.from_dict(_log_shipping_servers)
+            log_shipping_servers = BackupLogShippingServersImportModel.from_dict(
+                _log_shipping_servers
+            )
 
         backup_oracle_settings_import_model = cls(
             use_guest_credentials=use_guest_credentials,

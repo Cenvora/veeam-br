@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -74,7 +74,7 @@ class UnstructuredDataRetrievalSessionFilter:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _server_id_filter = d.pop("serverIdFilter", UNSET)
         server_id_filter: list[UUID] | Unset = UNSET
@@ -108,7 +108,9 @@ class UnstructuredDataRetrievalSessionFilter:
         if _operation_type_filter is not UNSET:
             operation_type_filter = []
             for operation_type_filter_item_data in _operation_type_filter:
-                operation_type_filter_item = EColdStorageOperationType(operation_type_filter_item_data)
+                operation_type_filter_item = EColdStorageOperationType(
+                    operation_type_filter_item_data
+                )
 
                 operation_type_filter.append(operation_type_filter_item)
 

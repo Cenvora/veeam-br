@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageHostFiltersOrderColumn(str, Enum):
+class EStorageHostFiltersOrderColumn(StrEnum):
     NAME = "Name"
     STORAGEPLUGINID = "StoragePluginId"
 

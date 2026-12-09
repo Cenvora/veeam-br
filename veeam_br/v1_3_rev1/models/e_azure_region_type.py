@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureRegionType(str, Enum):
+class EAzureRegionType(StrEnum):
     CHINA = "China"
     GLOBAL = "Global"
     GOVERNMENT = "Government"

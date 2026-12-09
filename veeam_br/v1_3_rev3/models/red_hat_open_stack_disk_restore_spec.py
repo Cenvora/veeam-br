@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -45,13 +45,15 @@ class RedHatOpenStackDiskRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.red_hat_open_stack_object_model import RedHatOpenStackObjectModel
 
         d = dict(src_dict)
         disk_uid = d.pop("diskUid")
 
-        storage_container = RedHatOpenStackObjectModel.from_dict(d.pop("storageContainer"))
+        storage_container = RedHatOpenStackObjectModel.from_dict(
+            d.pop("storageContainer")
+        )
 
         red_hat_open_stack_disk_restore_spec = cls(
             disk_uid=disk_uid,

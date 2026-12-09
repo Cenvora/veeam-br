@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryConnectionType(str, Enum):
+class ERepositoryConnectionType(StrEnum):
     DIRECT = "Direct"
     SELECTEDGATEWAY = "SelectedGateway"
 

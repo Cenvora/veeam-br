@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureAccessTier(str, Enum):
+class EAzureAccessTier(StrEnum):
     COOL = "Cool"
     HOT = "Hot"
 

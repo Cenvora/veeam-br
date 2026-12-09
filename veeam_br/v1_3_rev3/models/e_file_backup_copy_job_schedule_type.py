@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFileBackupCopyJobScheduleType(str, Enum):
+class EFileBackupCopyJobScheduleType(StrEnum):
     CONTINUOUS = "Continuous"
     CUSTOM = "Custom"
 

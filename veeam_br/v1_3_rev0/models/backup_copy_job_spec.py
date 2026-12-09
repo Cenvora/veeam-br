@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..models.e_job_type import EJobType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_copy_job_data_transfer_model import BackupCopyJobDataTransferModel
+    from ..models.backup_copy_job_data_transfer_model import (
+        BackupCopyJobDataTransferModel,
+    )
     from ..models.backup_copy_job_objects_model import BackupCopyJobObjectsModel
     from ..models.backup_copy_job_schedule_model import BackupCopyJobScheduleModel
     from ..models.backup_copy_job_target_model import BackupCopyJobTargetModel
@@ -86,8 +88,10 @@ class BackupCopyJobSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_copy_job_data_transfer_model import BackupCopyJobDataTransferModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_copy_job_data_transfer_model import (
+            BackupCopyJobDataTransferModel,
+        )
         from ..models.backup_copy_job_objects_model import BackupCopyJobObjectsModel
         from ..models.backup_copy_job_schedule_model import BackupCopyJobScheduleModel
         from ..models.backup_copy_job_target_model import BackupCopyJobTargetModel

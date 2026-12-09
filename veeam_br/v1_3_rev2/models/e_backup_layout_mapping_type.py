@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupLayoutMappingType(str, Enum):
+class EBackupLayoutMappingType(StrEnum):
     CUSTOM = "Custom"
     TOORIGINALLAYOUT = "ToOriginalLayout"
 

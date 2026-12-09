@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BottleneckSeverity(str, Enum):
+class BottleneckSeverity(StrEnum):
     HARD = "Hard"
     NONE = "None"
     SOFT = "Soft"

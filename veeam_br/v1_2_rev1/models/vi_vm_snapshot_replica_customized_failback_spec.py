@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,8 +15,12 @@ if TYPE_CHECKING:
     from ..models.vi_vm_snapshot_replica_failback_target_datastore_spec import (
         ViVMSnapshotReplicaFailbackTargetDatastoreSpec,
     )
-    from ..models.vi_vm_snapshot_replica_failback_target_folder_spec import ViVMSnapshotReplicaFailbackTargetFolderSpec
-    from ..models.vi_vm_snapshot_replica_failback_target_host_spec import ViVMSnapshotReplicaFailbackTargetHostSpec
+    from ..models.vi_vm_snapshot_replica_failback_target_folder_spec import (
+        ViVMSnapshotReplicaFailbackTargetFolderSpec,
+    )
+    from ..models.vi_vm_snapshot_replica_failback_target_host_spec import (
+        ViVMSnapshotReplicaFailbackTargetHostSpec,
+    )
     from ..models.vi_vm_snapshot_replica_failback_target_network_spec import (
         ViVMSnapshotReplicaFailbackTargetNetworkSpec,
     )
@@ -62,7 +66,9 @@ class ViVMSnapshotReplicaCustomizedFailbackSpec:
     production_site_proxy_id: list[UUID] | Unset = UNSET
     power_on_target_vm: bool | Unset = UNSET
     destinationhost: list[ViVMSnapshotReplicaFailbackTargetHostSpec] | Unset = UNSET
-    resource_pool: list[ViVMSnapshotReplicaFailbackTargetResourcePoolSpec] | Unset = UNSET
+    resource_pool: list[ViVMSnapshotReplicaFailbackTargetResourcePoolSpec] | Unset = (
+        UNSET
+    )
     datastore: list[ViVMSnapshotReplicaFailbackTargetDatastoreSpec] | Unset = UNSET
     folder: ViVMSnapshotReplicaFailbackTargetFolderSpec | Unset = UNSET
     network: list[ViVMSnapshotReplicaFailbackTargetNetworkSpec] | Unset = UNSET
@@ -162,7 +168,7 @@ class ViVMSnapshotReplicaCustomizedFailbackSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.replica_failback_mode_spec import ReplicaFailbackModeSpec
         from ..models.vi_vm_snapshot_replica_failback_target_datastore_spec import (
             ViVMSnapshotReplicaFailbackTargetDatastoreSpec,
@@ -170,7 +176,9 @@ class ViVMSnapshotReplicaCustomizedFailbackSpec:
         from ..models.vi_vm_snapshot_replica_failback_target_folder_spec import (
             ViVMSnapshotReplicaFailbackTargetFolderSpec,
         )
-        from ..models.vi_vm_snapshot_replica_failback_target_host_spec import ViVMSnapshotReplicaFailbackTargetHostSpec
+        from ..models.vi_vm_snapshot_replica_failback_target_host_spec import (
+            ViVMSnapshotReplicaFailbackTargetHostSpec,
+        )
         from ..models.vi_vm_snapshot_replica_failback_target_network_spec import (
             ViVMSnapshotReplicaFailbackTargetNetworkSpec,
         )
@@ -215,17 +223,25 @@ class ViVMSnapshotReplicaCustomizedFailbackSpec:
         if _destinationhost is not UNSET:
             destinationhost = []
             for destinationhost_item_data in _destinationhost:
-                destinationhost_item = ViVMSnapshotReplicaFailbackTargetHostSpec.from_dict(destinationhost_item_data)
+                destinationhost_item = (
+                    ViVMSnapshotReplicaFailbackTargetHostSpec.from_dict(
+                        destinationhost_item_data
+                    )
+                )
 
                 destinationhost.append(destinationhost_item)
 
         _resource_pool = d.pop("resourcePool", UNSET)
-        resource_pool: list[ViVMSnapshotReplicaFailbackTargetResourcePoolSpec] | Unset = UNSET
+        resource_pool: (
+            list[ViVMSnapshotReplicaFailbackTargetResourcePoolSpec] | Unset
+        ) = UNSET
         if _resource_pool is not UNSET:
             resource_pool = []
             for resource_pool_item_data in _resource_pool:
-                resource_pool_item = ViVMSnapshotReplicaFailbackTargetResourcePoolSpec.from_dict(
-                    resource_pool_item_data
+                resource_pool_item = (
+                    ViVMSnapshotReplicaFailbackTargetResourcePoolSpec.from_dict(
+                        resource_pool_item_data
+                    )
                 )
 
                 resource_pool.append(resource_pool_item)
@@ -235,7 +251,11 @@ class ViVMSnapshotReplicaCustomizedFailbackSpec:
         if _datastore is not UNSET:
             datastore = []
             for datastore_item_data in _datastore:
-                datastore_item = ViVMSnapshotReplicaFailbackTargetDatastoreSpec.from_dict(datastore_item_data)
+                datastore_item = (
+                    ViVMSnapshotReplicaFailbackTargetDatastoreSpec.from_dict(
+                        datastore_item_data
+                    )
+                )
 
                 datastore.append(datastore_item)
 
@@ -251,7 +271,9 @@ class ViVMSnapshotReplicaCustomizedFailbackSpec:
         if _network is not UNSET:
             network = []
             for network_item_data in _network:
-                network_item = ViVMSnapshotReplicaFailbackTargetNetworkSpec.from_dict(network_item_data)
+                network_item = ViVMSnapshotReplicaFailbackTargetNetworkSpec.from_dict(
+                    network_item_data
+                )
 
                 network.append(network_item)
 

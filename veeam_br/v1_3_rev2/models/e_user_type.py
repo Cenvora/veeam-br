@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUserType(str, Enum):
+class EUserType(StrEnum):
     EXTERNALGROUP = "ExternalGroup"
     EXTERNALUSER = "ExternalUser"
     INTERNALGROUP = "InternalGroup"

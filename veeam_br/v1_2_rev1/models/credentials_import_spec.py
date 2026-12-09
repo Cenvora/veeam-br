@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_credentials_type import ECredentialsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.credentials_linux_settings_import_model import CredentialsLinuxSettingsImportModel
+    from ..models.credentials_linux_settings_import_model import (
+        CredentialsLinuxSettingsImportModel,
+    )
 
 
 T = TypeVar("T", bound="CredentialsImportSpec")
@@ -70,8 +72,10 @@ class CredentialsImportSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.credentials_linux_settings_import_model import CredentialsLinuxSettingsImportModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.credentials_linux_settings_import_model import (
+            CredentialsLinuxSettingsImportModel,
+        )
 
         d = dict(src_dict)
         username = d.pop("username")
@@ -89,7 +93,9 @@ class CredentialsImportSpec:
         if isinstance(_linux_additional_settings, Unset):
             linux_additional_settings = UNSET
         else:
-            linux_additional_settings = CredentialsLinuxSettingsImportModel.from_dict(_linux_additional_settings)
+            linux_additional_settings = CredentialsLinuxSettingsImportModel.from_dict(
+                _linux_additional_settings
+            )
 
         credentials_import_spec = cls(
             username=username,

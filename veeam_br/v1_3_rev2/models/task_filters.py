@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_task_filters_order_column import ETaskFiltersOrderColumn
 from ..models.e_task_result import ETaskResult
@@ -121,7 +120,7 @@ class TaskFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -143,28 +142,32 @@ class TaskFilters:
         if isinstance(_created_after_filter, Unset):
             created_after_filter = UNSET
         else:
-            created_after_filter = isoparse(_created_after_filter)
+            created_after_filter = datetime.datetime.fromisoformat(
+                _created_after_filter
+            )
 
         _created_before_filter = d.pop("createdBeforeFilter", UNSET)
         created_before_filter: datetime.datetime | Unset
         if isinstance(_created_before_filter, Unset):
             created_before_filter = UNSET
         else:
-            created_before_filter = isoparse(_created_before_filter)
+            created_before_filter = datetime.datetime.fromisoformat(
+                _created_before_filter
+            )
 
         _ended_after_filter = d.pop("endedAfterFilter", UNSET)
         ended_after_filter: datetime.datetime | Unset
         if isinstance(_ended_after_filter, Unset):
             ended_after_filter = UNSET
         else:
-            ended_after_filter = isoparse(_ended_after_filter)
+            ended_after_filter = datetime.datetime.fromisoformat(_ended_after_filter)
 
         _ended_before_filter = d.pop("endedBeforeFilter", UNSET)
         ended_before_filter: datetime.datetime | Unset
         if isinstance(_ended_before_filter, Unset):
             ended_before_filter = UNSET
         else:
-            ended_before_filter = isoparse(_ended_before_filter)
+            ended_before_filter = datetime.datetime.fromisoformat(_ended_before_filter)
 
         _type_filter = d.pop("typeFilter", UNSET)
         type_filter: ETaskType | Unset

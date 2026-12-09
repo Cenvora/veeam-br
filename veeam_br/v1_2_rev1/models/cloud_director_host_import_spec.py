@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_managed_server_type import EManagedServerType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cloud_director_vi_host_import_spec import CloudDirectorViHostImportSpec
+    from ..models.cloud_director_vi_host_import_spec import (
+        CloudDirectorViHostImportSpec,
+    )
     from ..models.credentials_import_model import CredentialsImportModel
 
 
@@ -79,8 +81,10 @@ class CloudDirectorHostImportSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cloud_director_vi_host_import_spec import CloudDirectorViHostImportSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cloud_director_vi_host_import_spec import (
+            CloudDirectorViHostImportSpec,
+        )
         from ..models.credentials_import_model import CredentialsImportModel
 
         d = dict(src_dict)
@@ -101,7 +105,9 @@ class CloudDirectorHostImportSpec:
         if _vi_servers is not UNSET:
             vi_servers = []
             for vi_servers_item_data in _vi_servers:
-                vi_servers_item = CloudDirectorViHostImportSpec.from_dict(vi_servers_item_data)
+                vi_servers_item = CloudDirectorViHostImportSpec.from_dict(
+                    vi_servers_item_data
+                )
 
                 vi_servers.append(vi_servers_item)
 

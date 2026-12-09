@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.e_application_plugin_type import EApplicationPluginType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.advanced_protection_group_settings_model import AdvancedProtectionGroupSettingsModel
-    from ..models.protection_group_options_rescan_schedule_model import ProtectionGroupOptionsRescanScheduleModel
+    from ..models.advanced_protection_group_settings_model import (
+        AdvancedProtectionGroupSettingsModel,
+    )
+    from ..models.protection_group_options_rescan_schedule_model import (
+        ProtectionGroupOptionsRescanScheduleModel,
+    )
 
 
 T = TypeVar("T", bound="ProtectionGroupOptionsModel")
@@ -135,9 +139,13 @@ class ProtectionGroupOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.advanced_protection_group_settings_model import AdvancedProtectionGroupSettingsModel
-        from ..models.protection_group_options_rescan_schedule_model import ProtectionGroupOptionsRescanScheduleModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.advanced_protection_group_settings_model import (
+            AdvancedProtectionGroupSettingsModel,
+        )
+        from ..models.protection_group_options_rescan_schedule_model import (
+            ProtectionGroupOptionsRescanScheduleModel,
+        )
 
         d = dict(src_dict)
         _rescan_schedule = d.pop("rescanSchedule", UNSET)
@@ -145,7 +153,9 @@ class ProtectionGroupOptionsModel:
         if isinstance(_rescan_schedule, Unset):
             rescan_schedule = UNSET
         else:
-            rescan_schedule = ProtectionGroupOptionsRescanScheduleModel.from_dict(_rescan_schedule)
+            rescan_schedule = ProtectionGroupOptionsRescanScheduleModel.from_dict(
+                _rescan_schedule
+            )
 
         _distribution_server_id = d.pop("distributionServerId", UNSET)
         distribution_server_id: UUID | Unset
@@ -174,7 +184,9 @@ class ProtectionGroupOptionsModel:
         if _application_plugins is not UNSET:
             application_plugins = []
             for application_plugins_item_data in _application_plugins:
-                application_plugins_item = EApplicationPluginType(application_plugins_item_data)
+                application_plugins_item = EApplicationPluginType(
+                    application_plugins_item_data
+                )
 
                 application_plugins.append(application_plugins_item)
 
@@ -189,7 +201,9 @@ class ProtectionGroupOptionsModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = AdvancedProtectionGroupSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = AdvancedProtectionGroupSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         protection_group_options_model = cls(
             rescan_schedule=rescan_schedule,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -96,10 +96,12 @@ class WindowsFlrMountSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.flr_auto_unmount_model import FlrAutoUnmountModel
         from ..models.flr_staging_host_spec import FlrStagingHostSpec
-        from ..models.windows_flr_mount_server_settings import WindowsFlrMountServerSettings
+        from ..models.windows_flr_mount_server_settings import (
+            WindowsFlrMountServerSettings,
+        )
 
         d = dict(src_dict)
         restore_point_id = UUID(d.pop("restorePointId"))

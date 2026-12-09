@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobStatesFiltersOrderColumn(str, Enum):
+class EJobStatesFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     LASTRESULT = "LastResult"
     LASTRUN = "LastRun"

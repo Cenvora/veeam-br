@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEmailNotificationSchedule(str, Enum):
+class EEmailNotificationSchedule(StrEnum):
     DAILY = "Daily"
     IMMEDIATE = "Immediate"
 

@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.cloud_credentials_import_model import CloudCredentialsImportModel
-    from ..models.object_storage_connection_import_spec import ObjectStorageConnectionImportSpec
+    from ..models.object_storage_connection_import_spec import (
+        ObjectStorageConnectionImportSpec,
+    )
 
 
 T = TypeVar("T", bound="S3CompatibleStorageAccountImportModel")
@@ -54,9 +56,11 @@ class S3CompatibleStorageAccountImportModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_credentials_import_model import CloudCredentialsImportModel
-        from ..models.object_storage_connection_import_spec import ObjectStorageConnectionImportSpec
+        from ..models.object_storage_connection_import_spec import (
+            ObjectStorageConnectionImportSpec,
+        )
 
         d = dict(src_dict)
         service_point = d.pop("servicePoint")
@@ -65,7 +69,9 @@ class S3CompatibleStorageAccountImportModel:
 
         credentials = CloudCredentialsImportModel.from_dict(d.pop("credentials"))
 
-        connection_settings = ObjectStorageConnectionImportSpec.from_dict(d.pop("connectionSettings"))
+        connection_settings = ObjectStorageConnectionImportSpec.from_dict(
+            d.pop("connectionSettings")
+        )
 
         s3_compatible_storage_account_import_model = cls(
             service_point=service_point,

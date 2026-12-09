@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPlacementPolicyType(str, Enum):
+class EPlacementPolicyType(StrEnum):
     DATALOCALITY = "DataLocality"
     PERFORMANCE = "Performance"
 

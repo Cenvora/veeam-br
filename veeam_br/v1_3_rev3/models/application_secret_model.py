@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -46,8 +46,10 @@ class ApplicationSecretModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.application_secret_details_model import ApplicationSecretDetailsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.application_secret_details_model import (
+            ApplicationSecretDetailsModel,
+        )
 
         d = dict(src_dict)
         details = ApplicationSecretDetailsModel.from_dict(d.pop("details"))

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudMachinesType(str, Enum):
+class ECloudMachinesType(StrEnum):
     AMAZON = "Amazon"
     AZURE = "Azure"
 

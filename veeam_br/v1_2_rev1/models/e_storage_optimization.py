@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageOptimization(str, Enum):
+class EStorageOptimization(StrEnum):
     LANTARGET = "LANTarget"
     LOCALTARGET = "LocalTarget"
     LOCALTARGETLARGE = "LocalTargetLarge"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EADObjectFiltersOrderColumn(str, Enum):
+class EADObjectFiltersOrderColumn(StrEnum):
     FULLNAME = "FullName"
     TYPE = "Type"
 

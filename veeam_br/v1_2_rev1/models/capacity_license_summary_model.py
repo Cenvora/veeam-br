@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -68,9 +68,11 @@ class CapacityLicenseSummaryModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.capacity_license_object_model import CapacityLicenseObjectModel
-        from ..models.capacity_license_workload_model import CapacityLicenseWorkloadModel
+        from ..models.capacity_license_workload_model import (
+            CapacityLicenseWorkloadModel,
+        )
 
         d = dict(src_dict)
         licensed_capacity_tb = d.pop("licensedCapacityTb")
@@ -91,7 +93,9 @@ class CapacityLicenseSummaryModel:
         if _workload is not UNSET:
             workload = []
             for workload_item_data in _workload:
-                workload_item = CapacityLicenseWorkloadModel.from_dict(workload_item_data)
+                workload_item = CapacityLicenseWorkloadModel.from_dict(
+                    workload_item_data
+                )
 
                 workload.append(workload_item)
 

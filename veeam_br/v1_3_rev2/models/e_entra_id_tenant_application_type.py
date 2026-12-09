@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantApplicationType(str, Enum):
+class EEntraIdTenantApplicationType(StrEnum):
     APPREGISTRATION = "AppRegistration"
     ENTERPRISEREGISTRATION = "EnterpriseRegistration"
 

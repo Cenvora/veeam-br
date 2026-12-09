@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,13 +31,17 @@ class VSphereReplicaJobDestinationMappingModel:
 
     vm_object: InventoryObjectModel
     configuration_files_datastore_mapping: InventoryObjectModel
-    disk_files_mapping: list[VSphereReplicaJobDestinationFilesMappingModel] | Unset = UNSET
+    disk_files_mapping: list[VSphereReplicaJobDestinationFilesMappingModel] | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         vm_object = self.vm_object.to_dict()
 
-        configuration_files_datastore_mapping = self.configuration_files_datastore_mapping.to_dict()
+        configuration_files_datastore_mapping = (
+            self.configuration_files_datastore_mapping.to_dict()
+        )
 
         disk_files_mapping: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.disk_files_mapping, Unset):
@@ -60,7 +64,7 @@ class VSphereReplicaJobDestinationMappingModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
         from ..models.v_sphere_replica_job_destination_files_mapping_model import (
             VSphereReplicaJobDestinationFilesMappingModel,
@@ -74,12 +78,16 @@ class VSphereReplicaJobDestinationMappingModel:
         )
 
         _disk_files_mapping = d.pop("diskFilesMapping", UNSET)
-        disk_files_mapping: list[VSphereReplicaJobDestinationFilesMappingModel] | Unset = UNSET
+        disk_files_mapping: (
+            list[VSphereReplicaJobDestinationFilesMappingModel] | Unset
+        ) = UNSET
         if _disk_files_mapping is not UNSET:
             disk_files_mapping = []
             for disk_files_mapping_item_data in _disk_files_mapping:
-                disk_files_mapping_item = VSphereReplicaJobDestinationFilesMappingModel.from_dict(
-                    disk_files_mapping_item_data
+                disk_files_mapping_item = (
+                    VSphereReplicaJobDestinationFilesMappingModel.from_dict(
+                        disk_files_mapping_item_data
+                    )
                 )
 
                 disk_files_mapping.append(disk_files_mapping_item)

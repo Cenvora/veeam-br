@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -43,7 +43,9 @@ class EmailCustomNotificationType:
 
         notify_on_error = self.notify_on_error
 
-        suppress_notification_until_last_retry = self.suppress_notification_until_last_retry
+        suppress_notification_until_last_retry = (
+            self.suppress_notification_until_last_retry
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -57,12 +59,14 @@ class EmailCustomNotificationType:
         if notify_on_error is not UNSET:
             field_dict["notifyOnError"] = notify_on_error
         if suppress_notification_until_last_retry is not UNSET:
-            field_dict["SuppressNotificationUntilLastRetry"] = suppress_notification_until_last_retry
+            field_dict["SuppressNotificationUntilLastRetry"] = (
+                suppress_notification_until_last_retry
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         subject = d.pop("subject", UNSET)
 
@@ -72,7 +76,9 @@ class EmailCustomNotificationType:
 
         notify_on_error = d.pop("notifyOnError", UNSET)
 
-        suppress_notification_until_last_retry = d.pop("SuppressNotificationUntilLastRetry", UNSET)
+        suppress_notification_until_last_retry = d.pop(
+            "SuppressNotificationUntilLastRetry", UNSET
+        )
 
         email_custom_notification_type = cls(
             subject=subject,

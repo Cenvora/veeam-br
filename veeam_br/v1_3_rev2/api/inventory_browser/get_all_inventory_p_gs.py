@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | PhysicalInventoryBrowserResult | None:
     if response.status_code == 200:
         response_200 = PhysicalInventoryBrowserResult.from_dict(response.json())
@@ -63,7 +63,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | PhysicalInventoryBrowserResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -79,14 +79,14 @@ def sync_detailed(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Response[Error | PhysicalInventoryBrowserResult]:
-    r"""Get All Protection Groups
+    """Get All Protection Groups
 
      The HTTP POST request to the `/api/v1/inventory/physical` endpoint gets an array of protection
-    groups added to the physical and cloud infrastructure. <div class=\"attention\">
-    <strong>NOTE</strong> <br> This request is only used to get protected computers in order to add them
-    to a backup job. For more information on how to get, add and manage protection groups, see the
-    [Agents](#/Agents/) section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator.
-    Also available to custom roles that have backup or restore permissions.</p>
+    groups added to the physical and cloud infrastructure. <div class="attention"> <strong>NOTE</strong>
+    <br> This request is only used to get protected computers in order to add them to a backup job. For
+    more information on how to get, add and manage protection groups, see the [Agents](#/Agents/)
+    section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to
+    custom roles that have backup or restore permissions.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -94,7 +94,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PhysicalInventoryBrowserResult]
@@ -118,14 +118,14 @@ def sync(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Error | PhysicalInventoryBrowserResult | None:
-    r"""Get All Protection Groups
+    """Get All Protection Groups
 
      The HTTP POST request to the `/api/v1/inventory/physical` endpoint gets an array of protection
-    groups added to the physical and cloud infrastructure. <div class=\"attention\">
-    <strong>NOTE</strong> <br> This request is only used to get protected computers in order to add them
-    to a backup job. For more information on how to get, add and manage protection groups, see the
-    [Agents](#/Agents/) section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator.
-    Also available to custom roles that have backup or restore permissions.</p>
+    groups added to the physical and cloud infrastructure. <div class="attention"> <strong>NOTE</strong>
+    <br> This request is only used to get protected computers in order to add them to a backup job. For
+    more information on how to get, add and manage protection groups, see the [Agents](#/Agents/)
+    section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to
+    custom roles that have backup or restore permissions.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -133,7 +133,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PhysicalInventoryBrowserResult
@@ -152,14 +152,14 @@ async def asyncio_detailed(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Response[Error | PhysicalInventoryBrowserResult]:
-    r"""Get All Protection Groups
+    """Get All Protection Groups
 
      The HTTP POST request to the `/api/v1/inventory/physical` endpoint gets an array of protection
-    groups added to the physical and cloud infrastructure. <div class=\"attention\">
-    <strong>NOTE</strong> <br> This request is only used to get protected computers in order to add them
-    to a backup job. For more information on how to get, add and manage protection groups, see the
-    [Agents](#/Agents/) section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator.
-    Also available to custom roles that have backup or restore permissions.</p>
+    groups added to the physical and cloud infrastructure. <div class="attention"> <strong>NOTE</strong>
+    <br> This request is only used to get protected computers in order to add them to a backup job. For
+    more information on how to get, add and manage protection groups, see the [Agents](#/Agents/)
+    section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to
+    custom roles that have backup or restore permissions.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -167,7 +167,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PhysicalInventoryBrowserResult]
@@ -189,14 +189,14 @@ async def asyncio(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.3-rev2",
 ) -> Error | PhysicalInventoryBrowserResult | None:
-    r"""Get All Protection Groups
+    """Get All Protection Groups
 
      The HTTP POST request to the `/api/v1/inventory/physical` endpoint gets an array of protection
-    groups added to the physical and cloud infrastructure. <div class=\"attention\">
-    <strong>NOTE</strong> <br> This request is only used to get protected computers in order to add them
-    to a backup job. For more information on how to get, add and manage protection groups, see the
-    [Agents](#/Agents/) section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator.
-    Also available to custom roles that have backup or restore permissions.</p>
+    groups added to the physical and cloud infrastructure. <div class="attention"> <strong>NOTE</strong>
+    <br> This request is only used to get protected computers in order to add them to a backup job. For
+    more information on how to get, add and manage protection groups, see the [Agents](#/Agents/)
+    section.</div> <p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to
+    custom roles that have backup or restore permissions.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -204,7 +204,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PhysicalInventoryBrowserResult

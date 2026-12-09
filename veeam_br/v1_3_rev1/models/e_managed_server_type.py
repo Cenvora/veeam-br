@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EManagedServerType(str, Enum):
+class EManagedServerType(StrEnum):
     CLOUDDIRECTORHOST = "CloudDirectorHost"
     HVCLUSTER = "HvCluster"
     HVSERVER = "HvServer"

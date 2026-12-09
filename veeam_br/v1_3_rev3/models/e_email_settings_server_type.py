@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEmailSettingsServerType(str, Enum):
+class EEmailSettingsServerType(StrEnum):
     GMAIL = "Gmail"
     MS365 = "MS365"
     SMTP = "SMTP"

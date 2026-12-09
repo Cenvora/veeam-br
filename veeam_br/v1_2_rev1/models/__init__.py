@@ -33,15 +33,29 @@ from .amazon_s3_storage_model import AmazonS3StorageModel
 from .amazon_s3_storage_proxy_appliance_model import AmazonS3StorageProxyApplianceModel
 from .amazon_s3_storage_spec import AmazonS3StorageSpec
 from .amazon_s3ia_storage_model import AmazonS3IAStorageModel
-from .amazon_snowball_edge_browser_destination_spec import AmazonSnowballEdgeBrowserDestinationSpec
+from .amazon_snowball_edge_browser_destination_spec import (
+    AmazonSnowballEdgeBrowserDestinationSpec,
+)
 from .amazon_snowball_edge_browser_model import AmazonSnowballEdgeBrowserModel
 from .amazon_snowball_edge_browser_spec import AmazonSnowballEdgeBrowserSpec
-from .amazon_snowball_edge_bucket_browser_model import AmazonSnowballEdgeBucketBrowserModel
-from .amazon_snowball_edge_region_browser_model import AmazonSnowballEdgeRegionBrowserModel
-from .amazon_snowball_edge_storage_account_import_model import AmazonSnowballEdgeStorageAccountImportModel
-from .amazon_snowball_edge_storage_account_model import AmazonSnowballEdgeStorageAccountModel
-from .amazon_snowball_edge_storage_bucket_model import AmazonSnowballEdgeStorageBucketModel
-from .amazon_snowball_edge_storage_import_spec import AmazonSnowballEdgeStorageImportSpec
+from .amazon_snowball_edge_bucket_browser_model import (
+    AmazonSnowballEdgeBucketBrowserModel,
+)
+from .amazon_snowball_edge_region_browser_model import (
+    AmazonSnowballEdgeRegionBrowserModel,
+)
+from .amazon_snowball_edge_storage_account_import_model import (
+    AmazonSnowballEdgeStorageAccountImportModel,
+)
+from .amazon_snowball_edge_storage_account_model import (
+    AmazonSnowballEdgeStorageAccountModel,
+)
+from .amazon_snowball_edge_storage_bucket_model import (
+    AmazonSnowballEdgeStorageBucketModel,
+)
+from .amazon_snowball_edge_storage_import_spec import (
+    AmazonSnowballEdgeStorageImportSpec,
+)
 from .amazon_snowball_edge_storage_model import AmazonSnowballEdgeStorageModel
 from .amazon_snowball_edge_storage_spec import AmazonSnowballEdgeStorageSpec
 from .amazon_vpc_browser_model import AmazonVPCBrowserModel
@@ -53,7 +67,9 @@ from .authorization_code_model import AuthorizationCodeModel
 from .authorization_event_model import AuthorizationEventModel
 from .authorization_events_filters import AuthorizationEventsFilters
 from .authorization_events_result import AuthorizationEventsResult
-from .azure_archive_storage_account_import_model import AzureArchiveStorageAccountImportModel
+from .azure_archive_storage_account_import_model import (
+    AzureArchiveStorageAccountImportModel,
+)
 from .azure_archive_storage_account_model import AzureArchiveStorageAccountModel
 from .azure_archive_storage_container_model import AzureArchiveStorageContainerModel
 from .azure_archive_storage_import_spec import AzureArchiveStorageImportSpec
@@ -74,23 +90,41 @@ from .azure_blob_storage_spec import AzureBlobStorageSpec
 from .azure_compute_browser_filters import AzureComputeBrowserFilters
 from .azure_compute_browser_model import AzureComputeBrowserModel
 from .azure_compute_browser_spec import AzureComputeBrowserSpec
-from .azure_compute_cloud_credentials_deployment_model import AzureComputeCloudCredentialsDeploymentModel
-from .azure_compute_cloud_credentials_import_spec import AzureComputeCloudCredentialsImportSpec
+from .azure_compute_cloud_credentials_deployment_model import (
+    AzureComputeCloudCredentialsDeploymentModel,
+)
+from .azure_compute_cloud_credentials_import_spec import (
+    AzureComputeCloudCredentialsImportSpec,
+)
 from .azure_compute_cloud_credentials_model import AzureComputeCloudCredentialsModel
 from .azure_compute_cloud_credentials_spec import AzureComputeCloudCredentialsSpec
-from .azure_compute_cloud_credentials_subscription_info import AzureComputeCloudCredentialsSubscriptionInfo
-from .azure_compute_cloud_credentials_subscription_model import AzureComputeCloudCredentialsSubscriptionModel
-from .azure_compute_cloud_credentials_subscription_spec import AzureComputeCloudCredentialsSubscriptionSpec
+from .azure_compute_cloud_credentials_subscription_info import (
+    AzureComputeCloudCredentialsSubscriptionInfo,
+)
+from .azure_compute_cloud_credentials_subscription_model import (
+    AzureComputeCloudCredentialsSubscriptionModel,
+)
+from .azure_compute_cloud_credentials_subscription_spec import (
+    AzureComputeCloudCredentialsSubscriptionSpec,
+)
 from .azure_compute_cloud_device_code_model import AzureComputeCloudDeviceCodeModel
 from .azure_compute_cloud_device_code_spec import AzureComputeCloudDeviceCodeSpec
-from .azure_compute_cloud_native_application_model import AzureComputeCloudNativeApplicationModel
-from .azure_compute_credentials_existing_account_spec import AzureComputeCredentialsExistingAccountSpec
-from .azure_compute_credentials_new_account_spec import AzureComputeCredentialsNewAccountSpec
+from .azure_compute_cloud_native_application_model import (
+    AzureComputeCloudNativeApplicationModel,
+)
+from .azure_compute_credentials_existing_account_spec import (
+    AzureComputeCredentialsExistingAccountSpec,
+)
+from .azure_compute_credentials_new_account_spec import (
+    AzureComputeCredentialsNewAccountSpec,
+)
 from .azure_data_box_browser_destination_spec import AzureDataBoxBrowserDestinationSpec
 from .azure_data_box_browser_model import AzureDataBoxBrowserModel
 from .azure_data_box_browser_spec import AzureDataBoxBrowserSpec
 from .azure_data_box_container_browser_model import AzureDataBoxContainerBrowserModel
-from .azure_data_box_storage_account_import_model import AzureDataBoxStorageAccountImportModel
+from .azure_data_box_storage_account_import_model import (
+    AzureDataBoxStorageAccountImportModel,
+)
 from .azure_data_box_storage_account_model import AzureDataBoxStorageAccountModel
 from .azure_data_box_storage_container_model import AzureDataBoxStorageContainerModel
 from .azure_data_box_storage_import_spec import AzureDataBoxStorageImportSpec
@@ -101,15 +135,23 @@ from .azure_linux_helper_appliance_spec import AzureLinuxHelperApplianceSpec
 from .azure_location_browser_model import AzureLocationBrowserModel
 from .azure_resource_group_browser_model import AzureResourceGroupBrowserModel
 from .azure_storage_account_browser_model import AzureStorageAccountBrowserModel
-from .azure_storage_cloud_credentials_import_spec import AzureStorageCloudCredentialsImportSpec
+from .azure_storage_cloud_credentials_import_spec import (
+    AzureStorageCloudCredentialsImportSpec,
+)
 from .azure_storage_cloud_credentials_model import AzureStorageCloudCredentialsModel
 from .azure_storage_cloud_credentials_spec import AzureStorageCloudCredentialsSpec
 from .azure_storage_proxy_model import AzureStorageProxyModel
 from .azure_subscription_browser_model import AzureSubscriptionBrowserModel
 from .azure_virtual_network_browser_model import AzureVirtualNetworkBrowserModel
-from .backup_application_aware_processing_import_model import BackupApplicationAwareProcessingImportModel
-from .backup_application_aware_processing_model import BackupApplicationAwareProcessingModel
-from .backup_application_settings_import_model import BackupApplicationSettingsImportModel
+from .backup_application_aware_processing_import_model import (
+    BackupApplicationAwareProcessingImportModel,
+)
+from .backup_application_aware_processing_model import (
+    BackupApplicationAwareProcessingModel,
+)
+from .backup_application_settings_import_model import (
+    BackupApplicationSettingsImportModel,
+)
 from .backup_application_settings_model import BackupApplicationSettingsModel
 from .backup_content_disk_publication_info import BackupContentDiskPublicationInfo
 from .backup_content_mount_model import BackupContentMountModel
@@ -124,22 +166,30 @@ from .backup_fs_exclusions_model import BackupFSExclusionsModel
 from .backup_health_check_settings_models import BackupHealthCheckSettingsModels
 from .backup_indexing_settings_model import BackupIndexingSettingsModel
 from .backup_job_advanced_settings_model import BackupJobAdvancedSettingsModel
-from .backup_job_advanced_settings_v_sphere_model import BackupJobAdvancedSettingsVSphereModel
+from .backup_job_advanced_settings_v_sphere_model import (
+    BackupJobAdvancedSettingsVSphereModel,
+)
 from .backup_job_exclusions import BackupJobExclusions
 from .backup_job_exclusions_spec import BackupJobExclusionsSpec
 from .backup_job_exclusions_templates import BackupJobExclusionsTemplates
-from .backup_job_guest_processing_import_model import BackupJobGuestProcessingImportModel
+from .backup_job_guest_processing_import_model import (
+    BackupJobGuestProcessingImportModel,
+)
 from .backup_job_guest_processing_model import BackupJobGuestProcessingModel
 from .backup_job_import_proxies_model import BackupJobImportProxiesModel
 from .backup_job_model import BackupJobModel
-from .backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+from .backup_job_retention_policy_settings_model import (
+    BackupJobRetentionPolicySettingsModel,
+)
 from .backup_job_spec import BackupJobSpec
 from .backup_job_storage_import_model import BackupJobStorageImportModel
 from .backup_job_storage_model import BackupJobStorageModel
 from .backup_job_virtual_machines_model import BackupJobVirtualMachinesModel
 from .backup_job_virtual_machines_spec import BackupJobVirtualMachinesSpec
 from .backup_linux_script_model import BackupLinuxScriptModel
-from .backup_log_shipping_servers_import_model import BackupLogShippingServersImportModel
+from .backup_log_shipping_servers_import_model import (
+    BackupLogShippingServersImportModel,
+)
 from .backup_log_shipping_servers_model import BackupLogShippingServersModel
 from .backup_model import BackupModel
 from .backup_object_indexing_model import BackupObjectIndexingModel
@@ -158,7 +208,9 @@ from .backup_script_settings_model import BackupScriptSettingsModel
 from .backup_sql_settings_import_model import BackupSQLSettingsImportModel
 from .backup_sql_settings_model import BackupSQLSettingsModel
 from .backup_storage_setting_model import BackupStorageSettingModel
-from .backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+from .backup_storage_settings_encryption_model import (
+    BackupStorageSettingsEncryptionModel,
+)
 from .backup_task_session_model import BackupTaskSessionModel
 from .backup_window_day_hours_model import BackupWindowDayHoursModel
 from .backup_window_setting_model import BackupWindowSettingModel
@@ -186,7 +238,9 @@ from .cloud_browser_spec import CloudBrowserSpec
 from .cloud_credentials_export_spec import CloudCredentialsExportSpec
 from .cloud_credentials_filters import CloudCredentialsFilters
 from .cloud_credentials_import_model import CloudCredentialsImportModel
-from .cloud_credentials_import_spec_collection import CloudCredentialsImportSpecCollection
+from .cloud_credentials_import_spec_collection import (
+    CloudCredentialsImportSpecCollection,
+)
 from .cloud_credentials_model import CloudCredentialsModel
 from .cloud_credentials_password_spec import CloudCredentialsPasswordSpec
 from .cloud_credentials_result import CloudCredentialsResult
@@ -203,7 +257,9 @@ from .cloud_director_host_import_spec import CloudDirectorHostImportSpec
 from .cloud_director_host_model import CloudDirectorHostModel
 from .cloud_director_host_spec import CloudDirectorHostSpec
 from .cloud_director_object_model import CloudDirectorObjectModel
-from .cloud_director_restore_target_datastore_spec import CloudDirectorRestoreTargetDatastoreSpec
+from .cloud_director_restore_target_datastore_spec import (
+    CloudDirectorRestoreTargetDatastoreSpec,
+)
 from .cloud_director_vi_host_import_spec import CloudDirectorViHostImportSpec
 from .cloud_director_vi_host_model import CloudDirectorViHostModel
 from .cloud_director_vi_host_spec import CloudDirectorViHostSpec
@@ -236,7 +292,9 @@ from .credentials_password_change_spec import CredentialsPasswordChangeSpec
 from .credentials_result import CredentialsResult
 from .credentials_spec import CredentialsSpec
 from .delete_repository_filters import DeleteRepositoryFilters
-from .deployment_backup_objects_summary_response import DeploymentBackupObjectsSummaryResponse
+from .deployment_backup_objects_summary_response import (
+    DeploymentBackupObjectsSummaryResponse,
+)
 from .deployment_consumption_response import DeploymentConsumptionResponse
 from .deployment_consumption_tenant_response import DeploymentConsumptionTenantResponse
 from .e_allowed_backups_type import EAllowedBackupsType
@@ -247,13 +305,21 @@ from .e_antivirus_scan_state import EAntivirusScanState
 from .e_antivirus_scan_type import EAntivirusScanType
 from .e_application_settings_vss import EApplicationSettingsVSS
 from .e_authorization_event_state import EAuthorizationEventState
-from .e_authorization_events_filters_order_column import EAuthorizationEventsFiltersOrderColumn
-from .e_azure_compute_credentials_creation_mode import EAzureComputeCredentialsCreationMode
-from .e_azure_compute_credentials_deployment_type import EAzureComputeCredentialsDeploymentType
+from .e_authorization_events_filters_order_column import (
+    EAuthorizationEventsFiltersOrderColumn,
+)
+from .e_azure_compute_credentials_creation_mode import (
+    EAzureComputeCredentialsCreationMode,
+)
+from .e_azure_compute_credentials_deployment_type import (
+    EAzureComputeCredentialsDeploymentType,
+)
 from .e_azure_region_type import EAzureRegionType
 from .e_backup_content_disk_publish_mode import EBackupContentDiskPublishMode
 from .e_backup_content_mount_state import EBackupContentMountState
-from .e_backup_content_mounts_filters_order_column import EBackupContentMountsFiltersOrderColumn
+from .e_backup_content_mounts_filters_order_column import (
+    EBackupContentMountsFiltersOrderColumn,
+)
 from .e_backup_exclusion_policy import EBackupExclusionPolicy
 from .e_backup_file_gfs_period import EBackupFileGFSPeriod
 from .e_backup_files_filters_order_column import EBackupFilesFiltersOrderColumn
@@ -269,13 +335,17 @@ from .e_best_practice_status import EBestPracticeStatus
 from .e_capacity_license_object_type import ECapacityLicenseObjectType
 from .e_certificate_file_format_type import ECertificateFileFormatType
 from .e_cloud_browser_folder_type import ECloudBrowserFolderType
-from .e_cloud_credentials_filters_order_column import ECloudCredentialsFiltersOrderColumn
+from .e_cloud_credentials_filters_order_column import (
+    ECloudCredentialsFiltersOrderColumn,
+)
 from .e_cloud_credentials_type import ECloudCredentialsType
 from .e_cloud_director_hierarchy_type import ECloudDirectorHierarchyType
 from .e_cloud_director_inventory_type import ECloudDirectorInventoryType
 from .e_cloud_service_type import ECloudServiceType
 from .e_compression_level import ECompressionLevel
-from .e_computer_recovery_token_filters_order_column import EComputerRecoveryTokenFiltersOrderColumn
+from .e_computer_recovery_token_filters_order_column import (
+    EComputerRecoveryTokenFiltersOrderColumn,
+)
 from .e_config_backup_smtp_settings_type import EConfigBackupSMTPSettingsType
 from .e_consumption_limit_kind import EConsumptionLimitKind
 from .e_credentials_filters_order_column import ECredentialsFiltersOrderColumn
@@ -288,29 +358,49 @@ from .e_disk_creation_mode import EDiskCreationMode
 from .e_disk_info_process_state import EDiskInfoProcessState
 from .e_disk_info_type import EDiskInfoType
 from .e_email_notification_type import EEmailNotificationType
-from .e_encryption_passwords_filters_order_column import EEncryptionPasswordsFiltersOrderColumn
+from .e_encryption_passwords_filters_order_column import (
+    EEncryptionPasswordsFiltersOrderColumn,
+)
 from .e_encryption_type import EEncryptionType
 from .e_entire_vm_restore_mode_type import EEntireVMRestoreModeType
-from .e_entra_id_audit_log_retention_policy_type import EEntraIDAuditLogRetentionPolicyType
+from .e_entra_id_audit_log_retention_policy_type import (
+    EEntraIDAuditLogRetentionPolicyType,
+)
 from .e_entra_id_saved_tenant_item_type import EEntraIdSavedTenantItemType
-from .e_entra_id_tenant_admin_unit_sorting_property import EEntraIdTenantAdminUnitSortingProperty
-from .e_entra_id_tenant_admin_unit_visibility_type import EEntraIdTenantAdminUnitVisibilityType
-from .e_entra_id_tenant_application_sorting_property import EEntraIdTenantApplicationSortingProperty
+from .e_entra_id_tenant_admin_unit_sorting_property import (
+    EEntraIdTenantAdminUnitSortingProperty,
+)
+from .e_entra_id_tenant_admin_unit_visibility_type import (
+    EEntraIdTenantAdminUnitVisibilityType,
+)
+from .e_entra_id_tenant_application_sorting_property import (
+    EEntraIdTenantApplicationSortingProperty,
+)
 from .e_entra_id_tenant_application_type import EEntraIdTenantApplicationType
 from .e_entra_id_tenant_conditional_access_policy_sorting_property import (
     EEntraIdTenantConditionalAccessPolicySortingProperty,
 )
-from .e_entra_id_tenant_conditional_access_policy_state import EEntraIdTenantConditionalAccessPolicyState
+from .e_entra_id_tenant_conditional_access_policy_state import (
+    EEntraIdTenantConditionalAccessPolicyState,
+)
 from .e_entra_id_tenant_creation_mode import EEntraIDTenantCreationMode
 from .e_entra_id_tenant_group_membership_type import EEntraIdTenantGroupMembershipType
 from .e_entra_id_tenant_group_sorting_property import EEntraIdTenantGroupSortingProperty
 from .e_entra_id_tenant_group_type import EEntraIdTenantGroupType
 from .e_entra_id_tenant_item_change_type import EEntraIDTenantItemChangeType
 from .e_entra_id_tenant_item_type import EEntraIdTenantItemType
-from .e_entra_id_tenant_restore_device_code_status import EEntraIdTenantRestoreDeviceCodeStatus
-from .e_entra_id_tenant_restore_point_sorting_property import EEntraIdTenantRestorePointSortingProperty
-from .e_entra_id_tenant_restore_session_log_status import EEntraIdTenantRestoreSessionLogStatus
-from .e_entra_id_tenant_restore_session_log_style import EEntraIdTenantRestoreSessionLogStyle
+from .e_entra_id_tenant_restore_device_code_status import (
+    EEntraIdTenantRestoreDeviceCodeStatus,
+)
+from .e_entra_id_tenant_restore_point_sorting_property import (
+    EEntraIdTenantRestorePointSortingProperty,
+)
+from .e_entra_id_tenant_restore_session_log_status import (
+    EEntraIdTenantRestoreSessionLogStatus,
+)
+from .e_entra_id_tenant_restore_session_log_style import (
+    EEntraIdTenantRestoreSessionLogStyle,
+)
 from .e_entra_id_tenant_restore_session_state import EEntraIdTenantRestoreSessionState
 from .e_entra_id_tenant_role_sorting_property import EEntraIdTenantRoleSortingProperty
 from .e_entra_id_tenant_user_sorting_property import EEntraIdTenantUserSortingProperty
@@ -330,7 +420,9 @@ from .e_flr_platform_type import EFlrPlatformType
 from .e_flr_restore_type import EFlrRestoreType
 from .e_flr_search_for_result_order_type import EFlrSearchForResultOrderType
 from .e_flr_type import EFlrType
-from .e_google_cloud_service_credentials_creation_mode import EGoogleCloudServiceCredentialsCreationMode
+from .e_google_cloud_service_credentials_creation_mode import (
+    EGoogleCloudServiceCredentialsCreationMode,
+)
 from .e_group_expression_operation_type import EGroupExpressionOperationType
 from .e_guest_fs_indexing_mode import EGuestFSIndexingMode
 from .e_guest_os_type import EGuestOSType
@@ -340,10 +432,16 @@ from .e_installed_license_edition import EInstalledLicenseEdition
 from .e_installed_license_status import EInstalledLicenseStatus
 from .e_installed_license_type import EInstalledLicenseType
 from .e_instance_license_workload_role import EInstanceLicenseWorkloadRole
-from .e_instance_workloads_filters_order_column import EInstanceWorkloadsFiltersOrderColumn
+from .e_instance_workloads_filters_order_column import (
+    EInstanceWorkloadsFiltersOrderColumn,
+)
 from .e_instant_recovery_mount_state import EInstantRecoveryMountState
-from .e_instant_vi_vm_recovery_bios_uuid_policy_type import EInstantViVmRecoveryBiosUuidPolicyType
-from .e_instant_vi_vm_recovery_mounts_filters_order_column import EInstantViVMRecoveryMountsFiltersOrderColumn
+from .e_instant_vi_vm_recovery_bios_uuid_policy_type import (
+    EInstantViVmRecoveryBiosUuidPolicyType,
+)
+from .e_instant_vi_vm_recovery_mounts_filters_order_column import (
+    EInstantViVMRecoveryMountsFiltersOrderColumn,
+)
 from .e_instant_vm_recovery_mode_type import EInstantVMRecoveryModeType
 from .e_job_data_transfer_model import EJobDataTransferModel
 from .e_job_filters_order_column import EJobFiltersOrderColumn
@@ -363,18 +461,24 @@ from .e_managed_servers_status import EManagedServersStatus
 from .e_month import EMonth
 from .e_network_rule_type import ENetworkRuleType
 from .e_object_restore_point_operation import EObjectRestorePointOperation
-from .e_object_restore_points_filters_order_column import EObjectRestorePointsFiltersOrderColumn
+from .e_object_restore_points_filters_order_column import (
+    EObjectRestorePointsFiltersOrderColumn,
+)
 from .e_periodically_kinds import EPeriodicallyKinds
 from .e_placement_policy_type import EPlacementPolicyType
 from .e_platform_type import EPlatformType
 from .e_predicate_expression_operation_type import EPredicateExpressionOperationType
-from .e_protected_computer_filters_order_column import EProtectedComputerFiltersOrderColumn
+from .e_protected_computer_filters_order_column import (
+    EProtectedComputerFiltersOrderColumn,
+)
 from .e_protected_computer_type import EProtectedComputerType
 from .e_proxies_filters_order_column import EProxiesFiltersOrderColumn
 from .e_proxy_type import EProxyType
 from .e_publish_backup_content_mode_type import EPublishBackupContentModeType
 from .e_replica_failback_type import EReplicaFailbackType
-from .e_replica_restore_points_filters_order_column import EReplicaRestorePointsFiltersOrderColumn
+from .e_replica_restore_points_filters_order_column import (
+    EReplicaRestorePointsFiltersOrderColumn,
+)
 from .e_replica_state import EReplicaState
 from .e_replica_type import EReplicaType
 from .e_replicas_filters_order_column import EReplicasFiltersOrderColumn
@@ -382,13 +486,17 @@ from .e_repository_access_type import ERepositoryAccessType
 from .e_repository_connection_type import ERepositoryConnectionType
 from .e_repository_extent_status_type import ERepositoryExtentStatusType
 from .e_repository_filters_order_column import ERepositoryFiltersOrderColumn
-from .e_repository_states_filters_order_column import ERepositoryStatesFiltersOrderColumn
+from .e_repository_states_filters_order_column import (
+    ERepositoryStatesFiltersOrderColumn,
+)
 from .e_repository_type import ERepositoryType
 from .e_restore_point_type import ERestorePointType
 from .e_retain_log_backups_type import ERetainLogBackupsType
 from .e_retention_policy_type import ERetentionPolicyType
 from .e_rotated_drive_cleanup_mode import ERotatedDriveCleanupMode
-from .e_scale_out_repository_filters_order_column import EScaleOutRepositoryFiltersOrderColumn
+from .e_scale_out_repository_filters_order_column import (
+    EScaleOutRepositoryFiltersOrderColumn,
+)
 from .e_script_periodicity_type import EScriptPeriodicityType
 from .e_sennight_of_month import ESennightOfMonth
 from .e_services_filters_order_column import EServicesFiltersOrderColumn
@@ -402,7 +510,9 @@ from .e_socket_workloads_filters_order_column import ESocketWorkloadsFiltersOrde
 from .e_sort_expression_direction_type import ESortExpressionDirectionType
 from .e_speed_unit import ESpeedUnit
 from .e_storage_optimization import EStorageOptimization
-from .e_suspicious_activity_events_filters_order_column import ESuspiciousActivityEventsFiltersOrderColumn
+from .e_suspicious_activity_events_filters_order_column import (
+    ESuspiciousActivityEventsFiltersOrderColumn,
+)
 from .e_suspicious_activity_severity import ESuspiciousActivitySeverity
 from .e_suspicious_activity_source_type import ESuspiciousActivitySourceType
 from .e_suspicious_activity_state import ESuspiciousActivityState
@@ -418,14 +528,20 @@ from .e_task_sessions_filters_order_column import ETaskSessionsFiltersOrderColum
 from .e_task_state import ETaskState
 from .e_task_type import ETaskType
 from .e_transaction_logs_settings import ETransactionLogsSettings
-from .e_unstructured_data_flr_browse_mount_filters_order_column import EUnstructuredDataFlrBrowseMountFiltersOrderColumn
+from .e_unstructured_data_flr_browse_mount_filters_order_column import (
+    EUnstructuredDataFlrBrowseMountFiltersOrderColumn,
+)
 from .e_unstructured_data_server_type import EUnstructuredDataServerType
-from .e_unstructured_data_servers_filters_order_column import EUnstructuredDataServersFiltersOrderColumn
+from .e_unstructured_data_servers_filters_order_column import (
+    EUnstructuredDataServersFiltersOrderColumn,
+)
 from .e_vi_host_type import EViHostType
 from .e_vi_root_filters_order_column import EViRootFiltersOrderColumn
 from .e_virus_detection_action import EVirusDetectionAction
 from .e_vmware_disks_type_to_process import EVmwareDisksTypeToProcess
-from .e_vmware_fcd_instant_recovery_mounts_filters_order_column import EVmwareFcdInstantRecoveryMountsFiltersOrderColumn
+from .e_vmware_fcd_instant_recovery_mounts_filters_order_column import (
+    EVmwareFcdInstantRecoveryMountsFiltersOrderColumn,
+)
 from .e_vmware_inventory_type import EVmwareInventoryType
 from .e_windows_host_component_type import EWindowsHostComponentType
 from .ekms_certificate_type import EKMSCertificateType
@@ -436,41 +552,73 @@ from .empty_success_response import EmptySuccessResponse
 from .encryption_password_change_spec import EncryptionPasswordChangeSpec
 from .encryption_password_export_spec import EncryptionPasswordExportSpec
 from .encryption_password_import_spec import EncryptionPasswordImportSpec
-from .encryption_password_import_spec_collection import EncryptionPasswordImportSpecCollection
+from .encryption_password_import_spec_collection import (
+    EncryptionPasswordImportSpecCollection,
+)
 from .encryption_password_model import EncryptionPasswordModel
 from .encryption_password_spec import EncryptionPasswordSpec
 from .encryption_passwords_filters import EncryptionPasswordsFilters
 from .encryption_passwords_result import EncryptionPasswordsResult
 from .enfs_share_server_processing_mode import ENFSShareServerProcessingMode
-from .entire_cloud_director_vm_customized_restore_spec import EntireCloudDirectorVMCustomizedRestoreSpec
-from .entire_cloud_director_vm_original_location_restore_spec import EntireCloudDirectorVMOriginalLocationRestoreSpec
-from .entire_cloud_director_vm_restore_location_model import EntireCloudDirectorVMRestoreLocationModel
+from .entire_cloud_director_vm_customized_restore_spec import (
+    EntireCloudDirectorVMCustomizedRestoreSpec,
+)
+from .entire_cloud_director_vm_original_location_restore_spec import (
+    EntireCloudDirectorVMOriginalLocationRestoreSpec,
+)
+from .entire_cloud_director_vm_restore_location_model import (
+    EntireCloudDirectorVMRestoreLocationModel,
+)
 from .entire_cloud_director_vm_restore_spec import EntireCloudDirectorVMRestoreSpec
 from .entire_vi_vm_customized_restore_spec import EntireViVMCustomizedRestoreSpec
-from .entire_vi_vm_original_location_restore_spec import EntireViVMOriginalLocationRestoreSpec
+from .entire_vi_vm_original_location_restore_spec import (
+    EntireViVMOriginalLocationRestoreSpec,
+)
 from .entire_vi_vm_restore_spec import EntireViVMRestoreSpec
-from .entra_id_audit_log_backup_job_advanced_settings_model import EntraIDAuditLogBackupJobAdvancedSettingsModel
+from .entra_id_audit_log_backup_job_advanced_settings_model import (
+    EntraIDAuditLogBackupJobAdvancedSettingsModel,
+)
 from .entra_id_audit_log_backup_job_model import EntraIDAuditLogBackupJobModel
 from .entra_id_audit_log_backup_job_spec import EntraIDAuditLogBackupJobSpec
-from .entra_id_audit_log_backup_job_storage_model import EntraIDAuditLogBackupJobStorageModel
-from .entra_id_audit_log_backup_job_tenant_model import EntraIDAuditLogBackupJobTenantModel
-from .entra_id_audit_log_notification_settings_model import EntraIDAuditLogNotificationSettingsModel
-from .entra_id_audit_log_retention_policy_settings_model import EntraIDAuditLogRetentionPolicySettingsModel
+from .entra_id_audit_log_backup_job_storage_model import (
+    EntraIDAuditLogBackupJobStorageModel,
+)
+from .entra_id_audit_log_backup_job_tenant_model import (
+    EntraIDAuditLogBackupJobTenantModel,
+)
+from .entra_id_audit_log_notification_settings_model import (
+    EntraIDAuditLogNotificationSettingsModel,
+)
+from .entra_id_audit_log_retention_policy_settings_model import (
+    EntraIDAuditLogRetentionPolicySettingsModel,
+)
 from .entra_id_backup_storage_settings_model import EntraIDBackupStorageSettingsModel
 from .entra_id_item_include_restore_spec import EntraIDItemIncludeRestoreSpec
 from .entra_id_plugin_settings import EntraIDPluginSettings
 from .entra_id_resource import EntraIdResource
 from .entra_id_tenant_admin_unit_browse_model import EntraIdTenantAdminUnitBrowseModel
 from .entra_id_tenant_admin_unit_browse_spec import EntraIdTenantAdminUnitBrowseSpec
-from .entra_id_tenant_admin_unit_filter_browse_spec import EntraIdTenantAdminUnitFilterBrowseSpec
-from .entra_id_tenant_admin_unit_sorting_browse_spec import EntraIdTenantAdminUnitSortingBrowseSpec
-from .entra_id_tenant_application_browse_model import EntraIdTenantApplicationBrowseModel
+from .entra_id_tenant_admin_unit_filter_browse_spec import (
+    EntraIdTenantAdminUnitFilterBrowseSpec,
+)
+from .entra_id_tenant_admin_unit_sorting_browse_spec import (
+    EntraIdTenantAdminUnitSortingBrowseSpec,
+)
+from .entra_id_tenant_application_browse_model import (
+    EntraIdTenantApplicationBrowseModel,
+)
 from .entra_id_tenant_application_browse_spec import EntraIdTenantApplicationBrowseSpec
-from .entra_id_tenant_application_filter_browse_spec import EntraIdTenantApplicationFilterBrowseSpec
-from .entra_id_tenant_application_sorting_browse_spec import EntraIdTenantApplicationSortingBrowseSpec
+from .entra_id_tenant_application_filter_browse_spec import (
+    EntraIdTenantApplicationFilterBrowseSpec,
+)
+from .entra_id_tenant_application_sorting_browse_spec import (
+    EntraIdTenantApplicationSortingBrowseSpec,
+)
 from .entra_id_tenant_authentication_model import EntraIDTenantAuthenticationModel
 from .entra_id_tenant_authentication_spec import EntraIDTenantAuthenticationSpec
-from .entra_id_tenant_backup_job_advanced_settings_model import EntraIDTenantBackupJobAdvancedSettingsModel
+from .entra_id_tenant_backup_job_advanced_settings_model import (
+    EntraIDTenantBackupJobAdvancedSettingsModel,
+)
 from .entra_id_tenant_backup_job_model import EntraIDTenantBackupJobModel
 from .entra_id_tenant_backup_job_spec import EntraIDTenantBackupJobSpec
 from .entra_id_tenant_backup_job_storage_model import EntraIDTenantBackupJobStorageModel
@@ -478,12 +626,22 @@ from .entra_id_tenant_browse_model import EntraIdTenantBrowseModel
 from .entra_id_tenant_browse_mount_model import EntraIdTenantBrowseMountModel
 from .entra_id_tenant_browse_mount_result import EntraIdTenantBrowseMountResult
 from .entra_id_tenant_browse_result import EntraIdTenantBrowseResult
-from .entra_id_tenant_browse_source_properties import EntraIdTenantBrowseSourceProperties
+from .entra_id_tenant_browse_source_properties import (
+    EntraIdTenantBrowseSourceProperties,
+)
 from .entra_id_tenant_browse_spec import EntraIdTenantBrowseSpec
-from .entra_id_tenant_check_production_items_model import EntraIdTenantCheckProductionItemsModel
-from .entra_id_tenant_check_production_items_spec import EntraIdTenantCheckProductionItemsSpec
-from .entra_id_tenant_conditional_access_policy_browse_model import EntraIdTenantConditionalAccessPolicyBrowseModel
-from .entra_id_tenant_conditional_access_policy_browse_spec import EntraIdTenantConditionalAccessPolicyBrowseSpec
+from .entra_id_tenant_check_production_items_model import (
+    EntraIdTenantCheckProductionItemsModel,
+)
+from .entra_id_tenant_check_production_items_spec import (
+    EntraIdTenantCheckProductionItemsSpec,
+)
+from .entra_id_tenant_conditional_access_policy_browse_model import (
+    EntraIdTenantConditionalAccessPolicyBrowseModel,
+)
+from .entra_id_tenant_conditional_access_policy_browse_spec import (
+    EntraIdTenantConditionalAccessPolicyBrowseSpec,
+)
 from .entra_id_tenant_conditional_access_policy_filter_browse_spec import (
     EntraIdTenantConditionalAccessPolicyFilterBrowseSpec,
 )
@@ -492,50 +650,96 @@ from .entra_id_tenant_conditional_access_policy_sorting_browse_spec import (
 )
 from .entra_id_tenant_existing_account_spec import EntraIDTenantExistingAccountSpec
 from .entra_id_tenant_generate_password_spec import EntraIdTenantGeneratePasswordSpec
-from .entra_id_tenant_generated_passwords_model import EntraIdTenantGeneratedPasswordsModel
+from .entra_id_tenant_generated_passwords_model import (
+    EntraIdTenantGeneratedPasswordsModel,
+)
 from .entra_id_tenant_group_browse_model import EntraIdTenantGroupBrowseModel
 from .entra_id_tenant_group_browse_spec import EntraIdTenantGroupBrowseSpec
 from .entra_id_tenant_group_filter_browse_spec import EntraIdTenantGroupFilterBrowseSpec
-from .entra_id_tenant_group_sorting_browse_spec import EntraIdTenantGroupSortingBrowseSpec
+from .entra_id_tenant_group_sorting_browse_spec import (
+    EntraIdTenantGroupSortingBrowseSpec,
+)
 from .entra_id_tenant_item_comparison_model import EntraIdTenantItemComparisonModel
-from .entra_id_tenant_item_comparison_property_model import EntraIdTenantItemComparisonPropertyModel
-from .entra_id_tenant_item_comparison_reference_model import EntraIdTenantItemComparisonReferenceModel
-from .entra_id_tenant_item_comparison_reference_value_model import EntraIdTenantItemComparisonReferenceValueModel
-from .entra_id_tenant_item_comparison_session_model import EntraIdTenantItemComparisonSessionModel
-from .entra_id_tenant_item_comparison_session_model_status import EntraIdTenantItemComparisonSessionModelStatus
+from .entra_id_tenant_item_comparison_property_model import (
+    EntraIdTenantItemComparisonPropertyModel,
+)
+from .entra_id_tenant_item_comparison_reference_model import (
+    EntraIdTenantItemComparisonReferenceModel,
+)
+from .entra_id_tenant_item_comparison_reference_value_model import (
+    EntraIdTenantItemComparisonReferenceValueModel,
+)
+from .entra_id_tenant_item_comparison_session_model import (
+    EntraIdTenantItemComparisonSessionModel,
+)
+from .entra_id_tenant_item_comparison_session_model_status import (
+    EntraIdTenantItemComparisonSessionModelStatus,
+)
 from .entra_id_tenant_item_comparison_spec import EntraIdTenantItemComparisonSpec
-from .entra_id_tenant_item_included_property_model import EntraIdTenantItemIncludedPropertyModel
-from .entra_id_tenant_item_recursive_comparison_model import EntraIdTenantItemRecursiveComparisonModel
-from .entra_id_tenant_item_recursive_comparison_node import EntraIdTenantItemRecursiveComparisonNode
-from .entra_id_tenant_item_recursive_comparison_session_model import EntraIdTenantItemRecursiveComparisonSessionModel
+from .entra_id_tenant_item_included_property_model import (
+    EntraIdTenantItemIncludedPropertyModel,
+)
+from .entra_id_tenant_item_recursive_comparison_model import (
+    EntraIdTenantItemRecursiveComparisonModel,
+)
+from .entra_id_tenant_item_recursive_comparison_node import (
+    EntraIdTenantItemRecursiveComparisonNode,
+)
+from .entra_id_tenant_item_recursive_comparison_session_model import (
+    EntraIdTenantItemRecursiveComparisonSessionModel,
+)
 from .entra_id_tenant_item_recursive_comparison_session_model_status import (
     EntraIdTenantItemRecursiveComparisonSessionModelStatus,
 )
-from .entra_id_tenant_item_recursive_comparison_spec import EntraIdTenantItemRecursiveComparisonSpec
+from .entra_id_tenant_item_recursive_comparison_spec import (
+    EntraIdTenantItemRecursiveComparisonSpec,
+)
 from .entra_id_tenant_item_restore_spec import EntraIdTenantItemRestoreSpec
-from .entra_id_tenant_item_start_comparison_model import EntraIdTenantItemStartComparisonModel
-from .entra_id_tenant_item_start_recursive_comparison_model import EntraIdTenantItemStartRecursiveComparisonModel
+from .entra_id_tenant_item_start_comparison_model import (
+    EntraIdTenantItemStartComparisonModel,
+)
+from .entra_id_tenant_item_start_recursive_comparison_model import (
+    EntraIdTenantItemStartRecursiveComparisonModel,
+)
 from .entra_id_tenant_item_type_spec import EntraIdTenantItemTypeSpec
 from .entra_id_tenant_missing_item_model import EntraIdTenantMissingItemModel
 from .entra_id_tenant_model import EntraIDTenantModel
 from .entra_id_tenant_new_account_spec import EntraIDTenantNewAccountSpec
-from .entra_id_tenant_notification_settings_model import EntraIDTenantNotificationSettingsModel
+from .entra_id_tenant_notification_settings_model import (
+    EntraIDTenantNotificationSettingsModel,
+)
 from .entra_id_tenant_production_item_model import EntraIdTenantProductionItemModel
 from .entra_id_tenant_production_item_spec import EntraIdTenantProductionItemSpec
-from .entra_id_tenant_restore_device_code_model import EntraIdTenantRestoreDeviceCodeModel
+from .entra_id_tenant_restore_device_code_model import (
+    EntraIdTenantRestoreDeviceCodeModel,
+)
 from .entra_id_tenant_restore_device_code_spec import EntraIdTenantRestoreDeviceCodeSpec
-from .entra_id_tenant_restore_device_code_state_model import EntraIdTenantRestoreDeviceCodeStateModel
-from .entra_id_tenant_restore_device_code_state_spec import EntraIdTenantRestoreDeviceCodeStateSpec
-from .entra_id_tenant_restore_item_attributes_spec import EntraIdTenantRestoreItemAttributesSpec
+from .entra_id_tenant_restore_device_code_state_model import (
+    EntraIdTenantRestoreDeviceCodeStateModel,
+)
+from .entra_id_tenant_restore_device_code_state_spec import (
+    EntraIdTenantRestoreDeviceCodeStateSpec,
+)
+from .entra_id_tenant_restore_item_attributes_spec import (
+    EntraIdTenantRestoreItemAttributesSpec,
+)
 from .entra_id_tenant_restore_point_model import EntraIdTenantRestorePointModel
-from .entra_id_tenant_restore_point_sorting_spec import EntraIdTenantRestorePointSortingSpec
+from .entra_id_tenant_restore_point_sorting_spec import (
+    EntraIdTenantRestorePointSortingSpec,
+)
 from .entra_id_tenant_restore_point_spec import EntraIdTenantRestorePointSpec
 from .entra_id_tenant_restore_points_result import EntraIdTenantRestorePointsResult
-from .entra_id_tenant_restore_session_log_model import EntraIdTenantRestoreSessionLogModel
-from .entra_id_tenant_restore_session_logs_result import EntraIdTenantRestoreSessionLogsResult
+from .entra_id_tenant_restore_session_log_model import (
+    EntraIdTenantRestoreSessionLogModel,
+)
+from .entra_id_tenant_restore_session_logs_result import (
+    EntraIdTenantRestoreSessionLogsResult,
+)
 from .entra_id_tenant_restore_session_model import EntraIdTenantRestoreSessionModel
 from .entra_id_tenant_restore_sessions_result import EntraIdTenantRestoreSessionsResult
-from .entra_id_tenant_restore_user_password_spec import EntraIdTenantRestoreUserPasswordSpec
+from .entra_id_tenant_restore_user_password_spec import (
+    EntraIdTenantRestoreUserPasswordSpec,
+)
 from .entra_id_tenant_role_browse_model import EntraIdTenantRoleBrowseModel
 from .entra_id_tenant_role_browse_spec import EntraIdTenantRoleBrowseSpec
 from .entra_id_tenant_role_filter_browse_spec import EntraIdTenantRoleFilterBrowseSpec
@@ -554,7 +758,9 @@ from .error import Error
 from .error_error_code import ErrorErrorCode
 from .esmb_share_server_processing_mode import ESMBShareServerProcessingMode
 from .esql_logs_processing import ESQLLogsProcessing
-from .ev_centers_inventory_filters_order_column import EvCentersInventoryFiltersOrderColumn
+from .ev_centers_inventory_filters_order_column import (
+    EvCentersInventoryFiltersOrderColumn,
+)
 from .evm_data_source_repository_type import EVMDataSourceRepositoryType
 from .ewan_accelerator_cache_size_unit import EWANAcceleratorCacheSizeUnit
 from .ewan_accelerators_filters_order_column import EWANAcceleratorsFiltersOrderColumn
@@ -568,7 +774,9 @@ from .file_backup_copy_job_model import FileBackupCopyJobModel
 from .file_backup_copy_job_schedule_model import FileBackupCopyJobScheduleModel
 from .file_backup_copy_job_spec import FileBackupCopyJobSpec
 from .file_backup_flr_copy_to_spec import FileBackupFLRCopyToSpec
-from .file_backup_retention_policy_settings_model import FileBackupRetentionPolicySettingsModel
+from .file_backup_retention_policy_settings_model import (
+    FileBackupRetentionPolicySettingsModel,
+)
 from .file_server_model import FileServerModel
 from .file_server_processing_model import FileServerProcessingModel
 from .filter_expression_model import FilterExpressionModel
@@ -600,60 +808,90 @@ from .flr_search_for_result_spec import FlrSearchForResultSpec
 from .flr_search_task_model import FlrSearchTaskModel
 from .flr_start_download_spec import FlrStartDownloadSpec
 from .flr_start_search_for_spec import FlrStartSearchForSpec
-from .full_backup_maintenance_defragment_and_compact_model import FullBackupMaintenanceDefragmentAndCompactModel
+from .full_backup_maintenance_defragment_and_compact_model import (
+    FullBackupMaintenanceDefragmentAndCompactModel,
+)
 from .full_backup_maintenance_model import FullBackupMaintenanceModel
-from .full_backup_maintenance_remove_data_model import FullBackupMaintenanceRemoveDataModel
+from .full_backup_maintenance_remove_data_model import (
+    FullBackupMaintenanceRemoveDataModel,
+)
 from .fuse_linux_mount_spec import FUSELinuxMountSpec
-from .general_options_email_notifications_model import GeneralOptionsEmailNotificationsModel
+from .general_options_email_notifications_model import (
+    GeneralOptionsEmailNotificationsModel,
+)
 from .general_options_model import GeneralOptionsModel
 from .general_options_notifications_model import GeneralOptionsNotificationsModel
 from .general_options_siem_integration_model import GeneralOptionsSiemIntegrationModel
 from .general_options_snmp_server_model import GeneralOptionsSNMPServerModel
-from .general_options_syslog_event_filtering_model import GeneralOptionsSyslogEventFilteringModel
+from .general_options_syslog_event_filtering_model import (
+    GeneralOptionsSyslogEventFilteringModel,
+)
 from .general_options_syslog_server_model import GeneralOptionsSyslogServerModel
 from .gfs_policy_settings_model import GFSPolicySettingsModel
 from .gfs_policy_settings_monthly_model import GFSPolicySettingsMonthlyModel
 from .gfs_policy_settings_weekly_model import GFSPolicySettingsWeeklyModel
 from .gfs_policy_settings_yearly_model import GFSPolicySettingsYearlyModel
 from .global_network_traffic_rules_model import GlobalNetworkTrafficRulesModel
-from .google_cloud_compute_verification_code_model import GoogleCloudComputeVerificationCodeModel
+from .google_cloud_compute_verification_code_model import (
+    GoogleCloudComputeVerificationCodeModel,
+)
 from .google_cloud_credentials_import_spec import GoogleCloudCredentialsImportSpec
 from .google_cloud_credentials_model import GoogleCloudCredentialsModel
 from .google_cloud_credentials_spec import GoogleCloudCredentialsSpec
-from .google_cloud_service_credentials_existing_account_spec import GoogleCloudServiceCredentialsExistingAccountSpec
+from .google_cloud_service_credentials_existing_account_spec import (
+    GoogleCloudServiceCredentialsExistingAccountSpec,
+)
 from .google_cloud_service_credentials_model import GoogleCloudServiceCredentialsModel
 from .google_cloud_service_credentials_spec import GoogleCloudServiceCredentialsSpec
-from .google_cloud_storage_account_import_model import GoogleCloudStorageAccountImportModel
+from .google_cloud_storage_account_import_model import (
+    GoogleCloudStorageAccountImportModel,
+)
 from .google_cloud_storage_account_model import GoogleCloudStorageAccountModel
-from .google_cloud_storage_browser_destination_spec import GoogleCloudStorageBrowserDestinationSpec
+from .google_cloud_storage_browser_destination_spec import (
+    GoogleCloudStorageBrowserDestinationSpec,
+)
 from .google_cloud_storage_browser_filters import GoogleCloudStorageBrowserFilters
 from .google_cloud_storage_browser_model import GoogleCloudStorageBrowserModel
 from .google_cloud_storage_browser_spec import GoogleCloudStorageBrowserSpec
-from .google_cloud_storage_bucket_browser_model import GoogleCloudStorageBucketBrowserModel
+from .google_cloud_storage_bucket_browser_model import (
+    GoogleCloudStorageBucketBrowserModel,
+)
 from .google_cloud_storage_bucket_model import GoogleCloudStorageBucketModel
 from .google_cloud_storage_import_spec import GoogleCloudStorageImportSpec
 from .google_cloud_storage_model import GoogleCloudStorageModel
-from .google_cloud_storage_region_browser_model import GoogleCloudStorageRegionBrowserModel
+from .google_cloud_storage_region_browser_model import (
+    GoogleCloudStorageRegionBrowserModel,
+)
 from .google_cloud_storage_spec import GoogleCloudStorageSpec
 from .group_expression_model import GroupExpressionModel
 from .guest_file_system_indexing_model import GuestFileSystemIndexingModel
-from .guest_interaction_proxies_settings_import_model import GuestInteractionProxiesSettingsImportModel
-from .guest_interaction_proxies_settings_model import GuestInteractionProxiesSettingsModel
+from .guest_interaction_proxies_settings_import_model import (
+    GuestInteractionProxiesSettingsImportModel,
+)
+from .guest_interaction_proxies_settings_model import (
+    GuestInteractionProxiesSettingsModel,
+)
 from .guest_os_credentials_import_model import GuestOsCredentialsImportModel
 from .guest_os_credentials_model import GuestOsCredentialsModel
-from .guest_os_credentials_per_machine_import_model import GuestOsCredentialsPerMachineImportModel
+from .guest_os_credentials_per_machine_import_model import (
+    GuestOsCredentialsPerMachineImportModel,
+)
 from .guest_os_credentials_per_machine_model import GuestOsCredentialsPerMachineModel
 from .hierarchy_rescan_task_model import HierarchyRescanTaskModel
 from .host_connection_spec import HostConnectionSpec
 from .hyper_v_flr_restore_target_host_model import HyperVFlrRestoreTargetHostModel
-from .hyper_v_linux_flr_helper_appliance_resource_model import HyperVLinuxFlrHelperApplianceResourceModel
+from .hyper_v_linux_flr_helper_appliance_resource_model import (
+    HyperVLinuxFlrHelperApplianceResourceModel,
+)
 from .i_pv_4_network_rule_model import IPv4NetworkRuleModel
 from .i_pv_4_settings_model import IPv4SettingsModel
 from .i_pv_6_network_rule_model import IPv6NetworkRuleModel
 from .i_pv_6_settings_model import IPv6SettingsModel
 from .ibm_cloud_storage_account_import_model import IBMCloudStorageAccountImportModel
 from .ibm_cloud_storage_account_model import IBMCloudStorageAccountModel
-from .ibm_cloud_storage_browser_destination_spec import IBMCloudStorageBrowserDestinationSpec
+from .ibm_cloud_storage_browser_destination_spec import (
+    IBMCloudStorageBrowserDestinationSpec,
+)
 from .ibm_cloud_storage_browser_model import IBMCloudStorageBrowserModel
 from .ibm_cloud_storage_browser_spec import IBMCloudStorageBrowserSpec
 from .ibm_cloud_storage_bucket_browser_model import IBMCloudStorageBucketBrowserModel
@@ -670,10 +908,16 @@ from .instance_license_summary_model import InstanceLicenseSummaryModel
 from .instance_license_workload_model import InstanceLicenseWorkloadModel
 from .instance_license_workload_result import InstanceLicenseWorkloadResult
 from .instance_workloads_filters import InstanceWorkloadsFilters
-from .instant_vi_vm_customized_recovery_datastore_spec import InstantViVMCustomizedRecoveryDatastoreSpec
-from .instant_vi_vm_customized_recovery_destination_spec import InstantViVMCustomizedRecoveryDestinationSpec
+from .instant_vi_vm_customized_recovery_datastore_spec import (
+    InstantViVMCustomizedRecoveryDatastoreSpec,
+)
+from .instant_vi_vm_customized_recovery_destination_spec import (
+    InstantViVMCustomizedRecoveryDestinationSpec,
+)
 from .instant_vi_vm_customized_recovery_spec import InstantViVMCustomizedRecoverySpec
-from .instant_vi_vm_original_location_recovery_spec import InstantViVMOriginalLocationRecoverySpec
+from .instant_vi_vm_original_location_recovery_spec import (
+    InstantViVMOriginalLocationRecoverySpec,
+)
 from .instant_vi_vm_recovery_mount import InstantViVMRecoveryMount
 from .instant_vi_vm_recovery_mounts_filters import InstantViVMRecoveryMountsFilters
 from .instant_vi_vm_recovery_mounts_result import InstantViVMRecoveryMountsResult
@@ -715,12 +959,16 @@ from .license_renewal_model import LicenseRenewalModel
 from .license_update_model import LicenseUpdateModel
 from .linux_credentials_model import LinuxCredentialsModel
 from .linux_credentials_spec import LinuxCredentialsSpec
-from .linux_flr_helper_appliance_resource_model import LinuxFlrHelperApplianceResourceModel
+from .linux_flr_helper_appliance_resource_model import (
+    LinuxFlrHelperApplianceResourceModel,
+)
 from .linux_flr_helper_appliance_spec import LinuxFlrHelperApplianceSpec
 from .linux_flr_helper_host_model import LinuxFlrHelperHostModel
 from .linux_flr_mount_spec import LinuxFlrMountSpec
 from .linux_flr_original_host_spec import LinuxFlrOriginalHostSpec
-from .linux_hardened_repository_settings_model import LinuxHardenedRepositorySettingsModel
+from .linux_hardened_repository_settings_model import (
+    LinuxHardenedRepositorySettingsModel,
+)
 from .linux_hardened_storage_import_spec import LinuxHardenedStorageImportSpec
 from .linux_hardened_storage_model import LinuxHardenedStorageModel
 from .linux_hardened_storage_spec import LinuxHardenedStorageSpec
@@ -752,14 +1000,18 @@ from .nas_filer_server_processing_model import NASFilerServerProcessingModel
 from .network_repository_settings_model import NetworkRepositorySettingsModel
 from .nfs_repository_share_settings_model import NfsRepositoryShareSettingsModel
 from .nfs_repository_share_settings_spec import NfsRepositoryShareSettingsSpec
-from .nfs_share_server_advanced_settings_model import NFSShareServerAdvancedSettingsModel
+from .nfs_share_server_advanced_settings_model import (
+    NFSShareServerAdvancedSettingsModel,
+)
 from .nfs_share_server_model import NFSShareServerModel
 from .nfs_share_server_processing_model import NFSShareServerProcessingModel
 from .nfs_storage_import_spec import NfsStorageImportSpec
 from .nfs_storage_model import NfsStorageModel
 from .nfs_storage_spec import NfsStorageSpec
 from .notification_settings_model import NotificationSettingsModel
-from .notification_vm_attribute_settings_model import NotificationVmAttributeSettingsModel
+from .notification_vm_attribute_settings_model import (
+    NotificationVmAttributeSettingsModel,
+)
 from .object_restore_point_disk_model import ObjectRestorePointDiskModel
 from .object_restore_point_disks_result import ObjectRestorePointDisksResult
 from .object_restore_point_model import ObjectRestorePointModel
@@ -774,14 +1026,18 @@ from .pagination_result import PaginationResult
 from .pagination_spec import PaginationSpec
 from .performance_extent_model import PerformanceExtentModel
 from .performance_extent_spec import PerformanceExtentSpec
-from .performance_tier_advanced_settings_model import PerformanceTierAdvancedSettingsModel
+from .performance_tier_advanced_settings_model import (
+    PerformanceTierAdvancedSettingsModel,
+)
 from .performance_tier_model import PerformanceTierModel
 from .performance_tier_spec import PerformanceTierSpec
 from .placement_policy_model import PlacementPolicyModel
 from .predicate_expression_model import PredicateExpressionModel
 from .preferred_network_model import PreferredNetworkModel
 from .preferred_networks_model import PreferredNetworksModel
-from .primary_storage_integration_settings_model import PrimaryStorageIntegrationSettingsModel
+from .primary_storage_integration_settings_model import (
+    PrimaryStorageIntegrationSettingsModel,
+)
 from .private_key_change_spec import PrivateKeyChangeSpec
 from .protected_computer_filters import ProtectedComputerFilters
 from .protected_computer_group_model import ProtectedComputerGroupModel
@@ -849,7 +1105,9 @@ from .s3_compatible_region_browser_model import S3CompatibleRegionBrowserModel
 from .s3_compatible_server_account_model import S3CompatibleServerAccountModel
 from .s3_compatible_server_model import S3CompatibleServerModel
 from .s3_compatible_server_processing_model import S3CompatibleServerProcessingModel
-from .s3_compatible_storage_account_import_model import S3CompatibleStorageAccountImportModel
+from .s3_compatible_storage_account_import_model import (
+    S3CompatibleStorageAccountImportModel,
+)
 from .s3_compatible_storage_account_model import S3CompatibleStorageAccountModel
 from .s3_compatible_storage_bucket_model import S3CompatibleStorageBucketModel
 from .s3_compatible_storage_import_spec import S3CompatibleStorageImportSpec
@@ -868,8 +1126,12 @@ from .schedule_periodically_model import SchedulePeriodicallyModel
 from .schedule_retry_model import ScheduleRetryModel
 from .script_command import ScriptCommand
 from .secure_restore_spec import SecureRestoreSpec
-from .security_analyzer_email_notification_settings import SecurityAnalyzerEmailNotificationSettings
-from .security_analyzer_schedule_settings_model import SecurityAnalyzerScheduleSettingsModel
+from .security_analyzer_email_notification_settings import (
+    SecurityAnalyzerEmailNotificationSettings,
+)
+from .security_analyzer_schedule_settings_model import (
+    SecurityAnalyzerScheduleSettingsModel,
+)
 from .server_info_model import ServerInfoModel
 from .server_time_model import ServerTimeModel
 from .services_filters import ServicesFilters
@@ -884,7 +1146,9 @@ from .sessions_filters import SessionsFilters
 from .sessions_result import SessionsResult
 from .smb_repository_share_settings_model import SmbRepositoryShareSettingsModel
 from .smb_repository_share_settings_spec import SmbRepositoryShareSettingsSpec
-from .smb_share_server_advanced_settings_model import SMBShareServerAdvancedSettingsModel
+from .smb_share_server_advanced_settings_model import (
+    SMBShareServerAdvancedSettingsModel,
+)
 from .smb_share_server_model import SMBShareServerModel
 from .smb_share_server_processing_model import SMBShareServerProcessingModel
 from .smb_storage_import_spec import SmbStorageImportSpec
@@ -921,14 +1185,28 @@ from .token_login_spec import TokenLoginSpec
 from .token_model import TokenModel
 from .traffic_rule_model import TrafficRuleModel
 from .unstructured_backup_download_meta_spec import UnstructuredBackupDownloadMetaSpec
-from .unstructured_data_browse_source_properties import UnstructuredDataBrowseSourceProperties
-from .unstructured_data_flr_browse_folder_model import UnstructuredDataFlrBrowseFolderModel
-from .unstructured_data_flr_browse_folder_spec import UnstructuredDataFlrBrowseFolderSpec
+from .unstructured_data_browse_source_properties import (
+    UnstructuredDataBrowseSourceProperties,
+)
+from .unstructured_data_flr_browse_folder_model import (
+    UnstructuredDataFlrBrowseFolderModel,
+)
+from .unstructured_data_flr_browse_folder_spec import (
+    UnstructuredDataFlrBrowseFolderSpec,
+)
 from .unstructured_data_flr_browse_item_model import UnstructuredDataFlrBrowseItemModel
-from .unstructured_data_flr_browse_mount_filters import UnstructuredDataFlrBrowseMountFilters
-from .unstructured_data_flr_browse_mount_model import UnstructuredDataFlrBrowseMountModel
-from .unstructured_data_flr_browse_mount_result import UnstructuredDataFlrBrowseMountResult
-from .unstructured_data_flr_search_for_result_model import UnstructuredDataFlrSearchForResultModel
+from .unstructured_data_flr_browse_mount_filters import (
+    UnstructuredDataFlrBrowseMountFilters,
+)
+from .unstructured_data_flr_browse_mount_model import (
+    UnstructuredDataFlrBrowseMountModel,
+)
+from .unstructured_data_flr_browse_mount_result import (
+    UnstructuredDataFlrBrowseMountResult,
+)
+from .unstructured_data_flr_search_for_result_model import (
+    UnstructuredDataFlrSearchForResultModel,
+)
 from .unstructured_data_mount_spec import UnstructuredDataMountSpec
 from .unstructured_data_server_model import UnstructuredDataServerModel
 from .unstructured_data_servers_filters import UnstructuredDataServersFilters
@@ -937,20 +1215,34 @@ from .uploading_stream_spec import UploadingStreamSpec
 from .v_center_inventory_filters import VCenterInventoryFilters
 from .v_center_inventory_result import VCenterInventoryResult
 from .v_power_nfs_port_settings_model import VPowerNFSPortSettingsModel
-from .v_sphere_changed_block_tracking_settings_model import VSphereChangedBlockTrackingSettingsModel
-from .v_sphere_replica_job_advanced_settings_model import VSphereReplicaJobAdvancedSettingsModel
+from .v_sphere_changed_block_tracking_settings_model import (
+    VSphereChangedBlockTrackingSettingsModel,
+)
+from .v_sphere_replica_job_advanced_settings_model import (
+    VSphereReplicaJobAdvancedSettingsModel,
+)
 from .v_sphere_replica_job_data_transfer_model import VSphereReplicaJobDataTransferModel
-from .v_sphere_replica_job_destination_files_mapping_model import VSphereReplicaJobDestinationFilesMappingModel
-from .v_sphere_replica_job_destination_mapping_model import VSphereReplicaJobDestinationMappingModel
+from .v_sphere_replica_job_destination_files_mapping_model import (
+    VSphereReplicaJobDestinationFilesMappingModel,
+)
+from .v_sphere_replica_job_destination_mapping_model import (
+    VSphereReplicaJobDestinationMappingModel,
+)
 from .v_sphere_replica_job_destination_model import VSphereReplicaJobDestinationModel
 from .v_sphere_replica_job_exclusions_model import VSphereReplicaJobExclusionsModel
 from .v_sphere_replica_job_exclusions_spec import VSphereReplicaJobExclusionsSpec
 from .v_sphere_replica_job_model import VSphereReplicaJobModel
-from .v_sphere_replica_job_network_mapping_model import VSphereReplicaJobNetworkMappingModel
+from .v_sphere_replica_job_network_mapping_model import (
+    VSphereReplicaJobNetworkMappingModel,
+)
 from .v_sphere_replica_job_settings_model import VSphereReplicaJobSettingsModel
 from .v_sphere_replica_job_spec import VSphereReplicaJobSpec
-from .v_sphere_replica_job_virtual_machines_model import VSphereReplicaJobVirtualMachinesModel
-from .v_sphere_replica_job_virtual_machines_spec import VSphereReplicaJobVirtualMachinesSpec
+from .v_sphere_replica_job_virtual_machines_model import (
+    VSphereReplicaJobVirtualMachinesModel,
+)
+from .v_sphere_replica_job_virtual_machines_spec import (
+    VSphereReplicaJobVirtualMachinesSpec,
+)
 from .v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 from .vi_backup_object_model import ViBackupObjectModel
 from .vi_host_import_spec import ViHostImportSpec
@@ -964,37 +1256,75 @@ from .vi_vm_quick_migration_spec import ViVMQuickMigrationSpec
 from .vi_vm_snapshot_replica_change_switchover_time_failback_spec import (
     ViVMSnapshotReplicaChangeSwitchoverTimeFailbackSpec,
 )
-from .vi_vm_snapshot_replica_commit_failback_spec import ViVMSnapshotReplicaCommitFailbackSpec
-from .vi_vm_snapshot_replica_customized_failback_spec import ViVMSnapshotReplicaCustomizedFailbackSpec
-from .vi_vm_snapshot_replica_failback_folder_mapping_spec import ViVMSnapshotReplicaFailbackFolderMappingSpec
-from .vi_vm_snapshot_replica_failback_network_mapping_model import ViVmSnapshotReplicaFailbackNetworkMappingModel
+from .vi_vm_snapshot_replica_commit_failback_spec import (
+    ViVMSnapshotReplicaCommitFailbackSpec,
+)
+from .vi_vm_snapshot_replica_customized_failback_spec import (
+    ViVMSnapshotReplicaCustomizedFailbackSpec,
+)
+from .vi_vm_snapshot_replica_failback_folder_mapping_spec import (
+    ViVMSnapshotReplicaFailbackFolderMappingSpec,
+)
+from .vi_vm_snapshot_replica_failback_network_mapping_model import (
+    ViVmSnapshotReplicaFailbackNetworkMappingModel,
+)
 from .vi_vm_snapshot_replica_failback_spec import ViVMSnapshotReplicaFailbackSpec
-from .vi_vm_snapshot_replica_failback_target_datastore_spec import ViVMSnapshotReplicaFailbackTargetDatastoreSpec
-from .vi_vm_snapshot_replica_failback_target_disk_spec import ViVmSnapshotReplicaFailbackTargetDiskSpec
-from .vi_vm_snapshot_replica_failback_target_folder_spec import ViVMSnapshotReplicaFailbackTargetFolderSpec
-from .vi_vm_snapshot_replica_failback_target_host_spec import ViVMSnapshotReplicaFailbackTargetHostSpec
-from .vi_vm_snapshot_replica_failback_target_network_spec import ViVMSnapshotReplicaFailbackTargetNetworkSpec
-from .vi_vm_snapshot_replica_failback_target_resource_pool_spec import ViVMSnapshotReplicaFailbackTargetResourcePoolSpec
-from .vi_vm_snapshot_replica_failback_target_vm_spec import ViVMSnapshotReplicaFailbackTargetVMSpec
+from .vi_vm_snapshot_replica_failback_target_datastore_spec import (
+    ViVMSnapshotReplicaFailbackTargetDatastoreSpec,
+)
+from .vi_vm_snapshot_replica_failback_target_disk_spec import (
+    ViVmSnapshotReplicaFailbackTargetDiskSpec,
+)
+from .vi_vm_snapshot_replica_failback_target_folder_spec import (
+    ViVMSnapshotReplicaFailbackTargetFolderSpec,
+)
+from .vi_vm_snapshot_replica_failback_target_host_spec import (
+    ViVMSnapshotReplicaFailbackTargetHostSpec,
+)
+from .vi_vm_snapshot_replica_failback_target_network_spec import (
+    ViVMSnapshotReplicaFailbackTargetNetworkSpec,
+)
+from .vi_vm_snapshot_replica_failback_target_resource_pool_spec import (
+    ViVMSnapshotReplicaFailbackTargetResourcePoolSpec,
+)
+from .vi_vm_snapshot_replica_failback_target_vm_spec import (
+    ViVMSnapshotReplicaFailbackTargetVMSpec,
+)
 from .vi_vm_snapshot_replica_failover_spec import ViVMSnapshotReplicaFailoverSpec
-from .vi_vm_snapshot_replica_original_location_failback_spec import ViVMSnapshotReplicaOriginalLocationFailbackSpec
-from .vi_vm_snapshot_replica_original_vm_failback_spec import ViVMSnapshotReplicaOriginalVMFailbackSpec
-from .vi_vm_snapshot_replica_switch_to_production_failback_spec import ViVMSnapshotReplicaSwitchToProductionFailbackSpec
-from .vi_vm_snapshot_replica_undo_failback_spec import ViVMSnapshotReplicaUndoFailbackSpec
+from .vi_vm_snapshot_replica_original_location_failback_spec import (
+    ViVMSnapshotReplicaOriginalLocationFailbackSpec,
+)
+from .vi_vm_snapshot_replica_original_vm_failback_spec import (
+    ViVMSnapshotReplicaOriginalVMFailbackSpec,
+)
+from .vi_vm_snapshot_replica_switch_to_production_failback_spec import (
+    ViVMSnapshotReplicaSwitchToProductionFailbackSpec,
+)
+from .vi_vm_snapshot_replica_undo_failback_spec import (
+    ViVMSnapshotReplicaUndoFailbackSpec,
+)
 from .vmb_api_filter_model import VmbApiFilterModel
 from .vmware_failover_plan_model import VmwareFailoverPlanModel
 from .vmware_failover_plan_spec import VmwareFailoverPlanSpec
-from .vmware_failover_plan_virtual_machine_model import VmwareFailoverPlanVirtualMachineModel
+from .vmware_failover_plan_virtual_machine_model import (
+    VmwareFailoverPlanVirtualMachineModel,
+)
 from .vmware_fcd_instant_recovery_disk_info import VmwareFcdInstantRecoveryDiskInfo
 from .vmware_fcd_instant_recovery_disk_spec import VmwareFcdInstantRecoveryDiskSpec
 from .vmware_fcd_instant_recovery_mount import VmwareFcdInstantRecoveryMount
-from .vmware_fcd_instant_recovery_mounts_filters import VmwareFcdInstantRecoveryMountsFilters
-from .vmware_fcd_instant_recovery_mounts_result import VmwareFcdInstantRecoveryMountsResult
+from .vmware_fcd_instant_recovery_mounts_filters import (
+    VmwareFcdInstantRecoveryMountsFilters,
+)
+from .vmware_fcd_instant_recovery_mounts_result import (
+    VmwareFcdInstantRecoveryMountsResult,
+)
 from .vmware_fcd_instant_recovery_spec import VmwareFcdInstantRecoverySpec
 from .vmware_fcd_quick_migration_spec import VmwareFcdQuickMigrationSpec
 from .vmware_fcd_write_cache_spec import VmwareFcdWriteCacheSpec
 from .vmware_flr_restore_target_host_model import VmwareFlrRestoreTargetHostModel
-from .vmware_linux_flr_helper_appliance_resource_model import VmwareLinuxFlrHelperApplianceResourceModel
+from .vmware_linux_flr_helper_appliance_resource_model import (
+    VmwareLinuxFlrHelperApplianceResourceModel,
+)
 from .vmware_object_disk_model import VmwareObjectDiskModel
 from .vmware_object_model import VmwareObjectModel
 from .wan_accelerator_cache_model import WANAcceleratorCacheModel
@@ -1005,16 +1335,24 @@ from .wan_accelerator_settings_model import WanAcceleratorSettingsModel
 from .wan_accelerator_spec import WANAcceleratorSpec
 from .wan_accelerators_filters import WANAcceleratorsFilters
 from .wan_accelerators_result import WANAcceleratorsResult
-from .wasabi_cloud_storage_account_import_model import WasabiCloudStorageAccountImportModel
+from .wasabi_cloud_storage_account_import_model import (
+    WasabiCloudStorageAccountImportModel,
+)
 from .wasabi_cloud_storage_account_model import WasabiCloudStorageAccountModel
-from .wasabi_cloud_storage_browser_destination_spec import WasabiCloudStorageBrowserDestinationSpec
+from .wasabi_cloud_storage_browser_destination_spec import (
+    WasabiCloudStorageBrowserDestinationSpec,
+)
 from .wasabi_cloud_storage_browser_model import WasabiCloudStorageBrowserModel
 from .wasabi_cloud_storage_browser_spec import WasabiCloudStorageBrowserSpec
-from .wasabi_cloud_storage_bucket_browser_model import WasabiCloudStorageBucketBrowserModel
+from .wasabi_cloud_storage_bucket_browser_model import (
+    WasabiCloudStorageBucketBrowserModel,
+)
 from .wasabi_cloud_storage_bucket_model import WasabiCloudStorageBucketModel
 from .wasabi_cloud_storage_import_spec import WasabiCloudStorageImportSpec
 from .wasabi_cloud_storage_model import WasabiCloudStorageModel
-from .wasabi_cloud_storage_region_browser_model import WasabiCloudStorageRegionBrowserModel
+from .wasabi_cloud_storage_region_browser_model import (
+    WasabiCloudStorageRegionBrowserModel,
+)
 from .wasabi_cloud_storage_spec import WasabiCloudStorageSpec
 from .windows_flr_mount_spec import WindowsFlrMountSpec
 from .windows_host_component_port_model import WindowsHostComponentPortModel
@@ -1147,10 +1485,10 @@ __all__ = (
     "BackupContentMountsResult",
     "BackupContentPublicationInfo",
     "BackupDecryptionSpec",
+    "BackupFSExclusionsModel",
     "BackupFileModel",
     "BackupFilesFilters",
     "BackupFilesResult",
-    "BackupFSExclusionsModel",
     "BackupHealthCheckSettingsModels",
     "BackupIndexingSettingsModel",
     "BackupJobAdvancedSettingsModel",
@@ -1183,18 +1521,18 @@ __all__ = (
     "BackupProxiesSettingsModel",
     "BackupProxyImportModel",
     "BackupRepositoryImportModel",
-    "BackupScheduleModel",
-    "BackupScriptSettingsModel",
-    "BackupsFilters",
     "BackupSQLSettingsImportModel",
     "BackupSQLSettingsModel",
-    "BackupsResult",
+    "BackupScheduleModel",
+    "BackupScriptSettingsModel",
     "BackupStorageSettingModel",
     "BackupStorageSettingsEncryptionModel",
     "BackupTaskSessionModel",
     "BackupWindowDayHoursModel",
     "BackupWindowSettingModel",
     "BackupWindowsScriptModel",
+    "BackupsFilters",
+    "BackupsResult",
     "BestPracticesComplianceModel",
     "BestPracticesComplianceResult",
     "BestPracticesSuppressRequest",
@@ -1252,8 +1590,8 @@ __all__ = (
     "ConfigBackupLastSuccessfulModel",
     "ConfigBackupModel",
     "ConfigBackupNotificationsModel",
-    "ConfigBackupScheduleModel",
     "ConfigBackupSMTPSettigsModel",
+    "ConfigBackupScheduleModel",
     "ConnectionCertificateModel",
     "CredentialsExportSpec",
     "CredentialsFilters",
@@ -1276,14 +1614,14 @@ __all__ = (
     "EAntivirusScanState",
     "EAntivirusScanType",
     "EApplicationSettingsVSS",
-    "EAuthorizationEventsFiltersOrderColumn",
     "EAuthorizationEventState",
+    "EAuthorizationEventsFiltersOrderColumn",
     "EAzureComputeCredentialsCreationMode",
     "EAzureComputeCredentialsDeploymentType",
     "EAzureRegionType",
     "EBackupContentDiskPublishMode",
-    "EBackupContentMountsFiltersOrderColumn",
     "EBackupContentMountState",
+    "EBackupContentMountsFiltersOrderColumn",
     "EBackupExclusionPolicy",
     "EBackupFileGFSPeriod",
     "EBackupFilesFiltersOrderColumn",
@@ -1322,6 +1660,9 @@ __all__ = (
     "EEncryptionType",
     "EEntireVMRestoreModeType",
     "EEntraIDAuditLogRetentionPolicyType",
+    "EEntraIDTenantCreationMode",
+    "EEntraIDTenantItemChangeType",
+    "EEntraIDTenantsFiltersOrderColumn",
     "EEntraIdSavedTenantItemType",
     "EEntraIdTenantAdminUnitSortingProperty",
     "EEntraIdTenantAdminUnitVisibilityType",
@@ -1329,11 +1670,9 @@ __all__ = (
     "EEntraIdTenantApplicationType",
     "EEntraIdTenantConditionalAccessPolicySortingProperty",
     "EEntraIdTenantConditionalAccessPolicyState",
-    "EEntraIDTenantCreationMode",
     "EEntraIdTenantGroupMembershipType",
     "EEntraIdTenantGroupSortingProperty",
     "EEntraIdTenantGroupType",
-    "EEntraIDTenantItemChangeType",
     "EEntraIdTenantItemType",
     "EEntraIdTenantRestoreDeviceCodeStatus",
     "EEntraIdTenantRestorePointSortingProperty",
@@ -1341,11 +1680,10 @@ __all__ = (
     "EEntraIdTenantRestoreSessionLogStyle",
     "EEntraIdTenantRestoreSessionState",
     "EEntraIdTenantRoleSortingProperty",
-    "EEntraIDTenantsFiltersOrderColumn",
     "EEntraIdTenantUserSortingProperty",
     "EFailbackModeType",
-    "EFailoverPlansFiltersOrderColumn",
     "EFailoverPlanType",
+    "EFailoverPlansFiltersOrderColumn",
     "EFileBackupCopyJobScheduleType",
     "EFileBackupFLRCopyToRestoreMode",
     "EFileBackupRetentionPolicyType",
@@ -1370,40 +1708,111 @@ __all__ = (
     "EInstanceLicenseWorkloadRole",
     "EInstanceWorkloadsFiltersOrderColumn",
     "EInstantRecoveryMountState",
-    "EInstantViVmRecoveryBiosUuidPolicyType",
-    "EInstantViVMRecoveryMountsFiltersOrderColumn",
     "EInstantVMRecoveryModeType",
+    "EInstantViVMRecoveryMountsFiltersOrderColumn",
+    "EInstantViVmRecoveryBiosUuidPolicyType",
     "EJobDataTransferModel",
     "EJobFiltersOrderColumn",
     "EJobStatesFiltersOrderColumn",
     "EJobStatus",
     "EJobType",
     "EJobWorkload",
-    "EKeyManagementServerType",
     "EKMSCertificateType",
     "EKMSFiltersOrderColumn",
+    "EKeyManagementServerType",
     "ELicensePackageType",
     "ELicenseReportFormat",
     "ELicenseSectionType",
     "ELoginGrantType",
-    "EmailCustomNotificationType",
-    "EmailNotificationSettingsModel",
     "EMalwareBackupScanMode",
+    "EManagedServerType",
     "EManagedServersFiltersOrderColumn",
     "EManagedServersStatus",
-    "EManagedServerType",
     "EMonth",
+    "ENFSShareServerProcessingMode",
+    "ENetworkRuleType",
+    "EObjectRestorePointOperation",
+    "EObjectRestorePointsFiltersOrderColumn",
+    "EPeriodicallyKinds",
+    "EPlacementPolicyType",
+    "EPlatformType",
+    "EPredicateExpressionOperationType",
+    "EProtectedComputerFiltersOrderColumn",
+    "EProtectedComputerType",
+    "EProxiesFiltersOrderColumn",
+    "EProxyType",
+    "EPublishBackupContentModeType",
+    "EReplicaFailbackType",
+    "EReplicaRestorePointsFiltersOrderColumn",
+    "EReplicaState",
+    "EReplicaType",
+    "EReplicasFiltersOrderColumn",
+    "ERepositoryAccessType",
+    "ERepositoryConnectionType",
+    "ERepositoryExtentStatusType",
+    "ERepositoryFiltersOrderColumn",
+    "ERepositoryStatesFiltersOrderColumn",
+    "ERepositoryType",
+    "ERestorePointType",
+    "ERetainLogBackupsType",
+    "ERetentionPolicyType",
+    "ERotatedDriveCleanupMode",
+    "ESMBShareServerProcessingMode",
+    "ESQLLogsProcessing",
+    "EScaleOutRepositoryFiltersOrderColumn",
+    "EScriptPeriodicityType",
+    "ESennightOfMonth",
+    "EServicesFiltersOrderColumn",
+    "ESessionBottleneckType",
+    "ESessionResult",
+    "ESessionState",
+    "ESessionType",
+    "ESessionsFiltersOrderColumn",
+    "ESocketLicenseObjectType",
+    "ESocketWorkloadsFiltersOrderColumn",
+    "ESortExpressionDirectionType",
+    "ESpeedUnit",
+    "EStorageOptimization",
+    "ESuspiciousActivityEventsFiltersOrderColumn",
+    "ESuspiciousActivitySeverity",
+    "ESuspiciousActivitySourceType",
+    "ESuspiciousActivityState",
+    "ESuspiciousActivityType",
+    "ESyslogEventSeverity",
+    "ESyslogServerProtocol",
+    "ETaskFiltersOrderColumn",
+    "ETaskLogRecordStatus",
+    "ETaskResult",
+    "ETaskSessionAlgorithm",
+    "ETaskSessionType",
+    "ETaskSessionsFiltersOrderColumn",
+    "ETaskState",
+    "ETaskType",
+    "ETransactionLogsSettings",
+    "EUnstructuredDataFlrBrowseMountFiltersOrderColumn",
+    "EUnstructuredDataServerType",
+    "EUnstructuredDataServersFiltersOrderColumn",
+    "EVMDataSourceRepositoryType",
+    "EViHostType",
+    "EViRootFiltersOrderColumn",
+    "EVirusDetectionAction",
+    "EVmwareDisksTypeToProcess",
+    "EVmwareFcdInstantRecoveryMountsFiltersOrderColumn",
+    "EVmwareInventoryType",
+    "EWANAcceleratorCacheSizeUnit",
+    "EWANAcceleratorsFiltersOrderColumn",
+    "EWindowsHostComponentType",
+    "EmailCustomNotificationType",
+    "EmailNotificationSettingsModel",
     "EmptySuccessResponse",
     "EncryptionPasswordChangeSpec",
     "EncryptionPasswordExportSpec",
     "EncryptionPasswordImportSpec",
     "EncryptionPasswordImportSpecCollection",
     "EncryptionPasswordModel",
-    "EncryptionPasswordsFilters",
     "EncryptionPasswordSpec",
+    "EncryptionPasswordsFilters",
     "EncryptionPasswordsResult",
-    "ENetworkRuleType",
-    "ENFSShareServerProcessingMode",
     "EntireCloudDirectorVMCustomizedRestoreSpec",
     "EntireCloudDirectorVMOriginalLocationRestoreSpec",
     "EntireCloudDirectorVMRestoreLocationModel",
@@ -1421,6 +1830,19 @@ __all__ = (
     "EntraIDBackupStorageSettingsModel",
     "EntraIDItemIncludeRestoreSpec",
     "EntraIDPluginSettings",
+    "EntraIDTenantAuthenticationModel",
+    "EntraIDTenantAuthenticationSpec",
+    "EntraIDTenantBackupJobAdvancedSettingsModel",
+    "EntraIDTenantBackupJobModel",
+    "EntraIDTenantBackupJobSpec",
+    "EntraIDTenantBackupJobStorageModel",
+    "EntraIDTenantExistingAccountSpec",
+    "EntraIDTenantModel",
+    "EntraIDTenantNewAccountSpec",
+    "EntraIDTenantNotificationSettingsModel",
+    "EntraIDTenantSpec",
+    "EntraIDTenantsFilters",
+    "EntraIDTenantsResult",
     "EntraIdResource",
     "EntraIdTenantAdminUnitBrowseModel",
     "EntraIdTenantAdminUnitBrowseSpec",
@@ -1430,12 +1852,6 @@ __all__ = (
     "EntraIdTenantApplicationBrowseSpec",
     "EntraIdTenantApplicationFilterBrowseSpec",
     "EntraIdTenantApplicationSortingBrowseSpec",
-    "EntraIDTenantAuthenticationModel",
-    "EntraIDTenantAuthenticationSpec",
-    "EntraIDTenantBackupJobAdvancedSettingsModel",
-    "EntraIDTenantBackupJobModel",
-    "EntraIDTenantBackupJobSpec",
-    "EntraIDTenantBackupJobStorageModel",
     "EntraIdTenantBrowseModel",
     "EntraIdTenantBrowseMountModel",
     "EntraIdTenantBrowseMountResult",
@@ -1448,9 +1864,8 @@ __all__ = (
     "EntraIdTenantConditionalAccessPolicyBrowseSpec",
     "EntraIdTenantConditionalAccessPolicyFilterBrowseSpec",
     "EntraIdTenantConditionalAccessPolicySortingBrowseSpec",
-    "EntraIDTenantExistingAccountSpec",
-    "EntraIdTenantGeneratedPasswordsModel",
     "EntraIdTenantGeneratePasswordSpec",
+    "EntraIdTenantGeneratedPasswordsModel",
     "EntraIdTenantGroupBrowseModel",
     "EntraIdTenantGroupBrowseSpec",
     "EntraIdTenantGroupFilterBrowseSpec",
@@ -1473,9 +1888,6 @@ __all__ = (
     "EntraIdTenantItemStartRecursiveComparisonModel",
     "EntraIdTenantItemTypeSpec",
     "EntraIdTenantMissingItemModel",
-    "EntraIDTenantModel",
-    "EntraIDTenantNewAccountSpec",
-    "EntraIDTenantNotificationSettingsModel",
     "EntraIdTenantProductionItemModel",
     "EntraIdTenantProductionItemSpec",
     "EntraIdTenantRestoreDeviceCodeModel",
@@ -1496,9 +1908,6 @@ __all__ = (
     "EntraIdTenantRoleBrowseSpec",
     "EntraIdTenantRoleFilterBrowseSpec",
     "EntraIdTenantRoleSortingBrowseSpec",
-    "EntraIDTenantsFilters",
-    "EntraIDTenantSpec",
-    "EntraIDTenantsResult",
     "EntraIdTenantStartRestoreSpec",
     "EntraIdTenantUserBrowseModel",
     "EntraIdTenantUserBrowseSpec",
@@ -1506,86 +1915,16 @@ __all__ = (
     "EntraIdTenantUserSortingBrowseSpec",
     "EntraIdTenantValidateModel",
     "EntraIdTenantValidateSpec",
-    "EObjectRestorePointOperation",
-    "EObjectRestorePointsFiltersOrderColumn",
-    "EPeriodicallyKinds",
-    "EPlacementPolicyType",
-    "EPlatformType",
-    "EPredicateExpressionOperationType",
-    "EProtectedComputerFiltersOrderColumn",
-    "EProtectedComputerType",
-    "EProxiesFiltersOrderColumn",
-    "EProxyType",
-    "EPublishBackupContentModeType",
-    "EReplicaFailbackType",
-    "EReplicaRestorePointsFiltersOrderColumn",
-    "EReplicasFiltersOrderColumn",
-    "EReplicaState",
-    "EReplicaType",
-    "ERepositoryAccessType",
-    "ERepositoryConnectionType",
-    "ERepositoryExtentStatusType",
-    "ERepositoryFiltersOrderColumn",
-    "ERepositoryStatesFiltersOrderColumn",
-    "ERepositoryType",
-    "ERestorePointType",
-    "ERetainLogBackupsType",
-    "ERetentionPolicyType",
-    "ERotatedDriveCleanupMode",
     "Error",
     "ErrorErrorCode",
-    "EScaleOutRepositoryFiltersOrderColumn",
-    "EScriptPeriodicityType",
-    "ESennightOfMonth",
-    "EServicesFiltersOrderColumn",
-    "ESessionBottleneckType",
-    "ESessionResult",
-    "ESessionsFiltersOrderColumn",
-    "ESessionState",
-    "ESessionType",
-    "ESMBShareServerProcessingMode",
-    "ESocketLicenseObjectType",
-    "ESocketWorkloadsFiltersOrderColumn",
-    "ESortExpressionDirectionType",
-    "ESpeedUnit",
-    "ESQLLogsProcessing",
-    "EStorageOptimization",
-    "ESuspiciousActivityEventsFiltersOrderColumn",
-    "ESuspiciousActivitySeverity",
-    "ESuspiciousActivitySourceType",
-    "ESuspiciousActivityState",
-    "ESuspiciousActivityType",
-    "ESyslogEventSeverity",
-    "ESyslogServerProtocol",
-    "ETaskFiltersOrderColumn",
-    "ETaskLogRecordStatus",
-    "ETaskResult",
-    "ETaskSessionAlgorithm",
-    "ETaskSessionsFiltersOrderColumn",
-    "ETaskSessionType",
-    "ETaskState",
-    "ETaskType",
-    "ETransactionLogsSettings",
-    "EUnstructuredDataFlrBrowseMountFiltersOrderColumn",
-    "EUnstructuredDataServersFiltersOrderColumn",
-    "EUnstructuredDataServerType",
     "EvCentersInventoryFiltersOrderColumn",
-    "EViHostType",
-    "EViRootFiltersOrderColumn",
-    "EVirusDetectionAction",
-    "EVMDataSourceRepositoryType",
-    "EVmwareDisksTypeToProcess",
-    "EVmwareFcdInstantRecoveryMountsFiltersOrderColumn",
-    "EVmwareInventoryType",
-    "EWANAcceleratorCacheSizeUnit",
-    "EWANAcceleratorsFiltersOrderColumn",
-    "EWindowsHostComponentType",
+    "FUSELinuxMountSpec",
     "FailoverPlanModel",
     "FailoverPlanScriptModel",
-    "FailoverPlansFilters",
     "FailoverPlanSpec",
-    "FailoverPlansResult",
     "FailoverPlanStartToSpec",
+    "FailoverPlansFilters",
+    "FailoverPlansResult",
     "FileBackupCopyJobModel",
     "FileBackupCopyJobScheduleModel",
     "FileBackupCopyJobSpec",
@@ -1603,9 +1942,9 @@ __all__ = (
     "FlrBrowseMountResult",
     "FlrBrowseOrderSpec",
     "FlrBrowseProperties",
+    "FlrBrowseSourceProperties",
     "FlrBrowserItemModel",
     "FlrBrowserSpec",
-    "FlrBrowseSourceProperties",
     "FlrCompareAttributeModel",
     "FlrCompareAttributesModel",
     "FlrCompareAttributesSpec",
@@ -1625,18 +1964,17 @@ __all__ = (
     "FullBackupMaintenanceDefragmentAndCompactModel",
     "FullBackupMaintenanceModel",
     "FullBackupMaintenanceRemoveDataModel",
-    "FUSELinuxMountSpec",
-    "GeneralOptionsEmailNotificationsModel",
-    "GeneralOptionsModel",
-    "GeneralOptionsNotificationsModel",
-    "GeneralOptionsSiemIntegrationModel",
-    "GeneralOptionsSNMPServerModel",
-    "GeneralOptionsSyslogEventFilteringModel",
-    "GeneralOptionsSyslogServerModel",
     "GFSPolicySettingsModel",
     "GFSPolicySettingsMonthlyModel",
     "GFSPolicySettingsWeeklyModel",
     "GFSPolicySettingsYearlyModel",
+    "GeneralOptionsEmailNotificationsModel",
+    "GeneralOptionsModel",
+    "GeneralOptionsNotificationsModel",
+    "GeneralOptionsSNMPServerModel",
+    "GeneralOptionsSiemIntegrationModel",
+    "GeneralOptionsSyslogEventFilteringModel",
+    "GeneralOptionsSyslogServerModel",
     "GlobalNetworkTrafficRulesModel",
     "GoogleCloudComputeVerificationCodeModel",
     "GoogleCloudCredentialsImportSpec",
@@ -1680,6 +2018,12 @@ __all__ = (
     "IBMCloudStorageModel",
     "IBMCloudStorageRegionBrowserModel",
     "IBMCloudStorageSpec",
+    "IPv4NetworkRuleModel",
+    "IPv4SettingsModel",
+    "IPv6NetworkRuleModel",
+    "IPv6SettingsModel",
+    "ISCSITargetPublishContentSpec",
+    "ISCSIWindowsMountSpec",
     "InitialSeedingModel",
     "InstalledLicenseModel",
     "InstanceLicenseAssignmentSpec",
@@ -1701,39 +2045,33 @@ __all__ = (
     "InventoryBrowserResult",
     "InventoryObjectModel",
     "IpSettingsModel",
-    "IPv4NetworkRuleModel",
-    "IPv4SettingsModel",
-    "IPv6NetworkRuleModel",
-    "IPv6SettingsModel",
-    "ISCSITargetPublishContentSpec",
-    "ISCSIWindowsMountSpec",
     "Issue",
     "JobExportSpec",
     "JobImportSpec",
     "JobImportSpecCollection",
     "JobModel",
     "JobScriptsSettingsModel",
-    "JobsFilters",
     "JobSpec",
-    "JobsResult",
     "JobStartSpec",
     "JobStateModel",
     "JobStatesFilters",
     "JobStatesResult",
     "JobStopSpec",
+    "JobsFilters",
+    "JobsResult",
+    "KMSFilters",
+    "KMSServerChangeCertificateSpec",
     "KeyManagementServerBaseModel",
     "KeyManagementServerBaseSpec",
     "KeyManagementServersResult",
-    "KMSFilters",
-    "KMSServerChangeCertificateSpec",
     "LicenseAgentConsumptionSpec",
     "LicenseAutoUpdateSpec",
     "LicenseCreateReportSpec",
     "LicenseInstallationPromoSpec",
     "LicenseInstallationSpec",
     "LicenseRemoveSpec",
-    "LicenseRenewalModel",
     "LicenseRenewSpec",
+    "LicenseRenewalModel",
     "LicenseUpdateModel",
     "LinuxCredentialsModel",
     "LinuxCredentialsSpec",
@@ -1761,22 +2099,22 @@ __all__ = (
     "MalwareBackupScanSpecEngine",
     "MalwareBackupScanSpecRangeFrom",
     "MalwareBackupScanSpecRangeTo",
-    "ManagedServerModel",
-    "ManagedServersFilters",
-    "ManagedServerSpec",
-    "ManagedServersResult",
     "ManageServerExportSpec",
     "ManageServerImportSpecCollection",
+    "ManagedServerModel",
+    "ManagedServerSpec",
+    "ManagedServersFilters",
+    "ManagedServersResult",
     "MountServerSettingsImportSpec",
     "MountServerSettingsModel",
     "NASFilerServerModel",
     "NASFilerServerProcessingModel",
-    "NetworkRepositorySettingsModel",
-    "NfsRepositoryShareSettingsModel",
-    "NfsRepositoryShareSettingsSpec",
     "NFSShareServerAdvancedSettingsModel",
     "NFSShareServerModel",
     "NFSShareServerProcessingModel",
+    "NetworkRepositorySettingsModel",
+    "NfsRepositoryShareSettingsModel",
+    "NfsRepositoryShareSettingsSpec",
     "NfsStorageImportSpec",
     "NfsStorageModel",
     "NfsStorageSpec",
@@ -1834,11 +2172,11 @@ __all__ = (
     "ReplicaPointsResult",
     "ReplicaRescanSpec",
     "ReplicaRestorePointsFilters",
-    "ReplicasFilters",
     "ReplicaSourceRepositoriesModel",
-    "ReplicasResult",
     "ReplicaTaskSessionModel",
     "ReplicaTrafficSettingsModel",
+    "ReplicasFilters",
+    "ReplicasResult",
     "RepositoriesFilters",
     "RepositoriesRescanSpec",
     "RepositoriesResult",
@@ -1877,6 +2215,9 @@ __all__ = (
     "S3CompatibleStorageImportSpec",
     "S3CompatibleStorageModel",
     "S3CompatibleStorageSpec",
+    "SMBShareServerAdvancedSettingsModel",
+    "SMBShareServerModel",
+    "SMBShareServerProcessingModel",
     "ScaleOutExtentMaintenanceSpec",
     "ScaleOutRepositoriesFilters",
     "ScaleOutRepositoriesResult",
@@ -1906,9 +2247,6 @@ __all__ = (
     "SessionsResult",
     "SmbRepositoryShareSettingsModel",
     "SmbRepositoryShareSettingsSpec",
-    "SMBShareServerAdvancedSettingsModel",
-    "SMBShareServerModel",
-    "SMBShareServerProcessingModel",
     "SmbStorageImportSpec",
     "SmbStorageModel",
     "SmbStorageSpec",
@@ -1920,8 +2258,8 @@ __all__ = (
     "StandardCredentialsModel",
     "StandardCredentialsSpec",
     "SuspiciousActivityEventModel",
-    "SuspiciousActivityEventsFilters",
     "SuspiciousActivityEventSpec",
+    "SuspiciousActivityEventsFilters",
     "SuspiciousActivityEventsResult",
     "SuspiciousActivityMachineModel",
     "SuspiciousActivityMachineSpec",
@@ -1958,49 +2296,6 @@ __all__ = (
     "UploadingStreamSpec",
     "VCenterInventoryFilters",
     "VCenterInventoryResult",
-    "ViBackupObjectModel",
-    "ViHostImportSpec",
-    "ViHostModel",
-    "ViHostSpec",
-    "ViProxyModel",
-    "ViProxySpec",
-    "ViRootFilters",
-    "ViRootsResult",
-    "ViVMQuickMigrationSpec",
-    "ViVMSnapshotReplicaChangeSwitchoverTimeFailbackSpec",
-    "ViVMSnapshotReplicaCommitFailbackSpec",
-    "ViVMSnapshotReplicaCustomizedFailbackSpec",
-    "ViVMSnapshotReplicaFailbackFolderMappingSpec",
-    "ViVmSnapshotReplicaFailbackNetworkMappingModel",
-    "ViVMSnapshotReplicaFailbackSpec",
-    "ViVMSnapshotReplicaFailbackTargetDatastoreSpec",
-    "ViVmSnapshotReplicaFailbackTargetDiskSpec",
-    "ViVMSnapshotReplicaFailbackTargetFolderSpec",
-    "ViVMSnapshotReplicaFailbackTargetHostSpec",
-    "ViVMSnapshotReplicaFailbackTargetNetworkSpec",
-    "ViVMSnapshotReplicaFailbackTargetResourcePoolSpec",
-    "ViVMSnapshotReplicaFailbackTargetVMSpec",
-    "ViVMSnapshotReplicaFailoverSpec",
-    "ViVMSnapshotReplicaOriginalLocationFailbackSpec",
-    "ViVMSnapshotReplicaOriginalVMFailbackSpec",
-    "ViVMSnapshotReplicaSwitchToProductionFailbackSpec",
-    "ViVMSnapshotReplicaUndoFailbackSpec",
-    "VmbApiFilterModel",
-    "VmwareFailoverPlanModel",
-    "VmwareFailoverPlanSpec",
-    "VmwareFailoverPlanVirtualMachineModel",
-    "VmwareFcdInstantRecoveryDiskInfo",
-    "VmwareFcdInstantRecoveryDiskSpec",
-    "VmwareFcdInstantRecoveryMount",
-    "VmwareFcdInstantRecoveryMountsFilters",
-    "VmwareFcdInstantRecoveryMountsResult",
-    "VmwareFcdInstantRecoverySpec",
-    "VmwareFcdQuickMigrationSpec",
-    "VmwareFcdWriteCacheSpec",
-    "VmwareFlrRestoreTargetHostModel",
-    "VmwareLinuxFlrHelperApplianceResourceModel",
-    "VmwareObjectDiskModel",
-    "VmwareObjectModel",
     "VPowerNFSPortSettingsModel",
     "VSphereChangedBlockTrackingSettingsModel",
     "VSphereReplicaJobAdvancedSettingsModel",
@@ -2017,14 +2312,57 @@ __all__ = (
     "VSphereReplicaJobVirtualMachinesModel",
     "VSphereReplicaJobVirtualMachinesSpec",
     "VSphereReplicaSeedingModel",
+    "ViBackupObjectModel",
+    "ViHostImportSpec",
+    "ViHostModel",
+    "ViHostSpec",
+    "ViProxyModel",
+    "ViProxySpec",
+    "ViRootFilters",
+    "ViRootsResult",
+    "ViVMQuickMigrationSpec",
+    "ViVMSnapshotReplicaChangeSwitchoverTimeFailbackSpec",
+    "ViVMSnapshotReplicaCommitFailbackSpec",
+    "ViVMSnapshotReplicaCustomizedFailbackSpec",
+    "ViVMSnapshotReplicaFailbackFolderMappingSpec",
+    "ViVMSnapshotReplicaFailbackSpec",
+    "ViVMSnapshotReplicaFailbackTargetDatastoreSpec",
+    "ViVMSnapshotReplicaFailbackTargetFolderSpec",
+    "ViVMSnapshotReplicaFailbackTargetHostSpec",
+    "ViVMSnapshotReplicaFailbackTargetNetworkSpec",
+    "ViVMSnapshotReplicaFailbackTargetResourcePoolSpec",
+    "ViVMSnapshotReplicaFailbackTargetVMSpec",
+    "ViVMSnapshotReplicaFailoverSpec",
+    "ViVMSnapshotReplicaOriginalLocationFailbackSpec",
+    "ViVMSnapshotReplicaOriginalVMFailbackSpec",
+    "ViVMSnapshotReplicaSwitchToProductionFailbackSpec",
+    "ViVMSnapshotReplicaUndoFailbackSpec",
+    "ViVmSnapshotReplicaFailbackNetworkMappingModel",
+    "ViVmSnapshotReplicaFailbackTargetDiskSpec",
+    "VmbApiFilterModel",
+    "VmwareFailoverPlanModel",
+    "VmwareFailoverPlanSpec",
+    "VmwareFailoverPlanVirtualMachineModel",
+    "VmwareFcdInstantRecoveryDiskInfo",
+    "VmwareFcdInstantRecoveryDiskSpec",
+    "VmwareFcdInstantRecoveryMount",
+    "VmwareFcdInstantRecoveryMountsFilters",
+    "VmwareFcdInstantRecoveryMountsResult",
+    "VmwareFcdInstantRecoverySpec",
+    "VmwareFcdQuickMigrationSpec",
+    "VmwareFcdWriteCacheSpec",
+    "VmwareFlrRestoreTargetHostModel",
+    "VmwareLinuxFlrHelperApplianceResourceModel",
+    "VmwareObjectDiskModel",
+    "VmwareObjectModel",
     "WANAcceleratorCacheModel",
     "WANAcceleratorModel",
     "WANAcceleratorPopulateCacheSpec",
     "WANAcceleratorServerModel",
-    "WanAcceleratorSettingsModel",
-    "WANAcceleratorsFilters",
     "WANAcceleratorSpec",
+    "WANAcceleratorsFilters",
     "WANAcceleratorsResult",
+    "WanAcceleratorSettingsModel",
     "WasabiCloudStorageAccountImportModel",
     "WasabiCloudStorageAccountModel",
     "WasabiCloudStorageBrowserDestinationSpec",

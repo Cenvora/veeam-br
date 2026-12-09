@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,9 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.protection_group_advanced_mac_settings_model import ProtectionGroupAdvancedMacSettingsModel
-    from ..models.protection_group_advanced_windows_settings_model import ProtectionGroupAdvancedWindowsSettingsModel
-    from ..models.protection_group_notification_settings_model import ProtectionGroupNotificationSettingsModel
+    from ..models.protection_group_advanced_mac_settings_model import (
+        ProtectionGroupAdvancedMacSettingsModel,
+    )
+    from ..models.protection_group_advanced_windows_settings_model import (
+        ProtectionGroupAdvancedWindowsSettingsModel,
+    )
+    from ..models.protection_group_notification_settings_model import (
+        ProtectionGroupNotificationSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="PreInstalledAgentsAdvancedProtectionGroupSettingsModel")
@@ -60,12 +66,16 @@ class PreInstalledAgentsAdvancedProtectionGroupSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protection_group_advanced_mac_settings_model import ProtectionGroupAdvancedMacSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.protection_group_advanced_mac_settings_model import (
+            ProtectionGroupAdvancedMacSettingsModel,
+        )
         from ..models.protection_group_advanced_windows_settings_model import (
             ProtectionGroupAdvancedWindowsSettingsModel,
         )
-        from ..models.protection_group_notification_settings_model import ProtectionGroupNotificationSettingsModel
+        from ..models.protection_group_notification_settings_model import (
+            ProtectionGroupNotificationSettingsModel,
+        )
 
         d = dict(src_dict)
         _windows_agent_settings = d.pop("windowsAgentSettings", UNSET)
@@ -73,21 +83,29 @@ class PreInstalledAgentsAdvancedProtectionGroupSettingsModel:
         if isinstance(_windows_agent_settings, Unset):
             windows_agent_settings = UNSET
         else:
-            windows_agent_settings = ProtectionGroupAdvancedWindowsSettingsModel.from_dict(_windows_agent_settings)
+            windows_agent_settings = (
+                ProtectionGroupAdvancedWindowsSettingsModel.from_dict(
+                    _windows_agent_settings
+                )
+            )
 
         _notifications = d.pop("notifications", UNSET)
         notifications: ProtectionGroupNotificationSettingsModel | Unset
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = ProtectionGroupNotificationSettingsModel.from_dict(_notifications)
+            notifications = ProtectionGroupNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         _mac_agent_settings = d.pop("macAgentSettings", UNSET)
         mac_agent_settings: ProtectionGroupAdvancedMacSettingsModel | Unset
         if isinstance(_mac_agent_settings, Unset):
             mac_agent_settings = UNSET
         else:
-            mac_agent_settings = ProtectionGroupAdvancedMacSettingsModel.from_dict(_mac_agent_settings)
+            mac_agent_settings = ProtectionGroupAdvancedMacSettingsModel.from_dict(
+                _mac_agent_settings
+            )
 
         pre_installed_agents_advanced_protection_group_settings_model = cls(
             windows_agent_settings=windows_agent_settings,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERolesFiltersOrderColumn(str, Enum):
+class ERolesFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
 

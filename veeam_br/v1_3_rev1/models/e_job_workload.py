@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobWorkload(str, Enum):
+class EJobWorkload(StrEnum):
     APPLICATION = "Application"
     CLOUDVM = "CloudVm"
     FILE = "File"

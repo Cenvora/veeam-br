@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.config_backup_encryption_model import ConfigBackupEncryptionModel
-    from ..models.config_backup_last_successful_model import ConfigBackupLastSuccessfulModel
-    from ..models.config_backup_notifications_model import ConfigBackupNotificationsModel
+    from ..models.config_backup_last_successful_model import (
+        ConfigBackupLastSuccessfulModel,
+    )
+    from ..models.config_backup_notifications_model import (
+        ConfigBackupNotificationsModel,
+    )
     from ..models.config_backup_schedule_model import ConfigBackupScheduleModel
 
 
@@ -72,10 +76,14 @@ class ConfigBackupModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.config_backup_encryption_model import ConfigBackupEncryptionModel
-        from ..models.config_backup_last_successful_model import ConfigBackupLastSuccessfulModel
-        from ..models.config_backup_notifications_model import ConfigBackupNotificationsModel
+        from ..models.config_backup_last_successful_model import (
+            ConfigBackupLastSuccessfulModel,
+        )
+        from ..models.config_backup_notifications_model import (
+            ConfigBackupNotificationsModel,
+        )
         from ..models.config_backup_schedule_model import ConfigBackupScheduleModel
 
         d = dict(src_dict)
@@ -89,7 +97,9 @@ class ConfigBackupModel:
 
         schedule = ConfigBackupScheduleModel.from_dict(d.pop("schedule"))
 
-        last_successful_backup = ConfigBackupLastSuccessfulModel.from_dict(d.pop("lastSuccessfulBackup"))
+        last_successful_backup = ConfigBackupLastSuccessfulModel.from_dict(
+            d.pop("lastSuccessfulBackup")
+        )
 
         encryption = ConfigBackupEncryptionModel.from_dict(d.pop("encryption"))
 

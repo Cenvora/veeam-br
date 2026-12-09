@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.hyper_v_guest_quiescence_settings_model import HyperVGuestQuiescenceSettingsModel
+    from ..models.hyper_v_guest_quiescence_settings_model import (
+        HyperVGuestQuiescenceSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="BackupJobAdvancedSettingsHyperVModel")
@@ -54,8 +56,10 @@ class BackupJobAdvancedSettingsHyperVModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.hyper_v_guest_quiescence_settings_model import HyperVGuestQuiescenceSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.hyper_v_guest_quiescence_settings_model import (
+            HyperVGuestQuiescenceSettingsModel,
+        )
 
         d = dict(src_dict)
         _guest_quiescence = d.pop("guestQuiescence", UNSET)
@@ -63,7 +67,9 @@ class BackupJobAdvancedSettingsHyperVModel:
         if isinstance(_guest_quiescence, Unset):
             guest_quiescence = UNSET
         else:
-            guest_quiescence = HyperVGuestQuiescenceSettingsModel.from_dict(_guest_quiescence)
+            guest_quiescence = HyperVGuestQuiescenceSettingsModel.from_dict(
+                _guest_quiescence
+            )
 
         changed_block_tracking = d.pop("changedBlockTracking", UNSET)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.pagination_result import PaginationResult
-    from ..models.unstructured_data_inventory_browse_item_model import UnstructuredDataInventoryBrowseItemModel
+    from ..models.unstructured_data_inventory_browse_item_model import (
+        UnstructuredDataInventoryBrowseItemModel,
+    )
 
 
 T = TypeVar("T", bound="UnstructuredDataInventoryBrowseFolderModel")
@@ -57,9 +59,11 @@ class UnstructuredDataInventoryBrowseFolderModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pagination_result import PaginationResult
-        from ..models.unstructured_data_inventory_browse_item_model import UnstructuredDataInventoryBrowseItemModel
+        from ..models.unstructured_data_inventory_browse_item_model import (
+            UnstructuredDataInventoryBrowseItemModel,
+        )
 
         d = dict(src_dict)
         path = d.pop("path")
@@ -67,7 +71,9 @@ class UnstructuredDataInventoryBrowseFolderModel:
         items = []
         _items = d.pop("items")
         for items_item_data in _items:
-            items_item = UnstructuredDataInventoryBrowseItemModel.from_dict(items_item_data)
+            items_item = UnstructuredDataInventoryBrowseItemModel.from_dict(
+                items_item_data
+            )
 
             items.append(items_item)
 

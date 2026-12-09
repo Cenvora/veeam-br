@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpIoFilterAction(str, Enum):
+class ECdpIoFilterAction(StrEnum):
     CLAIMOWNERSHIP = "ClaimOwnership"
     INSTALL = "Install"
     UNINSTALL = "Uninstall"

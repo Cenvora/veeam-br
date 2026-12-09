@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,9 +12,15 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.backup_schedule_model import BackupScheduleModel
-    from ..models.plugin_platform_backup_job_advanced_settings_model import PluginPlatformBackupJobAdvancedSettingsModel
-    from ..models.plugin_platform_backup_job_objects_model import PluginPlatformBackupJobObjectsModel
-    from ..models.plugin_platform_backup_job_storage_model import PluginPlatformBackupJobStorageModel
+    from ..models.plugin_platform_backup_job_advanced_settings_model import (
+        PluginPlatformBackupJobAdvancedSettingsModel,
+    )
+    from ..models.plugin_platform_backup_job_objects_model import (
+        PluginPlatformBackupJobObjectsModel,
+    )
+    from ..models.plugin_platform_backup_job_storage_model import (
+        PluginPlatformBackupJobStorageModel,
+    )
 
 
 T = TypeVar("T", bound="VirtuozzoBackupJobModel")
@@ -94,13 +100,17 @@ class VirtuozzoBackupJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_schedule_model import BackupScheduleModel
         from ..models.plugin_platform_backup_job_advanced_settings_model import (
             PluginPlatformBackupJobAdvancedSettingsModel,
         )
-        from ..models.plugin_platform_backup_job_objects_model import PluginPlatformBackupJobObjectsModel
-        from ..models.plugin_platform_backup_job_storage_model import PluginPlatformBackupJobStorageModel
+        from ..models.plugin_platform_backup_job_objects_model import (
+            PluginPlatformBackupJobObjectsModel,
+        )
+        from ..models.plugin_platform_backup_job_storage_model import (
+            PluginPlatformBackupJobStorageModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -122,7 +132,9 @@ class VirtuozzoBackupJobModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = PluginPlatformBackupJobAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = PluginPlatformBackupJobAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupScheduleModel | Unset

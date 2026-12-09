@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentsRecoveryApplianceOperationType(str, Enum):
+class EAgentsRecoveryApplianceOperationType(StrEnum):
     DOWNLOADLOGS = "DownloadLogs"
     INSTALLDRIVERS = "InstallDrivers"
     REBOOT = "Reboot"

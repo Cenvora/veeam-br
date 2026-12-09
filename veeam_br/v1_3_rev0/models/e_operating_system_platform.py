@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOperatingSystemPlatform(str, Enum):
+class EOperatingSystemPlatform(StrEnum):
     UNKNOWN = "Unknown"
     X64 = "X64"
     X86 = "X86"

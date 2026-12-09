@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.application_backup_repository_model import ApplicationBackupRepositoryModel
+    from ..models.application_backup_repository_model import (
+        ApplicationBackupRepositoryModel,
+    )
     from ..models.pagination_result import PaginationResult
 
 
@@ -47,8 +49,10 @@ class ApplicationBackupRepositoriesResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.application_backup_repository_model import ApplicationBackupRepositoryModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.application_backup_repository_model import (
+            ApplicationBackupRepositoryModel,
+        )
         from ..models.pagination_result import PaginationResult
 
         d = dict(src_dict)

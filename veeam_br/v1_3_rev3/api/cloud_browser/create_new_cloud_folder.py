@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> EmptySuccessResponse | Error | None:
     if response.status_code == 201:
         response_201 = EmptySuccessResponse.from_dict(response.json())
@@ -67,7 +67,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[EmptySuccessResponse | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,12 +83,12 @@ def sync_detailed(
     body: CloudBrowserNewFolderSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[EmptySuccessResponse | Error]:
-    r"""Create New Cloud Storage Folder
+    """Create New Cloud Storage Folder
 
      The HTTP POST request to the `/api/v1/cloudBrowser/newFolder` endpoint creates a new folder in the
     cloud infrastructure.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>The REST API does not create new containers, you can create
-    a folder in an existing container only.</div>
+    class="note"><strong>NOTE</strong><br>The REST API does not create new containers, you can create a
+    folder in an existing container only.</div>
 
     Args:
         x_api_version (str):  Default: '1.3-rev3'.
@@ -96,7 +96,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EmptySuccessResponse | Error]
@@ -120,12 +120,12 @@ def sync(
     body: CloudBrowserNewFolderSpec,
     x_api_version: str = "1.3-rev3",
 ) -> EmptySuccessResponse | Error | None:
-    r"""Create New Cloud Storage Folder
+    """Create New Cloud Storage Folder
 
      The HTTP POST request to the `/api/v1/cloudBrowser/newFolder` endpoint creates a new folder in the
     cloud infrastructure.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>The REST API does not create new containers, you can create
-    a folder in an existing container only.</div>
+    class="note"><strong>NOTE</strong><br>The REST API does not create new containers, you can create a
+    folder in an existing container only.</div>
 
     Args:
         x_api_version (str):  Default: '1.3-rev3'.
@@ -133,7 +133,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EmptySuccessResponse | Error
@@ -152,12 +152,12 @@ async def asyncio_detailed(
     body: CloudBrowserNewFolderSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[EmptySuccessResponse | Error]:
-    r"""Create New Cloud Storage Folder
+    """Create New Cloud Storage Folder
 
      The HTTP POST request to the `/api/v1/cloudBrowser/newFolder` endpoint creates a new folder in the
     cloud infrastructure.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>The REST API does not create new containers, you can create
-    a folder in an existing container only.</div>
+    class="note"><strong>NOTE</strong><br>The REST API does not create new containers, you can create a
+    folder in an existing container only.</div>
 
     Args:
         x_api_version (str):  Default: '1.3-rev3'.
@@ -165,7 +165,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EmptySuccessResponse | Error]
@@ -187,12 +187,12 @@ async def asyncio(
     body: CloudBrowserNewFolderSpec,
     x_api_version: str = "1.3-rev3",
 ) -> EmptySuccessResponse | Error | None:
-    r"""Create New Cloud Storage Folder
+    """Create New Cloud Storage Folder
 
      The HTTP POST request to the `/api/v1/cloudBrowser/newFolder` endpoint creates a new folder in the
     cloud infrastructure.<p>**Available to**&#58; Backup Administrator.</p><div
-    class=\"note\"><strong>NOTE</strong><br>The REST API does not create new containers, you can create
-    a folder in an existing container only.</div>
+    class="note"><strong>NOTE</strong><br>The REST API does not create new containers, you can create a
+    folder in an existing container only.</div>
 
     Args:
         x_api_version (str):  Default: '1.3-rev3'.
@@ -200,7 +200,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EmptySuccessResponse | Error

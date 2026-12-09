@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,9 +10,15 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.amazon_s3_external_repository_account_spec import AmazonS3ExternalRepositoryAccountSpec
-    from ..models.amazon_s3_external_repository_bucket_model import AmazonS3ExternalRepositoryBucketModel
-    from ..models.amazon_s3_external_repository_encryption_model import AmazonS3ExternalRepositoryEncryptionModel
+    from ..models.amazon_s3_external_repository_account_spec import (
+        AmazonS3ExternalRepositoryAccountSpec,
+    )
+    from ..models.amazon_s3_external_repository_bucket_model import (
+        AmazonS3ExternalRepositoryBucketModel,
+    )
+    from ..models.amazon_s3_external_repository_encryption_model import (
+        AmazonS3ExternalRepositoryEncryptionModel,
+    )
     from ..models.mount_servers_settings_model import MountServersSettingsModel
 
 
@@ -82,10 +88,16 @@ class AmazonS3ExternalRepositorySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.amazon_s3_external_repository_account_spec import AmazonS3ExternalRepositoryAccountSpec
-        from ..models.amazon_s3_external_repository_bucket_model import AmazonS3ExternalRepositoryBucketModel
-        from ..models.amazon_s3_external_repository_encryption_model import AmazonS3ExternalRepositoryEncryptionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.amazon_s3_external_repository_account_spec import (
+            AmazonS3ExternalRepositoryAccountSpec,
+        )
+        from ..models.amazon_s3_external_repository_bucket_model import (
+            AmazonS3ExternalRepositoryBucketModel,
+        )
+        from ..models.amazon_s3_external_repository_encryption_model import (
+            AmazonS3ExternalRepositoryEncryptionModel,
+        )
         from ..models.mount_servers_settings_model import MountServersSettingsModel
 
         d = dict(src_dict)
@@ -104,7 +116,9 @@ class AmazonS3ExternalRepositorySpec:
         if isinstance(_encryption, Unset):
             encryption = UNSET
         else:
-            encryption = AmazonS3ExternalRepositoryEncryptionModel.from_dict(_encryption)
+            encryption = AmazonS3ExternalRepositoryEncryptionModel.from_dict(
+                _encryption
+            )
 
         _mount_server = d.pop("mountServer", UNSET)
         mount_server: MountServersSettingsModel | Unset

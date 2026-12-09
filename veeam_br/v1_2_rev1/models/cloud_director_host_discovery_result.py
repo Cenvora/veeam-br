@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.cloud_director_host_discovery_model import CloudDirectorHostDiscoveryModel
+    from ..models.cloud_director_host_discovery_model import (
+        CloudDirectorHostDiscoveryModel,
+    )
 
 
 T = TypeVar("T", bound="CloudDirectorHostDiscoveryResult")
@@ -40,8 +42,10 @@ class CloudDirectorHostDiscoveryResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cloud_director_host_discovery_model import CloudDirectorHostDiscoveryModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cloud_director_host_discovery_model import (
+            CloudDirectorHostDiscoveryModel,
+        )
 
         d = dict(src_dict)
         data = []

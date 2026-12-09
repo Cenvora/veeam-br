@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVcfAutomationHierarchyType(str, Enum):
+class EVcfAutomationHierarchyType(StrEnum):
     NETWORKS = "Networks"
     STORAGEPOLICIES = "StoragePolicies"
     TENANCY = "Tenancy"

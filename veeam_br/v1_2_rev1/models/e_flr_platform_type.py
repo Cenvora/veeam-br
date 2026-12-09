@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrPlatformType(str, Enum):
+class EFlrPlatformType(StrEnum):
     AGENT = "Agent"
     HYPERV = "HyperV"
     VMWARE = "VMware"

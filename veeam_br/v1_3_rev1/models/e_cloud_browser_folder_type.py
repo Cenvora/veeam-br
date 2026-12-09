@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudBrowserFolderType(str, Enum):
+class ECloudBrowserFolderType(StrEnum):
     ARCHIVE = "Archive"
     BACKUP = "Backup"
 

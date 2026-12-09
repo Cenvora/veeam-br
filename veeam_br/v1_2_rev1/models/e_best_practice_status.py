@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBestPracticeStatus(str, Enum):
+class EBestPracticeStatus(StrEnum):
     ANALYZING = "Analyzing"
     NONE = "None"
     OK = "OK"

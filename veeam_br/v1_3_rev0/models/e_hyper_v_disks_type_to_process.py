@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHyperVDisksTypeToProcess(str, Enum):
+class EHyperVDisksTypeToProcess(StrEnum):
     ALLDISKS = "AllDisks"
     SELECTEDDISKS = "SelectedDisks"
     SYSTEMONLY = "SystemOnly"

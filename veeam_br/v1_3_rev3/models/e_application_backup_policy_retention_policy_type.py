@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EApplicationBackupPolicyRetentionPolicyType(str, Enum):
+class EApplicationBackupPolicyRetentionPolicyType(StrEnum):
     DAYS = "Days"
 
     def __str__(self) -> str:

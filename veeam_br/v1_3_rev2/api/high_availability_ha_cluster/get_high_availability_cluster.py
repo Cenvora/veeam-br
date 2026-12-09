@@ -1,12 +1,14 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error import Error
-from ...models.high_availability_cluster_configuration_model import HighAvailabilityClusterConfigurationModel
+from ...models.high_availability_cluster_configuration_model import (
+    HighAvailabilityClusterConfigurationModel,
+)
 from ...types import Response
 
 
@@ -27,10 +29,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | HighAvailabilityClusterConfigurationModel | None:
     if response.status_code == 200:
-        response_200 = HighAvailabilityClusterConfigurationModel.from_dict(response.json())
+        response_200 = HighAvailabilityClusterConfigurationModel.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -61,7 +65,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | HighAvailabilityClusterConfigurationModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -87,7 +91,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | HighAvailabilityClusterConfigurationModel]
@@ -120,7 +124,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | HighAvailabilityClusterConfigurationModel
@@ -148,7 +152,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | HighAvailabilityClusterConfigurationModel]
@@ -179,7 +183,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | HighAvailabilityClusterConfigurationModel

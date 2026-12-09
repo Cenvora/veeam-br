@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -53,7 +53,7 @@ class EntraIdTenantItemComparisonReferenceModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.entra_id_tenant_item_comparison_reference_value_model import (
             EntraIdTenantItemComparisonReferenceValueModel,
         )
@@ -66,7 +66,9 @@ class EntraIdTenantItemComparisonReferenceModel:
         values = []
         _values = d.pop("values")
         for values_item_data in _values:
-            values_item = EntraIdTenantItemComparisonReferenceValueModel.from_dict(values_item_data)
+            values_item = EntraIdTenantItemComparisonReferenceValueModel.from_dict(
+                values_item_data
+            )
 
             values.append(values_item)
 

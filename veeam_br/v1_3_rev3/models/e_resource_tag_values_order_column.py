@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EResourceTagValuesOrderColumn(str, Enum):
+class EResourceTagValuesOrderColumn(StrEnum):
     KEY = "Key"
     VALUE = "Value"
 

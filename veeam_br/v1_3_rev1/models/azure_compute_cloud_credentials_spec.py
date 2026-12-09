@@ -1,18 +1,24 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_azure_compute_credentials_creation_mode import EAzureComputeCredentialsCreationMode
+from ..models.e_azure_compute_credentials_creation_mode import (
+    EAzureComputeCredentialsCreationMode,
+)
 from ..models.e_cloud_credentials_type import ECloudCredentialsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_compute_credentials_existing_account_spec import AzureComputeCredentialsExistingAccountSpec
-    from ..models.azure_compute_credentials_new_account_spec import AzureComputeCredentialsNewAccountSpec
+    from ..models.azure_compute_credentials_existing_account_spec import (
+        AzureComputeCredentialsExistingAccountSpec,
+    )
+    from ..models.azure_compute_credentials_new_account_spec import (
+        AzureComputeCredentialsNewAccountSpec,
+    )
 
 
 T = TypeVar("T", bound="AzureComputeCloudCredentialsSpec")
@@ -84,9 +90,13 @@ class AzureComputeCloudCredentialsSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_compute_credentials_existing_account_spec import AzureComputeCredentialsExistingAccountSpec
-        from ..models.azure_compute_credentials_new_account_spec import AzureComputeCredentialsNewAccountSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_compute_credentials_existing_account_spec import (
+            AzureComputeCredentialsExistingAccountSpec,
+        )
+        from ..models.azure_compute_credentials_new_account_spec import (
+            AzureComputeCredentialsNewAccountSpec,
+        )
 
         d = dict(src_dict)
         type_ = ECloudCredentialsType(d.pop("type"))
@@ -102,7 +112,9 @@ class AzureComputeCloudCredentialsSpec:
         if isinstance(_existing_account, Unset):
             existing_account = UNSET
         else:
-            existing_account = AzureComputeCredentialsExistingAccountSpec.from_dict(_existing_account)
+            existing_account = AzureComputeCredentialsExistingAccountSpec.from_dict(
+                _existing_account
+            )
 
         _new_account = d.pop("newAccount", UNSET)
         new_account: AzureComputeCredentialsNewAccountSpec | Unset

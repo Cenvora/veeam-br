@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,10 +10,16 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+    from ..models.backup_job_retention_policy_settings_model import (
+        BackupJobRetentionPolicySettingsModel,
+    )
     from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
-    from ..models.hyper_v_backup_job_advanced_settings_model import HyperVBackupJobAdvancedSettingsModel
-    from ..models.hyper_v_backup_proxies_settings_model import HyperVBackupProxiesSettingsModel
+    from ..models.hyper_v_backup_job_advanced_settings_model import (
+        HyperVBackupJobAdvancedSettingsModel,
+    )
+    from ..models.hyper_v_backup_proxies_settings_model import (
+        HyperVBackupProxiesSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="HyperVBackupJobStorageModel")
@@ -70,18 +76,28 @@ class HyperVBackupJobStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_job_retention_policy_settings_model import (
+            BackupJobRetentionPolicySettingsModel,
+        )
         from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
-        from ..models.hyper_v_backup_job_advanced_settings_model import HyperVBackupJobAdvancedSettingsModel
-        from ..models.hyper_v_backup_proxies_settings_model import HyperVBackupProxiesSettingsModel
+        from ..models.hyper_v_backup_job_advanced_settings_model import (
+            HyperVBackupJobAdvancedSettingsModel,
+        )
+        from ..models.hyper_v_backup_proxies_settings_model import (
+            HyperVBackupProxiesSettingsModel,
+        )
 
         d = dict(src_dict)
         backup_repository_id = UUID(d.pop("backupRepositoryId"))
 
-        backup_proxies = HyperVBackupProxiesSettingsModel.from_dict(d.pop("backupProxies"))
+        backup_proxies = HyperVBackupProxiesSettingsModel.from_dict(
+            d.pop("backupProxies")
+        )
 
-        retention_policy = BackupJobRetentionPolicySettingsModel.from_dict(d.pop("retentionPolicy"))
+        retention_policy = BackupJobRetentionPolicySettingsModel.from_dict(
+            d.pop("retentionPolicy")
+        )
 
         _gfs_policy = d.pop("gfsPolicy", UNSET)
         gfs_policy: GFSPolicySettingsModel | Unset
@@ -95,7 +111,9 @@ class HyperVBackupJobStorageModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = HyperVBackupJobAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = HyperVBackupJobAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         hyper_v_backup_job_storage_model = cls(
             backup_repository_id=backup_repository_id,

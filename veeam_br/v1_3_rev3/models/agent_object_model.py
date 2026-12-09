@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -124,7 +124,7 @@ class AgentObjectModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.object_acl_info import ObjectAclInfo
         from ..models.resource_tag_value_model import ResourceTagValueModel
 
@@ -146,7 +146,9 @@ class AgentObjectModel:
         if _resource_tags is not UNSET:
             resource_tags = []
             for resource_tags_item_data in _resource_tags:
-                resource_tags_item = ResourceTagValueModel.from_dict(resource_tags_item_data)
+                resource_tags_item = ResourceTagValueModel.from_dict(
+                    resource_tags_item_data
+                )
 
                 resource_tags.append(resource_tags_item)
 

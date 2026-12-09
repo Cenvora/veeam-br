@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | ResourceTagDefinitionModel | None:
     if response.status_code == 200:
         response_200 = ResourceTagDefinitionModel.from_dict(response.json())
@@ -72,7 +72,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | ResourceTagDefinitionModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -88,7 +88,7 @@ def sync_detailed(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ResourceTagDefinitionModel]:
-    r"""Create Tag Definition
+    """Create Tag Definition
 
      The HTTP POST request to the `/api/v1/resourceTags/definitions` endpoint creates a tag definition
     for the specified key. If a definition with this key already exists, the request returns the
@@ -98,7 +98,7 @@ def sync_detailed(
     created with this request keeps values that are no longer assigned: when the last assignment of a
     value is removed, the value remains and can be assigned again. A definition created by an assignment
     request with the `createTagDefinition` property set to `true` removes a value when the last
-    assignment of the value is removed.</p><div class=\"note\"><strong>NOTE</strong><br>In this version,
+    assignment of the value is removed.</p><div class="note"><strong>NOTE</strong><br>In this version,
     you can create definitions only for system tags, and only on a backup server managed by Veeam
     Service Provider Console.</div><p>**Available to**&#58; Backup Administrator.</p>
 
@@ -110,7 +110,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResourceTagDefinitionModel]
@@ -134,7 +134,7 @@ def sync(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ResourceTagDefinitionModel | None:
-    r"""Create Tag Definition
+    """Create Tag Definition
 
      The HTTP POST request to the `/api/v1/resourceTags/definitions` endpoint creates a tag definition
     for the specified key. If a definition with this key already exists, the request returns the
@@ -144,7 +144,7 @@ def sync(
     created with this request keeps values that are no longer assigned: when the last assignment of a
     value is removed, the value remains and can be assigned again. A definition created by an assignment
     request with the `createTagDefinition` property set to `true` removes a value when the last
-    assignment of the value is removed.</p><div class=\"note\"><strong>NOTE</strong><br>In this version,
+    assignment of the value is removed.</p><div class="note"><strong>NOTE</strong><br>In this version,
     you can create definitions only for system tags, and only on a backup server managed by Veeam
     Service Provider Console.</div><p>**Available to**&#58; Backup Administrator.</p>
 
@@ -156,7 +156,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResourceTagDefinitionModel
@@ -175,7 +175,7 @@ async def asyncio_detailed(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ResourceTagDefinitionModel]:
-    r"""Create Tag Definition
+    """Create Tag Definition
 
      The HTTP POST request to the `/api/v1/resourceTags/definitions` endpoint creates a tag definition
     for the specified key. If a definition with this key already exists, the request returns the
@@ -185,7 +185,7 @@ async def asyncio_detailed(
     created with this request keeps values that are no longer assigned: when the last assignment of a
     value is removed, the value remains and can be assigned again. A definition created by an assignment
     request with the `createTagDefinition` property set to `true` removes a value when the last
-    assignment of the value is removed.</p><div class=\"note\"><strong>NOTE</strong><br>In this version,
+    assignment of the value is removed.</p><div class="note"><strong>NOTE</strong><br>In this version,
     you can create definitions only for system tags, and only on a backup server managed by Veeam
     Service Provider Console.</div><p>**Available to**&#58; Backup Administrator.</p>
 
@@ -197,7 +197,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResourceTagDefinitionModel]
@@ -219,7 +219,7 @@ async def asyncio(
     body: ResourceTagDefinitionSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ResourceTagDefinitionModel | None:
-    r"""Create Tag Definition
+    """Create Tag Definition
 
      The HTTP POST request to the `/api/v1/resourceTags/definitions` endpoint creates a tag definition
     for the specified key. If a definition with this key already exists, the request returns the
@@ -229,7 +229,7 @@ async def asyncio(
     created with this request keeps values that are no longer assigned: when the last assignment of a
     value is removed, the value remains and can be assigned again. A definition created by an assignment
     request with the `createTagDefinition` property set to `true` removes a value when the last
-    assignment of the value is removed.</p><div class=\"note\"><strong>NOTE</strong><br>In this version,
+    assignment of the value is removed.</p><div class="note"><strong>NOTE</strong><br>In this version,
     you can create definitions only for system tags, and only on a backup server managed by Veeam
     Service Provider Console.</div><p>**Available to**&#58; Backup Administrator.</p>
 
@@ -241,7 +241,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResourceTagDefinitionModel

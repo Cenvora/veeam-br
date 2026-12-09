@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECredentialsStorageType(str, Enum):
+class ECredentialsStorageType(StrEnum):
     PERMANENT = "Permanent"
     SINGLEUSE = "SingleUse"
 

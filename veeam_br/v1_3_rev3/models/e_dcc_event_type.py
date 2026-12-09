@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDccEventType(str, Enum):
+class EDccEventType(StrEnum):
     CLOUDCONNECTION = "CloudConnection"
 
     def __str__(self) -> str:

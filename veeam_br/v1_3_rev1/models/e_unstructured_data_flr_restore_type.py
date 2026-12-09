@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataFLRRestoreType(str, Enum):
+class EUnstructuredDataFLRRestoreType(StrEnum):
     CHANGEDONLY = "ChangedOnly"
     KEEP = "Keep"
     OVERWRITE = "Overwrite"

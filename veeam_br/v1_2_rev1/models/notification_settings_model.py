@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.email_notification_settings_model import EmailNotificationSettingsModel
-    from ..models.notification_vm_attribute_settings_model import NotificationVmAttributeSettingsModel
+    from ..models.email_notification_settings_model import (
+        EmailNotificationSettingsModel,
+    )
+    from ..models.notification_vm_attribute_settings_model import (
+        NotificationVmAttributeSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="NotificationSettingsModel")
@@ -55,9 +59,13 @@ class NotificationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.email_notification_settings_model import EmailNotificationSettingsModel
-        from ..models.notification_vm_attribute_settings_model import NotificationVmAttributeSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.email_notification_settings_model import (
+            EmailNotificationSettingsModel,
+        )
+        from ..models.notification_vm_attribute_settings_model import (
+            NotificationVmAttributeSettingsModel,
+        )
 
         d = dict(src_dict)
         send_snmp_notifications = d.pop("sendSNMPNotifications", UNSET)
@@ -67,7 +75,9 @@ class NotificationSettingsModel:
         if isinstance(_email_notifications, Unset):
             email_notifications = UNSET
         else:
-            email_notifications = EmailNotificationSettingsModel.from_dict(_email_notifications)
+            email_notifications = EmailNotificationSettingsModel.from_dict(
+                _email_notifications
+            )
 
         _vm_attribute = d.pop("vmAttribute", UNSET)
         vm_attribute: NotificationVmAttributeSettingsModel | Unset

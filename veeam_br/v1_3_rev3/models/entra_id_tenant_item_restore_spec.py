@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,11 +11,15 @@ from ..models.e_entra_id_reference_restore_mode import EEntraIdReferenceRestoreM
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_item_include_restore_spec import EntraIDItemIncludeRestoreSpec
+    from ..models.entra_id_item_include_restore_spec import (
+        EntraIDItemIncludeRestoreSpec,
+    )
     from ..models.entra_id_tenant_restore_application_certificates_spec import (
         EntraIdTenantRestoreApplicationCertificatesSpec,
     )
-    from ..models.entra_id_tenant_restore_user_password_spec import EntraIdTenantRestoreUserPasswordSpec
+    from ..models.entra_id_tenant_restore_user_password_spec import (
+        EntraIdTenantRestoreUserPasswordSpec,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantItemRestoreSpec")
@@ -60,7 +64,9 @@ class EntraIdTenantItemRestoreSpec:
     request_password_change_on_logon: bool | Unset = UNSET
     default_user_password: str | Unset = UNSET
     users_passwords: list[EntraIdTenantRestoreUserPasswordSpec] | Unset = UNSET
-    application_certificates: list[EntraIdTenantRestoreApplicationCertificatesSpec] | Unset = UNSET
+    application_certificates: (
+        list[EntraIdTenantRestoreApplicationCertificatesSpec] | Unset
+    ) = UNSET
     reason: str | Unset = UNSET
     reference_restore_mode: EEntraIdReferenceRestoreMode | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -98,7 +104,9 @@ class EntraIdTenantItemRestoreSpec:
         if not isinstance(self.application_certificates, Unset):
             application_certificates = []
             for application_certificates_item_data in self.application_certificates:
-                application_certificates_item = application_certificates_item_data.to_dict()
+                application_certificates_item = (
+                    application_certificates_item_data.to_dict()
+                )
                 application_certificates.append(application_certificates_item)
 
         reason = self.reason
@@ -121,7 +129,9 @@ class EntraIdTenantItemRestoreSpec:
         if skip_objects_if_exist is not UNSET:
             field_dict["skipObjectsIfExist"] = skip_objects_if_exist
         if request_password_change_on_logon is not UNSET:
-            field_dict["requestPasswordChangeOnLogon"] = request_password_change_on_logon
+            field_dict["requestPasswordChangeOnLogon"] = (
+                request_password_change_on_logon
+            )
         if default_user_password is not UNSET:
             field_dict["defaultUserPassword"] = default_user_password
         if users_passwords is not UNSET:
@@ -136,12 +146,16 @@ class EntraIdTenantItemRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_item_include_restore_spec import EntraIDItemIncludeRestoreSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_item_include_restore_spec import (
+            EntraIDItemIncludeRestoreSpec,
+        )
         from ..models.entra_id_tenant_restore_application_certificates_spec import (
             EntraIdTenantRestoreApplicationCertificatesSpec,
         )
-        from ..models.entra_id_tenant_restore_user_password_spec import EntraIdTenantRestoreUserPasswordSpec
+        from ..models.entra_id_tenant_restore_user_password_spec import (
+            EntraIdTenantRestoreUserPasswordSpec,
+        )
 
         d = dict(src_dict)
         _credentials_id = d.pop("credentialsId", UNSET)
@@ -175,17 +189,23 @@ class EntraIdTenantItemRestoreSpec:
         if _users_passwords is not UNSET:
             users_passwords = []
             for users_passwords_item_data in _users_passwords:
-                users_passwords_item = EntraIdTenantRestoreUserPasswordSpec.from_dict(users_passwords_item_data)
+                users_passwords_item = EntraIdTenantRestoreUserPasswordSpec.from_dict(
+                    users_passwords_item_data
+                )
 
                 users_passwords.append(users_passwords_item)
 
         _application_certificates = d.pop("applicationCertificates", UNSET)
-        application_certificates: list[EntraIdTenantRestoreApplicationCertificatesSpec] | Unset = UNSET
+        application_certificates: (
+            list[EntraIdTenantRestoreApplicationCertificatesSpec] | Unset
+        ) = UNSET
         if _application_certificates is not UNSET:
             application_certificates = []
             for application_certificates_item_data in _application_certificates:
-                application_certificates_item = EntraIdTenantRestoreApplicationCertificatesSpec.from_dict(
-                    application_certificates_item_data
+                application_certificates_item = (
+                    EntraIdTenantRestoreApplicationCertificatesSpec.from_dict(
+                        application_certificates_item_data
+                    )
                 )
 
                 application_certificates.append(application_certificates_item)
@@ -197,7 +217,9 @@ class EntraIdTenantItemRestoreSpec:
         if isinstance(_reference_restore_mode, Unset):
             reference_restore_mode = UNSET
         else:
-            reference_restore_mode = EEntraIdReferenceRestoreMode(_reference_restore_mode)
+            reference_restore_mode = EEntraIdReferenceRestoreMode(
+                _reference_restore_mode
+            )
 
         entra_id_tenant_item_restore_spec = cls(
             credentials_id=credentials_id,

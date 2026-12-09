@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECredentialsType(str, Enum):
+class ECredentialsType(StrEnum):
     LINUX = "Linux"
     MANAGEDSERVICE = "ManagedService"
     STANDARD = "Standard"

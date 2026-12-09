@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantDeviceConfigurationType(str, Enum):
+class EEntraIdTenantDeviceConfigurationType(StrEnum):
     DEVICECOMPLIANCEPOLICY = "DeviceCompliancePolicy"
     DEVICECONFIGURATIONPOLICY = "DeviceConfigurationPolicy"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.replica_failback_general_settings_spec import ReplicaFailbackGeneralSettingsSpec
-    from ..models.vi_vm_snapshot_replica_failback_item_spec import ViVMSnapshotReplicaFailbackItemSpec
+    from ..models.replica_failback_general_settings_spec import (
+        ReplicaFailbackGeneralSettingsSpec,
+    )
+    from ..models.vi_vm_snapshot_replica_failback_item_spec import (
+        ViVMSnapshotReplicaFailbackItemSpec,
+    )
 
 
 T = TypeVar("T", bound="ViVMSnapReplicaFailbackSpec")
@@ -33,7 +37,9 @@ class ViVMSnapReplicaFailbackSpec:
     def to_dict(self) -> dict[str, Any]:
         restore_point_failback_items = []
         for restore_point_failback_items_item_data in self.restore_point_failback_items:
-            restore_point_failback_items_item = restore_point_failback_items_item_data.to_dict()
+            restore_point_failback_items_item = (
+                restore_point_failback_items_item_data.to_dict()
+            )
             restore_point_failback_items.append(restore_point_failback_items_item)
 
         general_settings: dict[str, Any] | Unset = UNSET
@@ -53,16 +59,22 @@ class ViVMSnapReplicaFailbackSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.replica_failback_general_settings_spec import ReplicaFailbackGeneralSettingsSpec
-        from ..models.vi_vm_snapshot_replica_failback_item_spec import ViVMSnapshotReplicaFailbackItemSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.replica_failback_general_settings_spec import (
+            ReplicaFailbackGeneralSettingsSpec,
+        )
+        from ..models.vi_vm_snapshot_replica_failback_item_spec import (
+            ViVMSnapshotReplicaFailbackItemSpec,
+        )
 
         d = dict(src_dict)
         restore_point_failback_items = []
         _restore_point_failback_items = d.pop("restorePointFailbackItems")
         for restore_point_failback_items_item_data in _restore_point_failback_items:
-            restore_point_failback_items_item = ViVMSnapshotReplicaFailbackItemSpec.from_dict(
-                restore_point_failback_items_item_data
+            restore_point_failback_items_item = (
+                ViVMSnapshotReplicaFailbackItemSpec.from_dict(
+                    restore_point_failback_items_item_data
+                )
             )
 
             restore_point_failback_items.append(restore_point_failback_items_item)
@@ -72,7 +84,9 @@ class ViVMSnapReplicaFailbackSpec:
         if isinstance(_general_settings, Unset):
             general_settings = UNSET
         else:
-            general_settings = ReplicaFailbackGeneralSettingsSpec.from_dict(_general_settings)
+            general_settings = ReplicaFailbackGeneralSettingsSpec.from_dict(
+                _general_settings
+            )
 
         vi_vm_snap_replica_failback_spec = cls(
             restore_point_failback_items=restore_point_failback_items,

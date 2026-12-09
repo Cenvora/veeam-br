@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EApplicationPluginStatus(str, Enum):
+class EApplicationPluginStatus(StrEnum):
     INSTALLED = "Installed"
     NOTINSTALLED = "NotInstalled"
     UPGRADEREQUIRED = "UpgradeRequired"

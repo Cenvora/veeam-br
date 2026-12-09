@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstalledLicenseType(str, Enum):
+class EInstalledLicenseType(StrEnum):
     EMPTY = "Empty"
     EVALUATION = "Evaluation"
     FREE = "Free"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CustomRoleCapability(str, Enum):
+class CustomRoleCapability(StrEnum):
     MANAGEBACKUPS = "ManageBackups"
     MANAGECOMPANY = "ManageCompany"
     MANAGERESTORES = "ManageRestores"

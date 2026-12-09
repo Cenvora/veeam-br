@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ExportLogsType(str, Enum):
+class ExportLogsType(StrEnum):
     ALL = "All"
     DATERANGE = "DateRange"
 

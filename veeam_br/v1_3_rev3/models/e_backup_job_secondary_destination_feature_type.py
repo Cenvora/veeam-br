@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupJobSecondaryDestinationFeatureType(str, Enum):
+class EBackupJobSecondaryDestinationFeatureType(StrEnum):
     ARCHIVING = "Archiving"
     PRODUCTIONSNAPSHOT = "ProductionSnapshot"
     SNAPSHOTREPLICATION = "SnapshotReplication"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,9 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-    from ..models.entra_id_audit_log_notification_settings_model import EntraIDAuditLogNotificationSettingsModel
-    from ..models.entra_id_backup_storage_settings_model import EntraIDBackupStorageSettingsModel
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
+    from ..models.entra_id_audit_log_notification_settings_model import (
+        EntraIDAuditLogNotificationSettingsModel,
+    )
+    from ..models.entra_id_backup_storage_settings_model import (
+        EntraIDBackupStorageSettingsModel,
+    )
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
 
 
@@ -69,10 +75,16 @@ class EntraIDAuditLogBackupJobAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-        from ..models.entra_id_audit_log_notification_settings_model import EntraIDAuditLogNotificationSettingsModel
-        from ..models.entra_id_backup_storage_settings_model import EntraIDBackupStorageSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
+        from ..models.entra_id_audit_log_notification_settings_model import (
+            EntraIDAuditLogNotificationSettingsModel,
+        )
+        from ..models.entra_id_backup_storage_settings_model import (
+            EntraIDBackupStorageSettingsModel,
+        )
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
 
         d = dict(src_dict)
@@ -102,7 +114,9 @@ class EntraIDAuditLogBackupJobAdvancedSettingsModel:
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = EntraIDAuditLogNotificationSettingsModel.from_dict(_notifications)
+            notifications = EntraIDAuditLogNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         entra_id_audit_log_backup_job_advanced_settings_model = cls(
             storage_data=storage_data,

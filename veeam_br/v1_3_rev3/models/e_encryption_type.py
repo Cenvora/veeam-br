@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEncryptionType(str, Enum):
+class EEncryptionType(StrEnum):
     BYKMS = "ByKms"
     BYUSERPASSWORD = "ByUserPassword"
 

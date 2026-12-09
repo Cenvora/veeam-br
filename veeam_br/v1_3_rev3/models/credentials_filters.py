@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_authentication_type import EAuthenticationType
 from ..models.e_credentials_filters_order_column import ECredentialsFiltersOrderColumn
@@ -93,7 +92,9 @@ class CredentialsFilters:
         if not isinstance(self.authentication_type_filter, Unset):
             authentication_type_filter = []
             for authentication_type_filter_item_data in self.authentication_type_filter:
-                authentication_type_filter_item = authentication_type_filter_item_data.value
+                authentication_type_filter_item = (
+                    authentication_type_filter_item_data.value
+                )
                 authentication_type_filter.append(authentication_type_filter_item)
 
         created_after_filter: str | Unset = UNSET
@@ -139,7 +140,7 @@ class CredentialsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.resource_tag_query import ResourceTagQuery
 
         d = dict(src_dict)
@@ -176,7 +177,9 @@ class CredentialsFilters:
         if _authentication_type_filter is not UNSET:
             authentication_type_filter = []
             for authentication_type_filter_item_data in _authentication_type_filter:
-                authentication_type_filter_item = EAuthenticationType(authentication_type_filter_item_data)
+                authentication_type_filter_item = EAuthenticationType(
+                    authentication_type_filter_item_data
+                )
 
                 authentication_type_filter.append(authentication_type_filter_item)
 
@@ -185,14 +188,18 @@ class CredentialsFilters:
         if isinstance(_created_after_filter, Unset):
             created_after_filter = UNSET
         else:
-            created_after_filter = isoparse(_created_after_filter)
+            created_after_filter = datetime.datetime.fromisoformat(
+                _created_after_filter
+            )
 
         _created_before_filter = d.pop("createdBeforeFilter", UNSET)
         created_before_filter: datetime.datetime | Unset
         if isinstance(_created_before_filter, Unset):
             created_before_filter = UNSET
         else:
-            created_before_filter = isoparse(_created_before_filter)
+            created_before_filter = datetime.datetime.fromisoformat(
+                _created_before_filter
+            )
 
         _resource_tag_query = d.pop("resourceTagQuery", UNSET)
         resource_tag_query: ResourceTagQuery | Unset

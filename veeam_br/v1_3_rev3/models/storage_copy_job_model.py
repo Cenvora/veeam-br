@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,9 +12,13 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
-    from ..models.storage_copy_job_notification_settings_model import StorageCopyJobNotificationSettingsModel
+    from ..models.storage_copy_job_notification_settings_model import (
+        StorageCopyJobNotificationSettingsModel,
+    )
     from ..models.storage_copy_job_schedule_model import StorageCopyJobScheduleModel
-    from ..models.storage_copy_maintenance_settings_model import StorageCopyMaintenanceSettingsModel
+    from ..models.storage_copy_maintenance_settings_model import (
+        StorageCopyMaintenanceSettingsModel,
+    )
     from ..models.storage_copy_mapping_model import StorageCopyMappingModel
 
 
@@ -112,11 +116,15 @@ class StorageCopyJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
-        from ..models.storage_copy_job_notification_settings_model import StorageCopyJobNotificationSettingsModel
+        from ..models.storage_copy_job_notification_settings_model import (
+            StorageCopyJobNotificationSettingsModel,
+        )
         from ..models.storage_copy_job_schedule_model import StorageCopyJobScheduleModel
-        from ..models.storage_copy_maintenance_settings_model import StorageCopyMaintenanceSettingsModel
+        from ..models.storage_copy_maintenance_settings_model import (
+            StorageCopyMaintenanceSettingsModel,
+        )
         from ..models.storage_copy_mapping_model import StorageCopyMappingModel
 
         d = dict(src_dict)
@@ -129,7 +137,9 @@ class StorageCopyJobModel:
         storage_mappings = []
         _storage_mappings = d.pop("storageMappings")
         for storage_mappings_item_data in _storage_mappings:
-            storage_mappings_item = StorageCopyMappingModel.from_dict(storage_mappings_item_data)
+            storage_mappings_item = StorageCopyMappingModel.from_dict(
+                storage_mappings_item_data
+            )
 
             storage_mappings.append(storage_mappings_item)
 
@@ -156,7 +166,9 @@ class StorageCopyJobModel:
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = StorageCopyJobNotificationSettingsModel.from_dict(_notifications)
+            notifications = StorageCopyJobNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         _scripts = d.pop("scripts", UNSET)
         scripts: JobScriptsSettingsModel | Unset

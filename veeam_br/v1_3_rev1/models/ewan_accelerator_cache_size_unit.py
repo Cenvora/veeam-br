@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EWANAcceleratorCacheSizeUnit(str, Enum):
+class EWANAcceleratorCacheSizeUnit(StrEnum):
     B = "B"
     GB = "GB"
     KB = "KB"

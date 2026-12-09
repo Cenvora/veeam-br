@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOracleRmanCompressionMode(str, Enum):
+class EOracleRmanCompressionMode(StrEnum):
     RMAN = "Rman"
     VEEAM = "Veeam"
 

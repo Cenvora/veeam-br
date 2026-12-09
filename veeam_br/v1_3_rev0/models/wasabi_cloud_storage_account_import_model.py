@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.cloud_credentials_import_model import CloudCredentialsImportModel
-    from ..models.object_storage_connection_import_spec import ObjectStorageConnectionImportSpec
+    from ..models.object_storage_connection_import_spec import (
+        ObjectStorageConnectionImportSpec,
+    )
 
 
 T = TypeVar("T", bound="WasabiCloudStorageAccountImportModel")
@@ -49,16 +51,20 @@ class WasabiCloudStorageAccountImportModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_credentials_import_model import CloudCredentialsImportModel
-        from ..models.object_storage_connection_import_spec import ObjectStorageConnectionImportSpec
+        from ..models.object_storage_connection_import_spec import (
+            ObjectStorageConnectionImportSpec,
+        )
 
         d = dict(src_dict)
         region_id = d.pop("regionId")
 
         credentials = CloudCredentialsImportModel.from_dict(d.pop("credentials"))
 
-        connection_settings = ObjectStorageConnectionImportSpec.from_dict(d.pop("connectionSettings"))
+        connection_settings = ObjectStorageConnectionImportSpec.from_dict(
+            d.pop("connectionSettings")
+        )
 
         wasabi_cloud_storage_account_import_model = cls(
             region_id=region_id,

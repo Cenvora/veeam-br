@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.azure_resource_group_browser_model import AzureResourceGroupBrowserModel
-    from ..models.azure_storage_account_browser_model import AzureStorageAccountBrowserModel
+    from ..models.azure_resource_group_browser_model import (
+        AzureResourceGroupBrowserModel,
+    )
+    from ..models.azure_storage_account_browser_model import (
+        AzureStorageAccountBrowserModel,
+    )
 
 
 T = TypeVar("T", bound="AzureLocationBrowserModel")
@@ -56,9 +60,13 @@ class AzureLocationBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_resource_group_browser_model import AzureResourceGroupBrowserModel
-        from ..models.azure_storage_account_browser_model import AzureStorageAccountBrowserModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_resource_group_browser_model import (
+            AzureResourceGroupBrowserModel,
+        )
+        from ..models.azure_storage_account_browser_model import (
+            AzureStorageAccountBrowserModel,
+        )
 
         d = dict(src_dict)
         location = d.pop("location")
@@ -66,14 +74,18 @@ class AzureLocationBrowserModel:
         storage_accounts = []
         _storage_accounts = d.pop("storageAccounts")
         for storage_accounts_item_data in _storage_accounts:
-            storage_accounts_item = AzureStorageAccountBrowserModel.from_dict(storage_accounts_item_data)
+            storage_accounts_item = AzureStorageAccountBrowserModel.from_dict(
+                storage_accounts_item_data
+            )
 
             storage_accounts.append(storage_accounts_item)
 
         resource_groups = []
         _resource_groups = d.pop("resourceGroups")
         for resource_groups_item_data in _resource_groups:
-            resource_groups_item = AzureResourceGroupBrowserModel.from_dict(resource_groups_item_data)
+            resource_groups_item = AzureResourceGroupBrowserModel.from_dict(
+                resource_groups_item_data
+            )
 
             resource_groups.append(resource_groups_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobAgentType(str, Enum):
+class EJobAgentType(StrEnum):
     FAILOVERCLUSTER = "FailoverCluster"
     SERVER = "Server"
     WORKSTATION = "Workstation"

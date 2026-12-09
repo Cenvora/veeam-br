@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> AzureInstantVMRecoveryMount | Error | None:
     if response.status_code == 201:
         response_201 = AzureInstantVMRecoveryMount.from_dict(response.json())
@@ -72,7 +72,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[AzureInstantVMRecoveryMount | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -88,11 +88,11 @@ def sync_detailed(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[AzureInstantVMRecoveryMount | Error]:
-    r"""Start Instant Recovery to Microsoft Azure
+    """Start Instant Recovery to Microsoft Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` endpoint starts Instant
     Recovery of a Linux or Microsoft Windows machine to Microsoft Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
+    class="note"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
     supported in this version. Before you run this request, you must deploy a helper appliance template
     in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
     <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
@@ -114,7 +114,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AzureInstantVMRecoveryMount | Error]
@@ -138,11 +138,11 @@ def sync(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev3",
 ) -> AzureInstantVMRecoveryMount | Error | None:
-    r"""Start Instant Recovery to Microsoft Azure
+    """Start Instant Recovery to Microsoft Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` endpoint starts Instant
     Recovery of a Linux or Microsoft Windows machine to Microsoft Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
+    class="note"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
     supported in this version. Before you run this request, you must deploy a helper appliance template
     in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
     <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
@@ -164,7 +164,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AzureInstantVMRecoveryMount | Error
@@ -183,11 +183,11 @@ async def asyncio_detailed(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[AzureInstantVMRecoveryMount | Error]:
-    r"""Start Instant Recovery to Microsoft Azure
+    """Start Instant Recovery to Microsoft Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` endpoint starts Instant
     Recovery of a Linux or Microsoft Windows machine to Microsoft Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
+    class="note"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
     supported in this version. Before you run this request, you must deploy a helper appliance template
     in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
     <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
@@ -209,7 +209,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AzureInstantVMRecoveryMount | Error]
@@ -231,11 +231,11 @@ async def asyncio(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev3",
 ) -> AzureInstantVMRecoveryMount | Error | None:
-    r"""Start Instant Recovery to Microsoft Azure
+    """Start Instant Recovery to Microsoft Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` endpoint starts Instant
     Recovery of a Linux or Microsoft Windows machine to Microsoft Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
+    class="note"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
     supported in this version. Before you run this request, you must deploy a helper appliance template
     in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
     <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
@@ -257,7 +257,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AzureInstantVMRecoveryMount | Error

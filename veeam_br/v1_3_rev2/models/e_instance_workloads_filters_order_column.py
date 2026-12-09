@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstanceWorkloadsFiltersOrderColumn(str, Enum):
+class EInstanceWorkloadsFiltersOrderColumn(StrEnum):
     HOSTNAME = "HostName"
     INSTANCEID = "InstanceId"
     NAME = "Name"

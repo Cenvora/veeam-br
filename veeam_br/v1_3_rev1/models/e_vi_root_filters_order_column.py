@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EViRootFiltersOrderColumn(str, Enum):
+class EViRootFiltersOrderColumn(StrEnum):
     NAME = "Name"
     TYPE = "Type"
 

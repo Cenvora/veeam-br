@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -53,7 +53,7 @@ class RestoreOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.restore_option_model import RestoreOptionModel
 
         d = dict(src_dict)
@@ -64,7 +64,9 @@ class RestoreOptionsModel:
         if _restore_options is not UNSET:
             restore_options = []
             for restore_options_item_data in _restore_options:
-                restore_options_item = RestoreOptionModel.from_dict(restore_options_item_data)
+                restore_options_item = RestoreOptionModel.from_dict(
+                    restore_options_item_data
+                )
 
                 restore_options.append(restore_options_item)
 

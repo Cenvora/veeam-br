@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EObjectRestorePointOperation(str, Enum):
+class EObjectRestorePointOperation(StrEnum):
     CHANGEREPLICAFAILBACKSWITCHOVERTIME = "ChangeReplicaFailbackSwitchoverTime"
     STARTENTIREVMRESTORE = "StartEntireVmRestore"
     STARTENTIREVMRESTORECLOUDDIRECTOR = "StartEntireVmRestoreCloudDirector"
@@ -11,9 +11,13 @@ class EObjectRestorePointOperation(str, Enum):
     STARTVIVMSNAPSHOTREPLICACOMMITFAILBACK = "StartViVMSnapshotReplicaCommitFailback"
     STARTVIVMSNAPSHOTREPLICAFAILBACK = "StartViVMSnapshotReplicaFailback"
     STARTVIVMSNAPSHOTREPLICAFAILOVER = "StartViVMSnapshotReplicaFailover"
-    STARTVIVMSNAPSHOTREPLICAPERMANENTFAILOVER = "StartViVMSnapshotReplicaPermanentFailover"
+    STARTVIVMSNAPSHOTREPLICAPERMANENTFAILOVER = (
+        "StartViVMSnapshotReplicaPermanentFailover"
+    )
     STARTVIVMSNAPSHOTREPLICAPLANNEDFAILOVER = "StartViVMSnapshotReplicaPlannedFailover"
-    STARTVIVMSNAPSHOTREPLICASWITCHTOPRODUCTIONFAILBACK = "StartViVMSnapshotReplicaSwitchToProductionFailback"
+    STARTVIVMSNAPSHOTREPLICASWITCHTOPRODUCTIONFAILBACK = (
+        "StartViVMSnapshotReplicaSwitchToProductionFailback"
+    )
     STARTVIVMSNAPSHOTREPLICAUNDOFAILBACK = "StartViVMSnapshotReplicaUndoFailback"
     STARTVIVMSNAPSHOTREPLICAUNDOFAILOVER = "StartViVMSnapshotReplicaUndoFailover"
 

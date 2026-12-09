@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
-    from ..models.vi_vm_quick_migration_datastore_spec import ViVMQuickMigrationDatastoreSpec
+    from ..models.vi_vm_quick_migration_datastore_spec import (
+        ViVMQuickMigrationDatastoreSpec,
+    )
 
 
 T = TypeVar("T", bound="ViVMQuickMigrationDatastoresSpec")
@@ -69,9 +71,11 @@ class ViVMQuickMigrationDatastoresSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
-        from ..models.vi_vm_quick_migration_datastore_spec import ViVMQuickMigrationDatastoreSpec
+        from ..models.vi_vm_quick_migration_datastore_spec import (
+            ViVMQuickMigrationDatastoreSpec,
+        )
 
         d = dict(src_dict)
         _default_datastore = d.pop("defaultDatastore", UNSET)
@@ -86,14 +90,18 @@ class ViVMQuickMigrationDatastoresSpec:
         if isinstance(_configuration_file_datastore, Unset):
             configuration_file_datastore = UNSET
         else:
-            configuration_file_datastore = InventoryObjectModel.from_dict(_configuration_file_datastore)
+            configuration_file_datastore = InventoryObjectModel.from_dict(
+                _configuration_file_datastore
+            )
 
         _disk_mappings = d.pop("diskMappings", UNSET)
         disk_mappings: list[ViVMQuickMigrationDatastoreSpec] | Unset = UNSET
         if _disk_mappings is not UNSET:
             disk_mappings = []
             for disk_mappings_item_data in _disk_mappings:
-                disk_mappings_item = ViVMQuickMigrationDatastoreSpec.from_dict(disk_mappings_item_data)
+                disk_mappings_item = ViVMQuickMigrationDatastoreSpec.from_dict(
+                    disk_mappings_item_data
+                )
 
                 disk_mappings.append(disk_mappings_item)
 

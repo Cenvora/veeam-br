@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EImmediateScheduleModel(str, Enum):
+class EImmediateScheduleModel(StrEnum):
     BACKUPWINDOW = "BackupWindow"
     CONTINUOUS = "Continuous"
 

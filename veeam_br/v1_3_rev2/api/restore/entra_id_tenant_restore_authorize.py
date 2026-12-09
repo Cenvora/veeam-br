@@ -1,12 +1,16 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.entra_id_tenant_restore_authorize_model import EntraIdTenantRestoreAuthorizeModel
-from ...models.entra_id_tenant_restore_authorize_spec import EntraIdTenantRestoreAuthorizeSpec
+from ...models.entra_id_tenant_restore_authorize_model import (
+    EntraIdTenantRestoreAuthorizeModel,
+)
+from ...models.entra_id_tenant_restore_authorize_spec import (
+    EntraIdTenantRestoreAuthorizeSpec,
+)
 from ...models.error import Error
 from ...types import Response
 
@@ -33,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> EntraIdTenantRestoreAuthorizeModel | Error | None:
     if response.status_code == 200:
         response_200 = EntraIdTenantRestoreAuthorizeModel.from_dict(response.json())
@@ -67,7 +71,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[EntraIdTenantRestoreAuthorizeModel | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,12 +87,12 @@ def sync_detailed(
     body: EntraIdTenantRestoreAuthorizeSpec,
     x_api_version: str = "1.3-rev2",
 ) -> Response[EntraIdTenantRestoreAuthorizeModel | Error]:
-    r"""Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
+    """Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
 
      The HTTP POST request to the `/api/v1/restore/entraId/tenant/authCode/authorize` endpoint performs
     code exchange part of authorization code flow for delegated restore of Microsoft Entra ID
     items.<p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
-    roles that have restore permissions.</p>\"
+    roles that have restore permissions.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -96,7 +100,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EntraIdTenantRestoreAuthorizeModel | Error]
@@ -120,12 +124,12 @@ def sync(
     body: EntraIdTenantRestoreAuthorizeSpec,
     x_api_version: str = "1.3-rev2",
 ) -> EntraIdTenantRestoreAuthorizeModel | Error | None:
-    r"""Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
+    """Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
 
      The HTTP POST request to the `/api/v1/restore/entraId/tenant/authCode/authorize` endpoint performs
     code exchange part of authorization code flow for delegated restore of Microsoft Entra ID
     items.<p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
-    roles that have restore permissions.</p>\"
+    roles that have restore permissions.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -133,7 +137,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EntraIdTenantRestoreAuthorizeModel | Error
@@ -152,12 +156,12 @@ async def asyncio_detailed(
     body: EntraIdTenantRestoreAuthorizeSpec,
     x_api_version: str = "1.3-rev2",
 ) -> Response[EntraIdTenantRestoreAuthorizeModel | Error]:
-    r"""Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
+    """Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
 
      The HTTP POST request to the `/api/v1/restore/entraId/tenant/authCode/authorize` endpoint performs
     code exchange part of authorization code flow for delegated restore of Microsoft Entra ID
     items.<p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
-    roles that have restore permissions.</p>\"
+    roles that have restore permissions.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -165,7 +169,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EntraIdTenantRestoreAuthorizeModel | Error]
@@ -187,12 +191,12 @@ async def asyncio(
     body: EntraIdTenantRestoreAuthorizeSpec,
     x_api_version: str = "1.3-rev2",
 ) -> EntraIdTenantRestoreAuthorizeModel | Error | None:
-    r"""Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
+    """Perform Authorization Code Exchange for Delegated Restore of Microsoft Entra ID Items
 
      The HTTP POST request to the `/api/v1/restore/entraId/tenant/authCode/authorize` endpoint performs
     code exchange part of authorization code flow for delegated restore of Microsoft Entra ID
     items.<p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
-    roles that have restore permissions.</p>\"
+    roles that have restore permissions.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev2'.
@@ -200,7 +204,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EntraIdTenantRestoreAuthorizeModel | Error

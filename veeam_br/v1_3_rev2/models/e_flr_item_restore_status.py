@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrItemRestoreStatus(str, Enum):
+class EFlrItemRestoreStatus(StrEnum):
     CANCELLED = "Cancelled"
     FAILED = "Failed"
     INPROGRESS = "InProgress"

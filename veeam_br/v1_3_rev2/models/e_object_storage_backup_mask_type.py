@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EObjectStorageBackupMaskType(str, Enum):
+class EObjectStorageBackupMaskType(StrEnum):
     FULLPATH = "FullPath"
     LEGACY = "Legacy"
     RELATIVEPATH = "RelativePath"

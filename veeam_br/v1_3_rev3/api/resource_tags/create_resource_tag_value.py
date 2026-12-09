@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -41,7 +41,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | ResourceTagValueModel | None:
     if response.status_code == 200:
         response_200 = ResourceTagValueModel.from_dict(response.json())
@@ -80,7 +80,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | ResourceTagValueModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -97,13 +97,13 @@ def sync_detailed(
     create_tag_definition: bool | Unset = False,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ResourceTagValueModel]:
-    r"""Create Tag Value
+    """Create Tag Value
 
      The HTTP POST request to the `/api/v1/resourceTags/values` endpoint creates a tag value. Specify the
     tag definition with the `key` or `resourceTagDefinitionId` property. By default, the tag definition
     must already exist. To create the definition with default settings if the key is new, set the
     `createTagDefinition` parameter to `true`. If the value already exists, the request returns the
-    existing value.<div class=\"note\"><strong>NOTE</strong><br>In this version, you can create values
+    existing value.<div class="note"><strong>NOTE</strong><br>In this version, you can create values
     only for system tags and the predefined Location tag. You can create values of system tags only on a
     backup server managed by Veeam Service Provider Console.</div><p>**Available to**&#58; Backup
     Administrator.</p>
@@ -116,7 +116,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResourceTagValueModel]
@@ -142,13 +142,13 @@ def sync(
     create_tag_definition: bool | Unset = False,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ResourceTagValueModel | None:
-    r"""Create Tag Value
+    """Create Tag Value
 
      The HTTP POST request to the `/api/v1/resourceTags/values` endpoint creates a tag value. Specify the
     tag definition with the `key` or `resourceTagDefinitionId` property. By default, the tag definition
     must already exist. To create the definition with default settings if the key is new, set the
     `createTagDefinition` parameter to `true`. If the value already exists, the request returns the
-    existing value.<div class=\"note\"><strong>NOTE</strong><br>In this version, you can create values
+    existing value.<div class="note"><strong>NOTE</strong><br>In this version, you can create values
     only for system tags and the predefined Location tag. You can create values of system tags only on a
     backup server managed by Veeam Service Provider Console.</div><p>**Available to**&#58; Backup
     Administrator.</p>
@@ -161,7 +161,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResourceTagValueModel
@@ -182,13 +182,13 @@ async def asyncio_detailed(
     create_tag_definition: bool | Unset = False,
     x_api_version: str = "1.3-rev3",
 ) -> Response[Error | ResourceTagValueModel]:
-    r"""Create Tag Value
+    """Create Tag Value
 
      The HTTP POST request to the `/api/v1/resourceTags/values` endpoint creates a tag value. Specify the
     tag definition with the `key` or `resourceTagDefinitionId` property. By default, the tag definition
     must already exist. To create the definition with default settings if the key is new, set the
     `createTagDefinition` parameter to `true`. If the value already exists, the request returns the
-    existing value.<div class=\"note\"><strong>NOTE</strong><br>In this version, you can create values
+    existing value.<div class="note"><strong>NOTE</strong><br>In this version, you can create values
     only for system tags and the predefined Location tag. You can create values of system tags only on a
     backup server managed by Veeam Service Provider Console.</div><p>**Available to**&#58; Backup
     Administrator.</p>
@@ -201,7 +201,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResourceTagValueModel]
@@ -225,13 +225,13 @@ async def asyncio(
     create_tag_definition: bool | Unset = False,
     x_api_version: str = "1.3-rev3",
 ) -> Error | ResourceTagValueModel | None:
-    r"""Create Tag Value
+    """Create Tag Value
 
      The HTTP POST request to the `/api/v1/resourceTags/values` endpoint creates a tag value. Specify the
     tag definition with the `key` or `resourceTagDefinitionId` property. By default, the tag definition
     must already exist. To create the definition with default settings if the key is new, set the
     `createTagDefinition` parameter to `true`. If the value already exists, the request returns the
-    existing value.<div class=\"note\"><strong>NOTE</strong><br>In this version, you can create values
+    existing value.<div class="note"><strong>NOTE</strong><br>In this version, you can create values
     only for system tags and the predefined Location tag. You can create values of system tags only on a
     backup server managed by Veeam Service Provider Console.</div><p>**Available to**&#58; Backup
     Administrator.</p>
@@ -244,7 +244,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResourceTagValueModel

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_inventory_scope_workload_type import EInventoryScopeWorkloadType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.unstructured_data_backup_scope_item_model import UnstructuredDataBackupScopeItemModel
+    from ..models.unstructured_data_backup_scope_item_model import (
+        UnstructuredDataBackupScopeItemModel,
+    )
 
 
 T = TypeVar("T", bound="ObjectStorageBackupScopeModel")
@@ -52,19 +54,25 @@ class ObjectStorageBackupScopeModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.unstructured_data_backup_scope_item_model import UnstructuredDataBackupScopeItemModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.unstructured_data_backup_scope_item_model import (
+            UnstructuredDataBackupScopeItemModel,
+        )
 
         d = dict(src_dict)
         type_ = EInventoryScopeWorkloadType(d.pop("type"))
 
         _object_storage_server = d.pop("objectStorageServer", UNSET)
-        object_storage_server: list[UnstructuredDataBackupScopeItemModel] | Unset = UNSET
+        object_storage_server: list[UnstructuredDataBackupScopeItemModel] | Unset = (
+            UNSET
+        )
         if _object_storage_server is not UNSET:
             object_storage_server = []
             for object_storage_server_item_data in _object_storage_server:
-                object_storage_server_item = UnstructuredDataBackupScopeItemModel.from_dict(
-                    object_storage_server_item_data
+                object_storage_server_item = (
+                    UnstructuredDataBackupScopeItemModel.from_dict(
+                        object_storage_server_item_data
+                    )
                 )
 
                 object_storage_server.append(object_storage_server_item)

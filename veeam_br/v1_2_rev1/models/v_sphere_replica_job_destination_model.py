@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
-    from ..models.v_sphere_replica_job_destination_mapping_model import VSphereReplicaJobDestinationMappingModel
+    from ..models.v_sphere_replica_job_destination_mapping_model import (
+        VSphereReplicaJobDestinationMappingModel,
+    )
 
 
 T = TypeVar("T", bound="VSphereReplicaJobDestinationModel")
@@ -71,9 +73,11 @@ class VSphereReplicaJobDestinationModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
-        from ..models.v_sphere_replica_job_destination_mapping_model import VSphereReplicaJobDestinationMappingModel
+        from ..models.v_sphere_replica_job_destination_mapping_model import (
+            VSphereReplicaJobDestinationMappingModel,
+        )
 
         d = dict(src_dict)
         host = InventoryObjectModel.from_dict(d.pop("host"))
@@ -89,7 +93,9 @@ class VSphereReplicaJobDestinationModel:
         if _mapping_rules is not UNSET:
             mapping_rules = []
             for mapping_rules_item_data in _mapping_rules:
-                mapping_rules_item = VSphereReplicaJobDestinationMappingModel.from_dict(mapping_rules_item_data)
+                mapping_rules_item = VSphereReplicaJobDestinationMappingModel.from_dict(
+                    mapping_rules_item_data
+                )
 
                 mapping_rules.append(mapping_rules_item)
 

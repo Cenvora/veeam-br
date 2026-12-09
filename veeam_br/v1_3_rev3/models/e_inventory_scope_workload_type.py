@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInventoryScopeWorkloadType(str, Enum):
+class EInventoryScopeWorkloadType(StrEnum):
     ACTIVEDIRECTORYFORESTS = "ActiveDirectoryForests"
     AZURE = "Azure"
     BACKUPS = "Backups"

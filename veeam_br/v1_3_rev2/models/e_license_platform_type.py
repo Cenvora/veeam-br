@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELicensePlatformType(str, Enum):
+class ELicensePlatformType(StrEnum):
     ABRBACKUP = "AbrBackup"
     AMAZON2NAS = "Amazon2Nas"
     AMAZON2TAPE = "Amazon2Tape"

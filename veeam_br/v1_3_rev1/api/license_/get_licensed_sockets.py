@@ -2,12 +2,14 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.e_socket_license_object_type import ESocketLicenseObjectType
-from ...models.e_socket_workloads_filters_order_column import ESocketWorkloadsFiltersOrderColumn
+from ...models.e_socket_workloads_filters_order_column import (
+    ESocketWorkloadsFiltersOrderColumn,
+)
 from ...models.error import Error
 from ...models.socket_license_workload_result import SocketLicenseWorkloadResult
 from ...types import UNSET, Response, Unset
@@ -76,7 +78,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | SocketLicenseWorkloadResult | None:
     if response.status_code == 200:
         response_200 = SocketLicenseWorkloadResult.from_dict(response.json())
@@ -110,7 +112,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | SocketLicenseWorkloadResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -157,7 +159,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SocketLicenseWorkloadResult]
@@ -221,7 +223,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SocketLicenseWorkloadResult
@@ -280,7 +282,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SocketLicenseWorkloadResult]
@@ -342,7 +344,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SocketLicenseWorkloadResult

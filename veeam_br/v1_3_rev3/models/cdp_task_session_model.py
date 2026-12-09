@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_object_type import EObjectType
 from ..models.e_session_state import ESessionState
@@ -122,7 +121,7 @@ class CdpTaskSessionModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.session_result_model import SessionResultModel
 
         d = dict(src_dict)
@@ -134,7 +133,7 @@ class CdpTaskSessionModel:
 
         session_type = ESessionType(d.pop("sessionType"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         name = d.pop("name")
 
@@ -147,7 +146,7 @@ class CdpTaskSessionModel:
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         _parent_task_session_id = d.pop("parentTaskSessionId", UNSET)
         parent_task_session_id: UUID | Unset

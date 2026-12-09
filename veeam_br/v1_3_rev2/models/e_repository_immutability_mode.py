@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryImmutabilityMode(str, Enum):
+class ERepositoryImmutabilityMode(StrEnum):
     REPOSITORYSETTINGS = "RepositorySettings"
     RETENTIONSETTINGS = "RetentionSettings"
 

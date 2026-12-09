@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESyslogEventSeverity(str, Enum):
+class ESyslogEventSeverity(StrEnum):
     ERROR = "Error"
     INFO = "Info"
     WARNING = "Warning"

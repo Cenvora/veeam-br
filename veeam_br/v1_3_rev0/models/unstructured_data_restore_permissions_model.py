@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,10 +14,10 @@ T = TypeVar("T", bound="UnstructuredDataRestorePermissionsModel")
 
 @_attrs_define
 class UnstructuredDataRestorePermissionsModel:
-    r"""Permissions for restoring unstructured data.
+    """Permissions for restoring unstructured data.
 
     Attributes:
-        owner (str): Name of the account or group in the user name or domain\user name format.
+        owner (str): Name of the account or group in the user name or domain\\user name format.
         permission_type (EAccountPermissionType | Unset): Permission set.
         permission_scope (list[str] | Unset): Array of users.
     """
@@ -53,7 +53,7 @@ class UnstructuredDataRestorePermissionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         owner = d.pop("owner")
 

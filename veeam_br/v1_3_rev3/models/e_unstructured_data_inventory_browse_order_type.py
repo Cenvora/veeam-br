@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataInventoryBrowseOrderType(str, Enum):
+class EUnstructuredDataInventoryBrowseOrderType(StrEnum):
     NAME = "Name"
     TYPE = "Type"
 

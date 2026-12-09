@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.export_logs_scope_type import ExportLogsScopeType
 from ..models.export_logs_type import ExportLogsType
@@ -93,7 +92,7 @@ class ExportSupportLogsSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         export_type = ExportLogsType(d.pop("exportType"))
 
@@ -104,14 +103,14 @@ class ExportSupportLogsSpec:
         if isinstance(_date_from, Unset):
             date_from = UNSET
         else:
-            date_from = isoparse(_date_from)
+            date_from = datetime.datetime.fromisoformat(_date_from)
 
         _date_to = d.pop("dateTo", UNSET)
         date_to: datetime.datetime | Unset
         if isinstance(_date_to, Unset):
             date_to = UNSET
         else:
-            date_to = isoparse(_date_to)
+            date_to = datetime.datetime.fromisoformat(_date_to)
 
         _host_ids = d.pop("hostIds", UNSET)
         host_ids: list[UUID] | Unset = UNSET

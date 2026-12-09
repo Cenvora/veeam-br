@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageSnapshotVmState(str, Enum):
+class EStorageSnapshotVmState(StrEnum):
     APPCONSISTENT = "AppConsistent"
     APPCONSISTENTVEEAMSNAPSHOT = "AppConsistentVeeamSnapshot"
     CRASHCONSISTENT = "CrashConsistent"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -102,7 +102,7 @@ class ISCSIWindowsMountSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.standard_credentials_spec import StandardCredentialsSpec
 
         d = dict(src_dict)
@@ -112,7 +112,9 @@ class ISCSIWindowsMountSpec:
 
         target_server_name = d.pop("targetServerName")
 
-        credentials_storage_type = ECredentialsStorageType(d.pop("credentialsStorageType"))
+        credentials_storage_type = ECredentialsStorageType(
+            d.pop("credentialsStorageType")
+        )
 
         disk_names = cast(list[str], d.pop("diskNames", UNSET))
 
@@ -130,7 +132,9 @@ class ISCSIWindowsMountSpec:
         if isinstance(_single_use_credentials, Unset):
             single_use_credentials = UNSET
         else:
-            single_use_credentials = StandardCredentialsSpec.from_dict(_single_use_credentials)
+            single_use_credentials = StandardCredentialsSpec.from_dict(
+                _single_use_credentials
+            )
 
         _mount_host_id = d.pop("mountHostId", UNSET)
         mount_host_id: UUID | Unset

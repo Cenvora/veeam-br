@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESessionType(str, Enum):
+class ESessionType(StrEnum):
     ADFORESTMONITORING = "AdForestMonitoring"
     ADFORESTRESTORE = "AdForestRestore"
     AGENTBACKUP = "AgentBackup"

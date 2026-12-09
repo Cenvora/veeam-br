@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstantVMRecoveryModeType(str, Enum):
+class EInstantVMRecoveryModeType(StrEnum):
     CUSTOMIZED = "Customized"
     ORIGINALLOCATION = "OriginalLocation"
 

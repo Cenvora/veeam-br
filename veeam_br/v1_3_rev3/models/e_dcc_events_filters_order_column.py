@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDccEventsFiltersOrderColumn(str, Enum):
+class EDccEventsFiltersOrderColumn(StrEnum):
     DCCEVENT = "DccEvent"
     DETAILS = "Details"
     EVENTTIMEUTC = "EventTimeUtc"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantGroupMembershipType(str, Enum):
+class EEntraIdTenantGroupMembershipType(StrEnum):
     ASSIGNED = "Assigned"
     DYNAMIC = "Dynamic"
 

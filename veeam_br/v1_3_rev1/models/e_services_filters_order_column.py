@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EServicesFiltersOrderColumn(str, Enum):
+class EServicesFiltersOrderColumn(StrEnum):
     NAME = "Name"
     PORT = "Port"
 

@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_storage_snapshot_type import EStorageSnapshotType
 from ..models.e_suspicious_activity_severity import ESuspiciousActivitySeverity
@@ -89,7 +88,7 @@ class StorageSnapshotModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -97,7 +96,7 @@ class StorageSnapshotModel:
 
         volume_id = UUID(d.pop("volumeId"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         size_bytes = d.pop("sizeBytes")
 
@@ -110,7 +109,9 @@ class StorageSnapshotModel:
         if isinstance(_immutability_expires_at, Unset):
             immutability_expires_at = UNSET
         else:
-            immutability_expires_at = isoparse(_immutability_expires_at)
+            immutability_expires_at = datetime.datetime.fromisoformat(
+                _immutability_expires_at
+            )
 
         _malware_status = d.pop("malwareStatus", UNSET)
         malware_status: ESuspiciousActivitySeverity | Unset

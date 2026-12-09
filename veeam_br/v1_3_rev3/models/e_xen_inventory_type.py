@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EXenInventoryType(str, Enum):
+class EXenInventoryType(StrEnum):
     POOL = "Pool"
     VIRTUALMACHINE = "VirtualMachine"
     VIRTUALMACHINETAG = "VirtualMachineTag"

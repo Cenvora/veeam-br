@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EManagedServersStatus(str, Enum):
+class EManagedServersStatus(StrEnum):
     AVAILABLE = "Available"
     UNAVAILABLE = "Unavailable"
 

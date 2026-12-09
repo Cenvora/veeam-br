@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPlatformType(str, Enum):
+class EPlatformType(StrEnum):
     APPLICATIONBACKUPREPOSITORY = "ApplicationBackupRepository"
     AWSEC2 = "AWSEC2"
     AZURECOMPUTE = "AzureCompute"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -61,7 +61,7 @@ class FlrBrowseMountModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.flr_browse_properties import FlrBrowseProperties
         from ..models.flr_browse_source_properties import FlrBrowseSourceProperties
 
@@ -70,7 +70,9 @@ class FlrBrowseMountModel:
 
         type_ = EFlrType(d.pop("type"))
 
-        source_properties = FlrBrowseSourceProperties.from_dict(d.pop("sourceProperties"))
+        source_properties = FlrBrowseSourceProperties.from_dict(
+            d.pop("sourceProperties")
+        )
 
         _properties = d.pop("properties", UNSET)
         properties: FlrBrowseProperties | Unset

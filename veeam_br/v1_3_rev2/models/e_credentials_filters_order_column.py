@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECredentialsFiltersOrderColumn(str, Enum):
+class ECredentialsFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     DESCRIPTION = "Description"
     TYPE = "Type"

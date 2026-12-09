@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryAccessType(str, Enum):
+class ERepositoryAccessType(StrEnum):
     ALLOWALL = "AllowAll"
     ALLOWEXPLICIT = "AllowExplicit"
     DENYALL = "DenyAll"

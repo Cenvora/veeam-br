@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureStorageEntraIdAuthenticationType(str, Enum):
+class EAzureStorageEntraIdAuthenticationType(StrEnum):
     CERTIFICATE = "Certificate"
     SECRET = "Secret"
 

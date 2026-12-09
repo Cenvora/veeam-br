@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureComputeNetworkSecurityGroupMode(str, Enum):
+class EAzureComputeNetworkSecurityGroupMode(StrEnum):
     CREATENEW = "CreateNew"
     DONOTASSIGN = "DoNotAssign"
     EXISTING = "Existing"

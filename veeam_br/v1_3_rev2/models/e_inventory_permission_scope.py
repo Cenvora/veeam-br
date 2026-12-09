@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInventoryPermissionScope(str, Enum):
+class EInventoryPermissionScope(StrEnum):
     ANY = "Any"
     BACKUP = "Backup"
     RESTORE = "Restore"

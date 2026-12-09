@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -55,7 +55,7 @@ class ManagedServerScopeModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.managed_server_scope_item_model import ManagedServerScopeItemModel
 
         d = dict(src_dict)
@@ -66,7 +66,9 @@ class ManagedServerScopeModel:
         if _managed_servers is not UNSET:
             managed_servers = []
             for managed_servers_item_data in _managed_servers:
-                managed_servers_item = ManagedServerScopeItemModel.from_dict(managed_servers_item_data)
+                managed_servers_item = ManagedServerScopeItemModel.from_dict(
+                    managed_servers_item_data
+                )
 
                 managed_servers.append(managed_servers_item)
 

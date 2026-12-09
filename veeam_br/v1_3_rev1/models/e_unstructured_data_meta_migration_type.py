@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataMetaMigrationType(str, Enum):
+class EUnstructuredDataMetaMigrationType(StrEnum):
     CHECKEXISTENCE = "CheckExistence"
     COPYMETAFROMCACHE = "CopyMetaFromCache"
     DOWNLOADMETAFROMARCHIVE = "DownloadMetaFromArchive"

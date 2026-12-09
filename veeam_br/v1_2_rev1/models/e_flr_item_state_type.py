@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrItemStateType(str, Enum):
+class EFlrItemStateType(StrEnum):
     CHANGED = "Changed"
     COMPARING = "Comparing"
     DELETED = "Deleted"

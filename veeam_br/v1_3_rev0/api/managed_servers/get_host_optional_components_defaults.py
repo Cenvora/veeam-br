@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -27,7 +27,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | HostOptionalComponents | None:
     if response.status_code == 200:
         response_200 = HostOptionalComponents.from_dict(response.json())
@@ -56,7 +56,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | HostOptionalComponents]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -71,19 +71,19 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_api_version: str = "1.3-rev0",
 ) -> Response[Error | HostOptionalComponents]:
-    r"""Default Set of Optional Managed Server Components
+    """Default Set of Optional Managed Server Components
 
      The HTTP GET request to the
     `/api/v1/backupInfrastructure/managedServers/optionalComponents/defaults` path allows you to get the
     default set of optional managed server components. <p>**Available to**&#58; Veeam Backup
-    Administrator.</p>\"
+    Administrator.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | HostOptionalComponents]
@@ -105,19 +105,19 @@ def sync(
     client: AuthenticatedClient | Client,
     x_api_version: str = "1.3-rev0",
 ) -> Error | HostOptionalComponents | None:
-    r"""Default Set of Optional Managed Server Components
+    """Default Set of Optional Managed Server Components
 
      The HTTP GET request to the
     `/api/v1/backupInfrastructure/managedServers/optionalComponents/defaults` path allows you to get the
     default set of optional managed server components. <p>**Available to**&#58; Veeam Backup
-    Administrator.</p>\"
+    Administrator.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | HostOptionalComponents
@@ -134,19 +134,19 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_api_version: str = "1.3-rev0",
 ) -> Response[Error | HostOptionalComponents]:
-    r"""Default Set of Optional Managed Server Components
+    """Default Set of Optional Managed Server Components
 
      The HTTP GET request to the
     `/api/v1/backupInfrastructure/managedServers/optionalComponents/defaults` path allows you to get the
     default set of optional managed server components. <p>**Available to**&#58; Veeam Backup
-    Administrator.</p>\"
+    Administrator.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | HostOptionalComponents]
@@ -166,19 +166,19 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_api_version: str = "1.3-rev0",
 ) -> Error | HostOptionalComponents | None:
-    r"""Default Set of Optional Managed Server Components
+    """Default Set of Optional Managed Server Components
 
      The HTTP GET request to the
     `/api/v1/backupInfrastructure/managedServers/optionalComponents/defaults` path allows you to get the
     default set of optional managed server components. <p>**Available to**&#58; Veeam Backup
-    Administrator.</p>\"
+    Administrator.</p>"
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | HostOptionalComponents

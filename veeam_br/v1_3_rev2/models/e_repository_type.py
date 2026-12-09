@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryType(str, Enum):
+class ERepositoryType(StrEnum):
     ABRVIRTUAL = "AbrVirtual"
     AMAZONS3 = "AmazonS3"
     AMAZONS3EXTERNAL = "AmazonS3External"

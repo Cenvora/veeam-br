@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActiveDirectoryDcMappingType(str, Enum):
+class EActiveDirectoryDcMappingType(StrEnum):
     AUTO = "Auto"
     MANUAL = "Manual"
     NONE = "None"

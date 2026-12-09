@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstalledLicenseEdition(str, Enum):
+class EInstalledLicenseEdition(StrEnum):
     COMMUNITY = "Community"
     ENTERPRISE = "Enterprise"
     ENTERPRISEPLUS = "EnterprisePlus"

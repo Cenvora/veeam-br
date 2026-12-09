@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_protection_group_type import EProtectionGroupType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.individual_computer_container_model import IndividualComputerContainerModel
+    from ..models.individual_computer_container_model import (
+        IndividualComputerContainerModel,
+    )
     from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
 
@@ -82,8 +84,10 @@ class ManuallyAddedProtectionGroupModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.individual_computer_container_model import IndividualComputerContainerModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.individual_computer_container_model import (
+            IndividualComputerContainerModel,
+        )
         from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
         d = dict(src_dict)
@@ -102,7 +106,9 @@ class ManuallyAddedProtectionGroupModel:
         if _computers is not UNSET:
             computers = []
             for computers_item_data in _computers:
-                computers_item = IndividualComputerContainerModel.from_dict(computers_item_data)
+                computers_item = IndividualComputerContainerModel.from_dict(
+                    computers_item_data
+                )
 
                 computers.append(computers_item)
 

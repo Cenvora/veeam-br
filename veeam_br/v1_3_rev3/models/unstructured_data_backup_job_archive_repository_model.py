@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,7 +13,9 @@ if TYPE_CHECKING:
     from ..models.unstructured_data_archive_retention_policy_settings_model import (
         UnstructuredDataArchiveRetentionPolicySettingsModel,
     )
-    from ..models.unstructured_data_archive_settings_model import UnstructuredDataArchiveSettingsModel
+    from ..models.unstructured_data_archive_settings_model import (
+        UnstructuredDataArchiveSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="UnstructuredDataBackupJobArchiveRepositoryModel")
@@ -39,7 +41,9 @@ class UnstructuredDataBackupJobArchiveRepositoryModel:
     archive_repository_id: UUID | Unset = UNSET
     archive_recent_file_versions: bool | Unset = UNSET
     archive_previous_file_versions: bool | Unset = UNSET
-    archive_retention_policy: UnstructuredDataArchiveRetentionPolicySettingsModel | Unset = UNSET
+    archive_retention_policy: (
+        UnstructuredDataArchiveRetentionPolicySettingsModel | Unset
+    ) = UNSET
     file_archive_settings: UnstructuredDataArchiveSettingsModel | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -77,11 +81,13 @@ class UnstructuredDataBackupJobArchiveRepositoryModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.unstructured_data_archive_retention_policy_settings_model import (
             UnstructuredDataArchiveRetentionPolicySettingsModel,
         )
-        from ..models.unstructured_data_archive_settings_model import UnstructuredDataArchiveSettingsModel
+        from ..models.unstructured_data_archive_settings_model import (
+            UnstructuredDataArchiveSettingsModel,
+        )
 
         d = dict(src_dict)
         _archive_repository_id = d.pop("archiveRepositoryId", UNSET)
@@ -96,12 +102,16 @@ class UnstructuredDataBackupJobArchiveRepositoryModel:
         archive_previous_file_versions = d.pop("archivePreviousFileVersions", UNSET)
 
         _archive_retention_policy = d.pop("archiveRetentionPolicy", UNSET)
-        archive_retention_policy: UnstructuredDataArchiveRetentionPolicySettingsModel | Unset
+        archive_retention_policy: (
+            UnstructuredDataArchiveRetentionPolicySettingsModel | Unset
+        )
         if isinstance(_archive_retention_policy, Unset):
             archive_retention_policy = UNSET
         else:
-            archive_retention_policy = UnstructuredDataArchiveRetentionPolicySettingsModel.from_dict(
-                _archive_retention_policy
+            archive_retention_policy = (
+                UnstructuredDataArchiveRetentionPolicySettingsModel.from_dict(
+                    _archive_retention_policy
+                )
             )
 
         _file_archive_settings = d.pop("fileArchiveSettings", UNSET)
@@ -109,7 +119,9 @@ class UnstructuredDataBackupJobArchiveRepositoryModel:
         if isinstance(_file_archive_settings, Unset):
             file_archive_settings = UNSET
         else:
-            file_archive_settings = UnstructuredDataArchiveSettingsModel.from_dict(_file_archive_settings)
+            file_archive_settings = UnstructuredDataArchiveSettingsModel.from_dict(
+                _file_archive_settings
+            )
 
         unstructured_data_backup_job_archive_repository_model = cls(
             archive_repository_id=archive_repository_id,

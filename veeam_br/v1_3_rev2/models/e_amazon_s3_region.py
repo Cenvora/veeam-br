@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAmazonS3Region(str, Enum):
+class EAmazonS3Region(StrEnum):
     AF_SOUTH_1 = "Af-south-1"
     AP_EAST_1 = "Ap-east-1"
     AP_NORTHEAST_1 = "Ap-northeast-1"

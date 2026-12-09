@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -93,10 +93,14 @@ class BackupJobSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_job_guest_processing_model import BackupJobGuestProcessingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_job_guest_processing_model import (
+            BackupJobGuestProcessingModel,
+        )
         from ..models.backup_job_storage_model import BackupJobStorageModel
-        from ..models.backup_job_virtual_machines_spec import BackupJobVirtualMachinesSpec
+        from ..models.backup_job_virtual_machines_spec import (
+            BackupJobVirtualMachinesSpec,
+        )
         from ..models.backup_schedule_model import BackupScheduleModel
 
         d = dict(src_dict)
@@ -127,7 +131,9 @@ class BackupJobSpec:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = BackupJobGuestProcessingModel.from_dict(_guest_processing)
+            guest_processing = BackupJobGuestProcessingModel.from_dict(
+                _guest_processing
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupScheduleModel | Unset

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -99,8 +99,10 @@ class BackupSQLSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_log_shipping_servers_model import BackupLogShippingServersModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_log_shipping_servers_model import (
+            BackupLogShippingServersModel,
+        )
 
         d = dict(src_dict)
         logs_processing = ESQLLogsProcessing(d.pop("logsProcessing"))
@@ -121,7 +123,9 @@ class BackupSQLSettingsModel:
         if isinstance(_log_shipping_servers, Unset):
             log_shipping_servers = UNSET
         else:
-            log_shipping_servers = BackupLogShippingServersModel.from_dict(_log_shipping_servers)
+            log_shipping_servers = BackupLogShippingServersModel.from_dict(
+                _log_shipping_servers
+            )
 
         use_guest_credentials = d.pop("useGuestCredentials", UNSET)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agent_backup_monitoring_settings_model import AgentBackupMonitoringSettingsModel
-    from ..models.email_notification_settings_model import EmailNotificationSettingsModel
+    from ..models.agent_backup_monitoring_settings_model import (
+        AgentBackupMonitoringSettingsModel,
+    )
+    from ..models.email_notification_settings_model import (
+        EmailNotificationSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="AgentNotificationSettingsModel")
@@ -56,9 +60,13 @@ class AgentNotificationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_monitoring_settings_model import AgentBackupMonitoringSettingsModel
-        from ..models.email_notification_settings_model import EmailNotificationSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_monitoring_settings_model import (
+            AgentBackupMonitoringSettingsModel,
+        )
+        from ..models.email_notification_settings_model import (
+            EmailNotificationSettingsModel,
+        )
 
         d = dict(src_dict)
         send_snmp_notifications = d.pop("sendSNMPNotifications", UNSET)
@@ -68,14 +76,18 @@ class AgentNotificationSettingsModel:
         if isinstance(_email_notifications, Unset):
             email_notifications = UNSET
         else:
-            email_notifications = EmailNotificationSettingsModel.from_dict(_email_notifications)
+            email_notifications = EmailNotificationSettingsModel.from_dict(
+                _email_notifications
+            )
 
         _backup_monitoring = d.pop("backupMonitoring", UNSET)
         backup_monitoring: AgentBackupMonitoringSettingsModel | Unset
         if isinstance(_backup_monitoring, Unset):
             backup_monitoring = UNSET
         else:
-            backup_monitoring = AgentBackupMonitoringSettingsModel.from_dict(_backup_monitoring)
+            backup_monitoring = AgentBackupMonitoringSettingsModel.from_dict(
+                _backup_monitoring
+            )
 
         agent_notification_settings_model = cls(
             send_snmp_notifications=send_snmp_notifications,

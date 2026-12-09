@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -68,7 +67,7 @@ class EntraIdTenantRestoreDeviceCodeModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         user_code = d.pop("userCode")
 
@@ -85,7 +84,7 @@ class EntraIdTenantRestoreDeviceCodeModel:
         if isinstance(_expires_on, Unset):
             expires_on = UNSET
         else:
-            expires_on = isoparse(_expires_on)
+            expires_on = datetime.datetime.fromisoformat(_expires_on)
 
         entra_id_tenant_restore_device_code_model = cls(
             user_code=user_code,

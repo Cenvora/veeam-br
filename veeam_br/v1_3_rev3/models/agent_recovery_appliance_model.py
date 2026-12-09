@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_platform_type import EPlatformType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agents_recovery_appliance_operation_info import AgentsRecoveryApplianceOperationInfo
+    from ..models.agents_recovery_appliance_operation_info import (
+        AgentsRecoveryApplianceOperationInfo,
+    )
 
 
 T = TypeVar("T", bound="AgentRecoveryApplianceModel")
@@ -147,8 +148,10 @@ class AgentRecoveryApplianceModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agents_recovery_appliance_operation_info import AgentsRecoveryApplianceOperationInfo
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agents_recovery_appliance_operation_info import (
+            AgentsRecoveryApplianceOperationInfo,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -163,7 +166,7 @@ class AgentRecoveryApplianceModel:
 
         port = d.pop("port")
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         is_verified = d.pop("isVerified")
 
@@ -175,7 +178,7 @@ class AgentRecoveryApplianceModel:
 
         used_personal_certificate = d.pop("usedPersonalCertificate")
 
-        last_contact_time = isoparse(d.pop("lastContactTime"))
+        last_contact_time = datetime.datetime.fromisoformat(d.pop("lastContactTime"))
 
         platform_id = UUID(d.pop("platformId"))
 
@@ -184,7 +187,9 @@ class AgentRecoveryApplianceModel:
         operations = []
         _operations = d.pop("operations")
         for operations_item_data in _operations:
-            operations_item = AgentsRecoveryApplianceOperationInfo.from_dict(operations_item_data)
+            operations_item = AgentsRecoveryApplianceOperationInfo.from_dict(
+                operations_item_data
+            )
 
             operations.append(operations_item)
 

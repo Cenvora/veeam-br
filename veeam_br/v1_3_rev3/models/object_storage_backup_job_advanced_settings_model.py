@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,10 +9,18 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-    from ..models.backup_item_versions_settings_model import BackupItemVersionsSettingsModel
-    from ..models.file_backup_notification_settings_model import FileBackupNotificationSettingsModel
-    from ..models.file_backup_storage_settings_model import FileBackupStorageSettingsModel
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
+    from ..models.backup_item_versions_settings_model import (
+        BackupItemVersionsSettingsModel,
+    )
+    from ..models.file_backup_notification_settings_model import (
+        FileBackupNotificationSettingsModel,
+    )
+    from ..models.file_backup_storage_settings_model import (
+        FileBackupStorageSettingsModel,
+    )
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
 
 
@@ -78,11 +86,19 @@ class ObjectStorageBackupJobAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-        from ..models.backup_item_versions_settings_model import BackupItemVersionsSettingsModel
-        from ..models.file_backup_notification_settings_model import FileBackupNotificationSettingsModel
-        from ..models.file_backup_storage_settings_model import FileBackupStorageSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
+        from ..models.backup_item_versions_settings_model import (
+            BackupItemVersionsSettingsModel,
+        )
+        from ..models.file_backup_notification_settings_model import (
+            FileBackupNotificationSettingsModel,
+        )
+        from ..models.file_backup_storage_settings_model import (
+            FileBackupStorageSettingsModel,
+        )
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
 
         d = dict(src_dict)
@@ -91,7 +107,9 @@ class ObjectStorageBackupJobAdvancedSettingsModel:
         if isinstance(_object_versions, Unset):
             object_versions = UNSET
         else:
-            object_versions = BackupItemVersionsSettingsModel.from_dict(_object_versions)
+            object_versions = BackupItemVersionsSettingsModel.from_dict(
+                _object_versions
+            )
 
         _storage_data = d.pop("storageData", UNSET)
         storage_data: FileBackupStorageSettingsModel | Unset
@@ -119,7 +137,9 @@ class ObjectStorageBackupJobAdvancedSettingsModel:
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = FileBackupNotificationSettingsModel.from_dict(_notifications)
+            notifications = FileBackupNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         object_storage_backup_job_advanced_settings_model = cls(
             object_versions=object_versions,

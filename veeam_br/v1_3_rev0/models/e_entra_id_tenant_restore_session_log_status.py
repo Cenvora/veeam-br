@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantRestoreSessionLogStatus(str, Enum):
+class EEntraIdTenantRestoreSessionLogStatus(StrEnum):
     FAILED = "Failed"
     RUNNING = "Running"
     SUCCESS = "Success"

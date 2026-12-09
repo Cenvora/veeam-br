@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAclObjectKind(str, Enum):
+class EAclObjectKind(StrEnum):
     BACKUP = "backup"
     BACKUPJOB = "backupJob"
 

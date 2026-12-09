@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EResourceTagSource(str, Enum):
+class EResourceTagSource(StrEnum):
     DIRECT = "Direct"
     INHERITFROMPARENT = "InheritFromParent"
     PROPAGATEDFROMJOB = "PropagatedFromJob"
