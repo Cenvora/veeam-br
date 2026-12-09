@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EScaleOutRepositoryFiltersOrderColumn(str, Enum):
+class EScaleOutRepositoryFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     ENCRYPTIONSTATE = "EncryptionState"
     HOST = "Host"

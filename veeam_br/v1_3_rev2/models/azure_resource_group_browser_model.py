@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_network_security_group_browser_model import AzureNetworkSecurityGroupBrowserModel
-    from ..models.azure_virtual_network_browser_model import AzureVirtualNetworkBrowserModel
+    from ..models.azure_network_security_group_browser_model import (
+        AzureNetworkSecurityGroupBrowserModel,
+    )
+    from ..models.azure_virtual_network_browser_model import (
+        AzureVirtualNetworkBrowserModel,
+    )
 
 
 T = TypeVar("T", bound="AzureResourceGroupBrowserModel")
@@ -45,7 +49,9 @@ class AzureResourceGroupBrowserModel:
         if not isinstance(self.network_security_groups, Unset):
             network_security_groups = []
             for network_security_groups_item_data in self.network_security_groups:
-                network_security_groups_item = network_security_groups_item_data.to_dict()
+                network_security_groups_item = (
+                    network_security_groups_item_data.to_dict()
+                )
                 network_security_groups.append(network_security_groups_item)
 
         field_dict: dict[str, Any] = {}
@@ -62,9 +68,13 @@ class AzureResourceGroupBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_network_security_group_browser_model import AzureNetworkSecurityGroupBrowserModel
-        from ..models.azure_virtual_network_browser_model import AzureVirtualNetworkBrowserModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_network_security_group_browser_model import (
+            AzureNetworkSecurityGroupBrowserModel,
+        )
+        from ..models.azure_virtual_network_browser_model import (
+            AzureVirtualNetworkBrowserModel,
+        )
 
         d = dict(src_dict)
         resource_group = d.pop("resourceGroup")
@@ -72,17 +82,23 @@ class AzureResourceGroupBrowserModel:
         virtual_networks = []
         _virtual_networks = d.pop("virtualNetworks")
         for virtual_networks_item_data in _virtual_networks:
-            virtual_networks_item = AzureVirtualNetworkBrowserModel.from_dict(virtual_networks_item_data)
+            virtual_networks_item = AzureVirtualNetworkBrowserModel.from_dict(
+                virtual_networks_item_data
+            )
 
             virtual_networks.append(virtual_networks_item)
 
         _network_security_groups = d.pop("networkSecurityGroups", UNSET)
-        network_security_groups: list[AzureNetworkSecurityGroupBrowserModel] | Unset = UNSET
+        network_security_groups: list[AzureNetworkSecurityGroupBrowserModel] | Unset = (
+            UNSET
+        )
         if _network_security_groups is not UNSET:
             network_security_groups = []
             for network_security_groups_item_data in _network_security_groups:
-                network_security_groups_item = AzureNetworkSecurityGroupBrowserModel.from_dict(
-                    network_security_groups_item_data
+                network_security_groups_item = (
+                    AzureNetworkSecurityGroupBrowserModel.from_dict(
+                        network_security_groups_item_data
+                    )
                 )
 
                 network_security_groups.append(network_security_groups_item)

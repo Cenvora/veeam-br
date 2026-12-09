@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -124,7 +124,7 @@ class FUSELinuxMountSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_credentials_spec import LinuxCredentialsSpec
         from ..models.linux_host_ssh_settings_model import LinuxHostSSHSettingsModel
 
@@ -135,7 +135,9 @@ class FUSELinuxMountSpec:
 
         target_server_name = d.pop("targetServerName")
 
-        credentials_storage_type = ECredentialsStorageType(d.pop("credentialsStorageType"))
+        credentials_storage_type = ECredentialsStorageType(
+            d.pop("credentialsStorageType")
+        )
 
         disk_names = cast(list[str], d.pop("diskNames", UNSET))
 
@@ -153,7 +155,9 @@ class FUSELinuxMountSpec:
         if isinstance(_single_use_ssh_credentials, Unset):
             single_use_ssh_credentials = UNSET
         else:
-            single_use_ssh_credentials = LinuxCredentialsSpec.from_dict(_single_use_ssh_credentials)
+            single_use_ssh_credentials = LinuxCredentialsSpec.from_dict(
+                _single_use_ssh_credentials
+            )
 
         _ssh_settings = d.pop("sshSettings", UNSET)
         ssh_settings: LinuxHostSSHSettingsModel | Unset

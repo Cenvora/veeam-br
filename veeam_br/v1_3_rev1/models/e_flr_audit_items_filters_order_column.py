@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrAuditItemsFiltersOrderColumn(str, Enum):
+class EFlrAuditItemsFiltersOrderColumn(StrEnum):
     INITIATORNAME = "InitiatorName"
     ITEMTYPE = "ItemType"
     JOBNAME = "JobName"

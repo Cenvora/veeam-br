@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,8 +10,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_item_include_restore_spec import EntraIDItemIncludeRestoreSpec
-    from ..models.entra_id_tenant_restore_user_password_spec import EntraIdTenantRestoreUserPasswordSpec
+    from ..models.entra_id_item_include_restore_spec import (
+        EntraIDItemIncludeRestoreSpec,
+    )
+    from ..models.entra_id_tenant_restore_user_password_spec import (
+        EntraIdTenantRestoreUserPasswordSpec,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantItemRestoreSpec")
@@ -101,7 +105,9 @@ class EntraIdTenantItemRestoreSpec:
         if skip_objects_if_exist is not UNSET:
             field_dict["skipObjectsIfExist"] = skip_objects_if_exist
         if request_password_change_on_logon is not UNSET:
-            field_dict["requestPasswordChangeOnLogon"] = request_password_change_on_logon
+            field_dict["requestPasswordChangeOnLogon"] = (
+                request_password_change_on_logon
+            )
         if default_user_password is not UNSET:
             field_dict["defaultUserPassword"] = default_user_password
         if users_passwords is not UNSET:
@@ -112,9 +118,13 @@ class EntraIdTenantItemRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_item_include_restore_spec import EntraIDItemIncludeRestoreSpec
-        from ..models.entra_id_tenant_restore_user_password_spec import EntraIdTenantRestoreUserPasswordSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_item_include_restore_spec import (
+            EntraIDItemIncludeRestoreSpec,
+        )
+        from ..models.entra_id_tenant_restore_user_password_spec import (
+            EntraIdTenantRestoreUserPasswordSpec,
+        )
 
         d = dict(src_dict)
         _credentials_id = d.pop("credentialsId", UNSET)
@@ -148,7 +158,9 @@ class EntraIdTenantItemRestoreSpec:
         if _users_passwords is not UNSET:
             users_passwords = []
             for users_passwords_item_data in _users_passwords:
-                users_passwords_item = EntraIdTenantRestoreUserPasswordSpec.from_dict(users_passwords_item_data)
+                users_passwords_item = EntraIdTenantRestoreUserPasswordSpec.from_dict(
+                    users_passwords_item_data
+                )
 
                 users_passwords.append(users_passwords_item)
 

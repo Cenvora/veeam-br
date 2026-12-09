@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGuestOSType(str, Enum):
+class EGuestOSType(StrEnum):
     LINUX = "Linux"
     WINDOWS = "Windows"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERestoreScopeBackupSourceType(str, Enum):
+class ERestoreScopeBackupSourceType(StrEnum):
     BACKUP = "Backup"
     COMPUTER = "Computer"
     JOB = "Job"

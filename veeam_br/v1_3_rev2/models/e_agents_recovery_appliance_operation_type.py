@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentsRecoveryApplianceOperationType(str, Enum):
+class EAgentsRecoveryApplianceOperationType(StrEnum):
     REBOOT = "Reboot"
 
     def __str__(self) -> str:

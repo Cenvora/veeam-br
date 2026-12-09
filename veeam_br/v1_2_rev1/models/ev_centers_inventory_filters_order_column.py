@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EvCentersInventoryFiltersOrderColumn(str, Enum):
+class EvCentersInventoryFiltersOrderColumn(StrEnum):
     NAME = "Name"
     OBJECTID = "ObjectId"
     TYPE = "Type"

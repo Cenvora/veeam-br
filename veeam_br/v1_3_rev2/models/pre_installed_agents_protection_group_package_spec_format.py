@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PreInstalledAgentsProtectionGroupPackageSpecFormat(str, Enum):
+class PreInstalledAgentsProtectionGroupPackageSpecFormat(StrEnum):
     TAR = "Tar"
     ZIP = "Zip"
 

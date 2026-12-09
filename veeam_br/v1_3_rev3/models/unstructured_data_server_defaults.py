@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -40,7 +40,7 @@ class UnstructuredDataServerDefaults:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.repository_model import RepositoryModel
 
         d = dict(src_dict)
@@ -49,7 +49,9 @@ class UnstructuredDataServerDefaults:
         if isinstance(_default_cache_repository, Unset):
             default_cache_repository = UNSET
         else:
-            default_cache_repository = RepositoryModel.from_dict(_default_cache_repository)
+            default_cache_repository = RepositoryModel.from_dict(
+                _default_cache_repository
+            )
 
         unstructured_data_server_defaults = cls(
             default_cache_repository=default_cache_repository,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EObjectType(str, Enum):
+class EObjectType(StrEnum):
     DATABASE = "Database"
     DIRECTORY = "Directory"
     MSSQLAVAILABILITYGROUP = "MssqlAvailabilityGroup"

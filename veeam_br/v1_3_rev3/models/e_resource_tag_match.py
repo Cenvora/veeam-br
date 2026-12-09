@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EResourceTagMatch(str, Enum):
+class EResourceTagMatch(StrEnum):
     ANY = "Any"
     EQUALS = "Equals"
     STARTSWITH = "StartsWith"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,7 +17,7 @@ T = TypeVar("T", bound="WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel"
 
 @_attrs_define
 class WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel:
-    r"""Advanced settings for personal data backed up with a Veeam Agent for Microsoft Windows backup job.
+    """Advanced settings for personal data backed up with a Veeam Agent for Microsoft Windows backup job.
 
     Attributes:
         inclusion_mask (list[FileBackupJobMaskModel] | Unset): Array of masks for files and folders that you want to
@@ -28,13 +28,13 @@ class WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel:
             the job.
         exclusion_mask (list[FileBackupJobMaskModel] | Unset): Array of masks for files and folders that you want to
             exclude from the backup scope. If you omit the `type` property of a mask that starts with a volume or a path
-            separator, such as `C:\temp*` or `\%PROGRAMDATA%\logs`, the mask is processed as a `Legacy` mask — an exclusion
-            path in the format of earlier versions. If you omit the `type` property of any other mask, the mask is processed
-            as a `Wildcard` mask — a file name or a mask for a file type. To exclude a specific file or folder by its path,
-            set `type` to `Path`. If the job already contains `Path` masks, specify the `type` property for every mask when
-            you edit the job. Otherwise, the request fails. When you edit the job, specify both the `inclusionMask` and
-            `exclusionMask` properties with all masks that you want to keep. If you omit one of these properties, its masks
-            are removed from the job.
+            separator, such as `C:\\temp*` or `\\%PROGRAMDATA%\\logs`, the mask is processed as a `Legacy` mask — an
+            exclusion path in the format of earlier versions. If you omit the `type` property of any other mask, the mask is
+            processed as a `Wildcard` mask — a file name or a mask for a file type. To exclude a specific file or folder by
+            its path, set `type` to `Path`. If the job already contains `Path` masks, specify the `type` property for every
+            mask when you edit the job. Otherwise, the request fails. When you edit the job, specify both the
+            `inclusionMask` and `exclusionMask` properties with all masks that you want to keep. If you omit one of these
+            properties, its masks are removed from the job.
         exclude_one_drive (bool | Unset): If `true`, the backup job excludes data stored in the OneDrive folder.
     """
 
@@ -73,7 +73,7 @@ class WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.file_backup_job_mask_model import FileBackupJobMaskModel
 
         d = dict(src_dict)
@@ -82,7 +82,9 @@ class WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel:
         if _inclusion_mask is not UNSET:
             inclusion_mask = []
             for inclusion_mask_item_data in _inclusion_mask:
-                inclusion_mask_item = FileBackupJobMaskModel.from_dict(inclusion_mask_item_data)
+                inclusion_mask_item = FileBackupJobMaskModel.from_dict(
+                    inclusion_mask_item_data
+                )
 
                 inclusion_mask.append(inclusion_mask_item)
 
@@ -91,7 +93,9 @@ class WindowsAgentBackupJobPersonalFilesAdvancedSettingsModel:
         if _exclusion_mask is not UNSET:
             exclusion_mask = []
             for exclusion_mask_item_data in _exclusion_mask:
-                exclusion_mask_item = FileBackupJobMaskModel.from_dict(exclusion_mask_item_data)
+                exclusion_mask_item = FileBackupJobMaskModel.from_dict(
+                    exclusion_mask_item_data
+                )
 
                 exclusion_mask.append(exclusion_mask_item)
 

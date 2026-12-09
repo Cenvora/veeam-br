@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECompressionLevel(str, Enum):
+class ECompressionLevel(StrEnum):
     AUTO = "Auto"
     DEDUPFRIENDLY = "DedupFriendly"
     EXTREME = "Extreme"

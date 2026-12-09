@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,10 +9,18 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.amazon_cloud_credentials_import_spec import AmazonCloudCredentialsImportSpec
-    from ..models.azure_compute_cloud_credentials_import_spec import AzureComputeCloudCredentialsImportSpec
-    from ..models.azure_storage_cloud_credentials_import_spec import AzureStorageCloudCredentialsImportSpec
-    from ..models.google_cloud_credentials_import_spec import GoogleCloudCredentialsImportSpec
+    from ..models.amazon_cloud_credentials_import_spec import (
+        AmazonCloudCredentialsImportSpec,
+    )
+    from ..models.azure_compute_cloud_credentials_import_spec import (
+        AzureComputeCloudCredentialsImportSpec,
+    )
+    from ..models.azure_storage_cloud_credentials_import_spec import (
+        AzureStorageCloudCredentialsImportSpec,
+    )
+    from ..models.google_cloud_credentials_import_spec import (
+        GoogleCloudCredentialsImportSpec,
+    )
 
 
 T = TypeVar("T", bound="CloudCredentialsImportSpecCollection")
@@ -79,11 +87,19 @@ class CloudCredentialsImportSpecCollection:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.amazon_cloud_credentials_import_spec import AmazonCloudCredentialsImportSpec
-        from ..models.azure_compute_cloud_credentials_import_spec import AzureComputeCloudCredentialsImportSpec
-        from ..models.azure_storage_cloud_credentials_import_spec import AzureStorageCloudCredentialsImportSpec
-        from ..models.google_cloud_credentials_import_spec import GoogleCloudCredentialsImportSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.amazon_cloud_credentials_import_spec import (
+            AmazonCloudCredentialsImportSpec,
+        )
+        from ..models.azure_compute_cloud_credentials_import_spec import (
+            AzureComputeCloudCredentialsImportSpec,
+        )
+        from ..models.azure_storage_cloud_credentials_import_spec import (
+            AzureStorageCloudCredentialsImportSpec,
+        )
+        from ..models.google_cloud_credentials_import_spec import (
+            GoogleCloudCredentialsImportSpec,
+        )
 
         d = dict(src_dict)
         _azure_storage = d.pop("azureStorage", UNSET)
@@ -91,7 +107,9 @@ class CloudCredentialsImportSpecCollection:
         if _azure_storage is not UNSET:
             azure_storage = []
             for azure_storage_item_data in _azure_storage:
-                azure_storage_item = AzureStorageCloudCredentialsImportSpec.from_dict(azure_storage_item_data)
+                azure_storage_item = AzureStorageCloudCredentialsImportSpec.from_dict(
+                    azure_storage_item_data
+                )
 
                 azure_storage.append(azure_storage_item)
 
@@ -100,7 +118,9 @@ class CloudCredentialsImportSpecCollection:
         if _azure_compute is not UNSET:
             azure_compute = []
             for azure_compute_item_data in _azure_compute:
-                azure_compute_item = AzureComputeCloudCredentialsImportSpec.from_dict(azure_compute_item_data)
+                azure_compute_item = AzureComputeCloudCredentialsImportSpec.from_dict(
+                    azure_compute_item_data
+                )
 
                 azure_compute.append(azure_compute_item)
 
@@ -109,7 +129,9 @@ class CloudCredentialsImportSpecCollection:
         if _amazon is not UNSET:
             amazon = []
             for amazon_item_data in _amazon:
-                amazon_item = AmazonCloudCredentialsImportSpec.from_dict(amazon_item_data)
+                amazon_item = AmazonCloudCredentialsImportSpec.from_dict(
+                    amazon_item_data
+                )
 
                 amazon.append(amazon_item)
 
@@ -118,7 +140,9 @@ class CloudCredentialsImportSpecCollection:
         if _google is not UNSET:
             google = []
             for google_item_data in _google:
-                google_item = GoogleCloudCredentialsImportSpec.from_dict(google_item_data)
+                google_item = GoogleCloudCredentialsImportSpec.from_dict(
+                    google_item_data
+                )
 
                 google.append(google_item)
 

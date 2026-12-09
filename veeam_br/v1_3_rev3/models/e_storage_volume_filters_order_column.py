@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageVolumeFiltersOrderColumn(str, Enum):
+class EStorageVolumeFiltersOrderColumn(StrEnum):
     LASTSNAPSHOTAT = "LastSnapshotAt"
     NAME = "Name"
     SIZEBYTES = "SizeBytes"

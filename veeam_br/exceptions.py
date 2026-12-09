@@ -6,7 +6,7 @@ classes to tell a refused password (prompt the user to re-authenticate) from a s
 server dropped mid-use (the next call logs in again by itself).
 
 Transport failures - an unreachable host, a TLS error, a timeout - are never wrapped in these;
-they propagate as the underlying ``httpx.HTTPError``, ``OSError`` or ``TimeoutError``.
+they propagate as the underlying ``httpx2.HTTPError``, ``OSError`` or ``TimeoutError``.
 """
 
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -40,7 +40,7 @@ class BackupCopyJobDataTransferModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.wan_accelerator_settings_model import WanAcceleratorSettingsModel
 
         d = dict(src_dict)
@@ -49,7 +49,9 @@ class BackupCopyJobDataTransferModel:
         if isinstance(_wan_accelerator_settings, Unset):
             wan_accelerator_settings = UNSET
         else:
-            wan_accelerator_settings = WanAcceleratorSettingsModel.from_dict(_wan_accelerator_settings)
+            wan_accelerator_settings = WanAcceleratorSettingsModel.from_dict(
+                _wan_accelerator_settings
+            )
 
         backup_copy_job_data_transfer_model = cls(
             wan_accelerator_settings=wan_accelerator_settings,

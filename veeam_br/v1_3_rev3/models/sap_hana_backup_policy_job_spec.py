@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,10 +10,16 @@ from ..models.e_job_type import EJobType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.application_backup_policy_databases_model import ApplicationBackupPolicyDatabasesModel
+    from ..models.application_backup_policy_databases_model import (
+        ApplicationBackupPolicyDatabasesModel,
+    )
     from ..models.backup_schedule_model import BackupScheduleModel
-    from ..models.sap_hana_backup_policy_storage_model import SapHanaBackupPolicyStorageModel
-    from ..models.sap_hana_credentials_options_model import SapHanaCredentialsOptionsModel
+    from ..models.sap_hana_backup_policy_storage_model import (
+        SapHanaBackupPolicyStorageModel,
+    )
+    from ..models.sap_hana_credentials_options_model import (
+        SapHanaCredentialsOptionsModel,
+    )
     from ..models.sap_hana_processing_options_model import SapHanaProcessingOptionsModel
 
 
@@ -99,12 +105,20 @@ class SapHanaBackupPolicyJobSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.application_backup_policy_databases_model import ApplicationBackupPolicyDatabasesModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.application_backup_policy_databases_model import (
+            ApplicationBackupPolicyDatabasesModel,
+        )
         from ..models.backup_schedule_model import BackupScheduleModel
-        from ..models.sap_hana_backup_policy_storage_model import SapHanaBackupPolicyStorageModel
-        from ..models.sap_hana_credentials_options_model import SapHanaCredentialsOptionsModel
-        from ..models.sap_hana_processing_options_model import SapHanaProcessingOptionsModel
+        from ..models.sap_hana_backup_policy_storage_model import (
+            SapHanaBackupPolicyStorageModel,
+        )
+        from ..models.sap_hana_credentials_options_model import (
+            SapHanaCredentialsOptionsModel,
+        )
+        from ..models.sap_hana_processing_options_model import (
+            SapHanaProcessingOptionsModel,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -129,7 +143,9 @@ class SapHanaBackupPolicyJobSpec:
         if _credentials is not UNSET:
             credentials = []
             for credentials_item_data in _credentials:
-                credentials_item = SapHanaCredentialsOptionsModel.from_dict(credentials_item_data)
+                credentials_item = SapHanaCredentialsOptionsModel.from_dict(
+                    credentials_item_data
+                )
 
                 credentials.append(credentials_item)
 
@@ -138,7 +154,9 @@ class SapHanaBackupPolicyJobSpec:
         if _database_processing is not UNSET:
             database_processing = []
             for database_processing_item_data in _database_processing:
-                database_processing_item = SapHanaProcessingOptionsModel.from_dict(database_processing_item_data)
+                database_processing_item = SapHanaProcessingOptionsModel.from_dict(
+                    database_processing_item_data
+                )
 
                 database_processing.append(database_processing_item)
 

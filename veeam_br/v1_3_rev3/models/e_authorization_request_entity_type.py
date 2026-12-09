@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAuthorizationRequestEntityType(str, Enum):
+class EAuthorizationRequestEntityType(StrEnum):
     ADMINAPPROVAL = "AdminApproval"
     BACKUP = "Backup"
     CONFIGURATIONBACKUP = "ConfigurationBackup"

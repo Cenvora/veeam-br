@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.unstructured_data_cold_storage_retrieval_settings import UnstructuredDataColdStorageRetrievalSettings
+    from ..models.unstructured_data_cold_storage_retrieval_settings import (
+        UnstructuredDataColdStorageRetrievalSettings,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantStartRestoreFromCopySpec")
@@ -27,7 +29,9 @@ class EntraIdTenantStartRestoreFromCopySpec:
     """
 
     restore_point_id: UUID
-    cold_storage_retrieval_settings: UnstructuredDataColdStorageRetrievalSettings | Unset = UNSET
+    cold_storage_retrieval_settings: (
+        UnstructuredDataColdStorageRetrievalSettings | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,7 +39,9 @@ class EntraIdTenantStartRestoreFromCopySpec:
 
         cold_storage_retrieval_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cold_storage_retrieval_settings, Unset):
-            cold_storage_retrieval_settings = self.cold_storage_retrieval_settings.to_dict()
+            cold_storage_retrieval_settings = (
+                self.cold_storage_retrieval_settings.to_dict()
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -50,7 +56,7 @@ class EntraIdTenantStartRestoreFromCopySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.unstructured_data_cold_storage_retrieval_settings import (
             UnstructuredDataColdStorageRetrievalSettings,
         )
@@ -59,12 +65,16 @@ class EntraIdTenantStartRestoreFromCopySpec:
         restore_point_id = UUID(d.pop("restorePointId"))
 
         _cold_storage_retrieval_settings = d.pop("coldStorageRetrievalSettings", UNSET)
-        cold_storage_retrieval_settings: UnstructuredDataColdStorageRetrievalSettings | Unset
+        cold_storage_retrieval_settings: (
+            UnstructuredDataColdStorageRetrievalSettings | Unset
+        )
         if isinstance(_cold_storage_retrieval_settings, Unset):
             cold_storage_retrieval_settings = UNSET
         else:
-            cold_storage_retrieval_settings = UnstructuredDataColdStorageRetrievalSettings.from_dict(
-                _cold_storage_retrieval_settings
+            cold_storage_retrieval_settings = (
+                UnstructuredDataColdStorageRetrievalSettings.from_dict(
+                    _cold_storage_retrieval_settings
+                )
             )
 
         entra_id_tenant_start_restore_from_copy_spec = cls(

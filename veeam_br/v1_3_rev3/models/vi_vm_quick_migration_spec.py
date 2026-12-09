@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
-    from ..models.vi_vm_quick_migration_datastores_spec import ViVMQuickMigrationDatastoresSpec
+    from ..models.vi_vm_quick_migration_datastores_spec import (
+        ViVMQuickMigrationDatastoresSpec,
+    )
 
 
 T = TypeVar("T", bound="ViVMQuickMigrationSpec")
@@ -142,9 +144,11 @@ class ViVMQuickMigrationSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
-        from ..models.vi_vm_quick_migration_datastores_spec import ViVMQuickMigrationDatastoresSpec
+        from ..models.vi_vm_quick_migration_datastores_spec import (
+            ViVMQuickMigrationDatastoresSpec,
+        )
 
         d = dict(src_dict)
         _destination_host = d.pop("destinationHost", UNSET)

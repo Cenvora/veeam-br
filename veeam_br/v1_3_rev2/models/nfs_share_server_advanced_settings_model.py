@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,14 +14,14 @@ T = TypeVar("T", bound="NFSShareServerAdvancedSettingsModel")
 
 @_attrs_define
 class NFSShareServerAdvancedSettingsModel:
-    r"""Advanced settings for NFS share.
+    """Advanced settings for NFS share.
 
     Attributes:
         processing_mode (ENFSShareServerProcessingMode | Unset): Processing mode for NFS share.
         direct_backup_failover_enabled (bool | Unset): If `true`, Veeam Backup & Replication will read data for backup
             directly from the file share when the snapshot is unavailable. Otherwise, the file share backup job will fail.
-        storage_snapshot_path (str | Unset): Path in the `\\server\snapshotfolder\snapshotname` format to the snapshot
-            stored on the SMB file share.
+        storage_snapshot_path (str | Unset): Path in the `\\\\server\\snapshotfolder\\snapshotname` format to the
+            snapshot stored on the SMB file share.
     """
 
     processing_mode: ENFSShareServerProcessingMode | Unset = UNSET
@@ -51,7 +51,7 @@ class NFSShareServerAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _processing_mode = d.pop("processingMode", UNSET)
         processing_mode: ENFSShareServerProcessingMode | Unset

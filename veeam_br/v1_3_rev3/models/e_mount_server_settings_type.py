@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EMountServerSettingsType(str, Enum):
+class EMountServerSettingsType(StrEnum):
     BOTH = "Both"
     LINUX = "Linux"
     WINDOWS = "Windows"

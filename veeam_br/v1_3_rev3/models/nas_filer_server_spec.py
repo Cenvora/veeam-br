@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -68,8 +68,10 @@ class NASFilerServerSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.nas_filer_server_processing_model import NASFilerServerProcessingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.nas_filer_server_processing_model import (
+            NASFilerServerProcessingModel,
+        )
 
         d = dict(src_dict)
         type_ = EUnstructuredDataServerType(d.pop("type"))

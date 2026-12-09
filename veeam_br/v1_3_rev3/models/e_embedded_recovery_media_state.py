@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEmbeddedRecoveryMediaState(str, Enum):
+class EEmbeddedRecoveryMediaState(StrEnum):
     CREATED = "Created"
     FAILED = "Failed"
     NOTCREATED = "NotCreated"

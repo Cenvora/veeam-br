@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupOptionsFiltersOrderColumn(str, Enum):
+class EBackupOptionsFiltersOrderColumn(StrEnum):
     CODE = "Code"
     DESCRIPTION = "Description"
     GROUP = "Group"

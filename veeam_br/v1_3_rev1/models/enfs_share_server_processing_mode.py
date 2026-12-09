@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ENFSShareServerProcessingMode(str, Enum):
+class ENFSShareServerProcessingMode(StrEnum):
     DIRECT = "Direct"
     STORAGESNAPSHOT = "StorageSnapshot"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
-    from ..models.vi_restore_source_network_adapter_model import ViRestoreSourceNetworkAdapterModel
+    from ..models.vi_restore_source_network_adapter_model import (
+        ViRestoreSourceNetworkAdapterModel,
+    )
 
 
 T = TypeVar("T", bound="ViRestoreTargetNetworkAdapterMappingModel")
@@ -58,12 +60,16 @@ class ViRestoreTargetNetworkAdapterMappingModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
-        from ..models.vi_restore_source_network_adapter_model import ViRestoreSourceNetworkAdapterModel
+        from ..models.vi_restore_source_network_adapter_model import (
+            ViRestoreSourceNetworkAdapterModel,
+        )
 
         d = dict(src_dict)
-        source_network_adapter = ViRestoreSourceNetworkAdapterModel.from_dict(d.pop("sourceNetworkAdapter"))
+        source_network_adapter = ViRestoreSourceNetworkAdapterModel.from_dict(
+            d.pop("sourceNetworkAdapter")
+        )
 
         _target_network = d.pop("targetNetwork", UNSET)
         target_network: InventoryObjectModel | Unset

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureArchiveAccessTier(str, Enum):
+class EAzureArchiveAccessTier(StrEnum):
     ARCHIVE = "Archive"
     COLD = "Cold"
 

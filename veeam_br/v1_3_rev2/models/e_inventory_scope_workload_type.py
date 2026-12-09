@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInventoryScopeWorkloadType(str, Enum):
+class EInventoryScopeWorkloadType(StrEnum):
     BACKUPS = "Backups"
     COMPUTERS = "Computers"
     ENTRAIDTENANT = "EntraIdTenant"

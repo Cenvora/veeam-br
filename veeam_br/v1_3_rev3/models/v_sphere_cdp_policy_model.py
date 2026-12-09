@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,11 +13,21 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.cdp_policy_schedule_model import CdpPolicyScheduleModel
     from ..models.replica_job_re_ip_rules_model import ReplicaJobReIpRulesModel
-    from ..models.v_sphere_cdp_guest_processing_model import VSphereCdpGuestProcessingModel
-    from ..models.v_sphere_cdp_policy_settings_model import VSphereCdpPolicySettingsModel
-    from ..models.v_sphere_cdp_policy_virtual_machines_model import VSphereCdpPolicyVirtualMachinesModel
-    from ..models.v_sphere_replica_job_destination_model import VSphereReplicaJobDestinationModel
-    from ..models.v_sphere_replica_job_network_mapping_model import VSphereReplicaJobNetworkMappingModel
+    from ..models.v_sphere_cdp_guest_processing_model import (
+        VSphereCdpGuestProcessingModel,
+    )
+    from ..models.v_sphere_cdp_policy_settings_model import (
+        VSphereCdpPolicySettingsModel,
+    )
+    from ..models.v_sphere_cdp_policy_virtual_machines_model import (
+        VSphereCdpPolicyVirtualMachinesModel,
+    )
+    from ..models.v_sphere_replica_job_destination_model import (
+        VSphereReplicaJobDestinationModel,
+    )
+    from ..models.v_sphere_replica_job_network_mapping_model import (
+        VSphereReplicaJobNetworkMappingModel,
+    )
     from ..models.v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 
 
@@ -136,14 +146,24 @@ class VSphereCdpPolicyModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cdp_policy_schedule_model import CdpPolicyScheduleModel
         from ..models.replica_job_re_ip_rules_model import ReplicaJobReIpRulesModel
-        from ..models.v_sphere_cdp_guest_processing_model import VSphereCdpGuestProcessingModel
-        from ..models.v_sphere_cdp_policy_settings_model import VSphereCdpPolicySettingsModel
-        from ..models.v_sphere_cdp_policy_virtual_machines_model import VSphereCdpPolicyVirtualMachinesModel
-        from ..models.v_sphere_replica_job_destination_model import VSphereReplicaJobDestinationModel
-        from ..models.v_sphere_replica_job_network_mapping_model import VSphereReplicaJobNetworkMappingModel
+        from ..models.v_sphere_cdp_guest_processing_model import (
+            VSphereCdpGuestProcessingModel,
+        )
+        from ..models.v_sphere_cdp_policy_settings_model import (
+            VSphereCdpPolicySettingsModel,
+        )
+        from ..models.v_sphere_cdp_policy_virtual_machines_model import (
+            VSphereCdpPolicyVirtualMachinesModel,
+        )
+        from ..models.v_sphere_replica_job_destination_model import (
+            VSphereReplicaJobDestinationModel,
+        )
+        from ..models.v_sphere_replica_job_network_mapping_model import (
+            VSphereReplicaJobNetworkMappingModel,
+        )
         from ..models.v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 
         d = dict(src_dict)
@@ -155,7 +175,9 @@ class VSphereCdpPolicyModel:
 
         description = d.pop("description")
 
-        virtual_machines = VSphereCdpPolicyVirtualMachinesModel.from_dict(d.pop("virtualMachines"))
+        virtual_machines = VSphereCdpPolicyVirtualMachinesModel.from_dict(
+            d.pop("virtualMachines")
+        )
 
         destination = VSphereReplicaJobDestinationModel.from_dict(d.pop("destination"))
 
@@ -166,7 +188,9 @@ class VSphereCdpPolicyModel:
         if _network is not UNSET:
             network = []
             for network_item_data in _network:
-                network_item = VSphereReplicaJobNetworkMappingModel.from_dict(network_item_data)
+                network_item = VSphereReplicaJobNetworkMappingModel.from_dict(
+                    network_item_data
+                )
 
                 network.append(network_item)
 
@@ -203,7 +227,9 @@ class VSphereCdpPolicyModel:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = VSphereCdpGuestProcessingModel.from_dict(_guest_processing)
+            guest_processing = VSphereCdpGuestProcessingModel.from_dict(
+                _guest_processing
+            )
 
         v_sphere_cdp_policy_model = cls(
             id=id,

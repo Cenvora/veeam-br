@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPartitionStyle(str, Enum):
+class EPartitionStyle(StrEnum):
     GPT = "Gpt"
     MBR = "Mbr"
     RAW = "Raw"

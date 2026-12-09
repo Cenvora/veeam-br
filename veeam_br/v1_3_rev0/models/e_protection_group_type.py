@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProtectionGroupType(str, Enum):
+class EProtectionGroupType(StrEnum):
     ADOBJECTS = "ADObjects"
     CSVFILE = "CSVFile"
     INDIVIDUALCOMPUTERS = "IndividualComputers"

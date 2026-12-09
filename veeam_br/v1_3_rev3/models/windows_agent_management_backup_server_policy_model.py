@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,9 +15,15 @@ if TYPE_CHECKING:
     from ..models.agent_backup_policy_storage_model import AgentBackupPolicyStorageModel
     from ..models.agent_object_model import AgentObjectModel
     from ..models.backup_schedule_model import BackupScheduleModel
-    from ..models.windows_agent_backup_job_files_model import WindowsAgentBackupJobFilesModel
-    from ..models.windows_agent_backup_job_guest_processing_model import WindowsAgentBackupJobGuestProcessingModel
-    from ..models.windows_agent_backup_job_volumes_model import WindowsAgentBackupJobVolumesModel
+    from ..models.windows_agent_backup_job_files_model import (
+        WindowsAgentBackupJobFilesModel,
+    )
+    from ..models.windows_agent_backup_job_guest_processing_model import (
+        WindowsAgentBackupJobGuestProcessingModel,
+    )
+    from ..models.windows_agent_backup_job_volumes_model import (
+        WindowsAgentBackupJobVolumesModel,
+    )
 
 
 T = TypeVar("T", bound="WindowsAgentManagementBackupServerPolicyModel")
@@ -133,13 +139,21 @@ class WindowsAgentManagementBackupServerPolicyModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_policy_storage_model import AgentBackupPolicyStorageModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_policy_storage_model import (
+            AgentBackupPolicyStorageModel,
+        )
         from ..models.agent_object_model import AgentObjectModel
         from ..models.backup_schedule_model import BackupScheduleModel
-        from ..models.windows_agent_backup_job_files_model import WindowsAgentBackupJobFilesModel
-        from ..models.windows_agent_backup_job_guest_processing_model import WindowsAgentBackupJobGuestProcessingModel
-        from ..models.windows_agent_backup_job_volumes_model import WindowsAgentBackupJobVolumesModel
+        from ..models.windows_agent_backup_job_files_model import (
+            WindowsAgentBackupJobFilesModel,
+        )
+        from ..models.windows_agent_backup_job_guest_processing_model import (
+            WindowsAgentBackupJobGuestProcessingModel,
+        )
+        from ..models.windows_agent_backup_job_volumes_model import (
+            WindowsAgentBackupJobVolumesModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -186,7 +200,9 @@ class WindowsAgentManagementBackupServerPolicyModel:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = WindowsAgentBackupJobGuestProcessingModel.from_dict(_guest_processing)
+            guest_processing = WindowsAgentBackupJobGuestProcessingModel.from_dict(
+                _guest_processing
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupScheduleModel | Unset

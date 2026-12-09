@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESQLLogsProcessing(str, Enum):
+class ESQLLogsProcessing(StrEnum):
     BACKUP = "backup"
     NEVERTRUNCATE = "neverTruncate"
     TRUNCATE = "truncate"

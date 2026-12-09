@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.application_backup_policy_object_model import ApplicationBackupPolicyObjectModel
+    from ..models.application_backup_policy_object_model import (
+        ApplicationBackupPolicyObjectModel,
+    )
 
 
 T = TypeVar("T", bound="SapHanaCredentialsOptionsModel")
@@ -56,8 +58,10 @@ class SapHanaCredentialsOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.application_backup_policy_object_model import ApplicationBackupPolicyObjectModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.application_backup_policy_object_model import (
+            ApplicationBackupPolicyObjectModel,
+        )
 
         d = dict(src_dict)
         object_ = ApplicationBackupPolicyObjectModel.from_dict(d.pop("object"))

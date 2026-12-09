@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_instant_vi_vm_recovery_bios_uuid_policy_type import EInstantViVmRecoveryBiosUuidPolicyType
+from ..models.e_instant_vi_vm_recovery_bios_uuid_policy_type import (
+    EInstantViVmRecoveryBiosUuidPolicyType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.instant_vi_vm_recovery_helper_appliance_spec import InstantViVMRecoveryHelperApplianceSpec
+    from ..models.instant_vi_vm_recovery_helper_appliance_spec import (
+        InstantViVMRecoveryHelperApplianceSpec,
+    )
     from ..models.inventory_object_model import InventoryObjectModel
 
 
@@ -89,8 +93,10 @@ class InstantViVMCustomizedRecoveryDestinationSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.instant_vi_vm_recovery_helper_appliance_spec import InstantViVMRecoveryHelperApplianceSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.instant_vi_vm_recovery_helper_appliance_spec import (
+            InstantViVMRecoveryHelperApplianceSpec,
+        )
         from ..models.inventory_object_model import InventoryObjectModel
 
         d = dict(src_dict)
@@ -122,7 +128,9 @@ class InstantViVMCustomizedRecoveryDestinationSpec:
         if isinstance(_helper_appliance, Unset):
             helper_appliance = UNSET
         else:
-            helper_appliance = InstantViVMRecoveryHelperApplianceSpec.from_dict(_helper_appliance)
+            helper_appliance = InstantViVMRecoveryHelperApplianceSpec.from_dict(
+                _helper_appliance
+            )
 
         _bios_uuid_policy = d.pop("biosUuidPolicy", UNSET)
         bios_uuid_policy: EInstantViVmRecoveryBiosUuidPolicyType | Unset

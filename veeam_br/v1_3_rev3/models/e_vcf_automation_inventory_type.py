@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVcfAutomationInventoryType(str, Enum):
+class EVcfAutomationInventoryType(StrEnum):
     DATASTORE = "Datastore"
     NAMESPACE = "Namespace"
     ORGANIZATION = "Organization"

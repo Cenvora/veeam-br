@@ -3,13 +3,17 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error import Error
-from ...models.unstructured_data_inventory_browse_folder_model import UnstructuredDataInventoryBrowseFolderModel
-from ...models.unstructured_data_inventory_browse_folder_spec import UnstructuredDataInventoryBrowseFolderSpec
+from ...models.unstructured_data_inventory_browse_folder_model import (
+    UnstructuredDataInventoryBrowseFolderModel,
+)
+from ...models.unstructured_data_inventory_browse_folder_spec import (
+    UnstructuredDataInventoryBrowseFolderSpec,
+)
 from ...types import Response
 
 
@@ -38,10 +42,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | UnstructuredDataInventoryBrowseFolderModel | None:
     if response.status_code == 201:
-        response_201 = UnstructuredDataInventoryBrowseFolderModel.from_dict(response.json())
+        response_201 = UnstructuredDataInventoryBrowseFolderModel.from_dict(
+            response.json()
+        )
 
         return response_201
 
@@ -77,7 +83,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | UnstructuredDataInventoryBrowseFolderModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -108,7 +114,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UnstructuredDataInventoryBrowseFolderModel]
@@ -148,7 +154,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UnstructuredDataInventoryBrowseFolderModel
@@ -183,7 +189,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UnstructuredDataInventoryBrowseFolderModel]
@@ -221,7 +227,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UnstructuredDataInventoryBrowseFolderModel

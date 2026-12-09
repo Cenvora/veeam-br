@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageHostRole(str, Enum):
+class EStorageHostRole(StrEnum):
     EPBACKUP = "EpBackup"
     IRISBACKUP = "IrisBackup"
     NASBACKUP = "NasBackup"

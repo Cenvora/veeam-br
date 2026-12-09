@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupContentMountState(str, Enum):
+class EBackupContentMountState(StrEnum):
     MOUNTED = "Mounted"
     MOUNTFAILED = "MountFailed"
     MOUNTING = "Mounting"

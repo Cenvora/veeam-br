@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupEncryptionState(str, Enum):
+class EBackupEncryptionState(StrEnum):
     DECRYPTED = "Decrypted"
     ENCRYPTED = "Encrypted"
     UNENCRYPTED = "Unencrypted"

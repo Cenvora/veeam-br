@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentVolumesBackupMode(str, Enum):
+class EAgentVolumesBackupMode(StrEnum):
     ALLVOLUMESEXCEPT = "allVolumesExcept"
     SELECTEDVOLUMES = "selectedVolumes"
 

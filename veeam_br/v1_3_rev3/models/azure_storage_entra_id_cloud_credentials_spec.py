@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.e_azure_region_type import EAzureRegionType
-from ..models.e_azure_storage_entra_id_credentials_creation_mode import EAzureStorageEntraIdCredentialsCreationMode
+from ..models.e_azure_storage_entra_id_credentials_creation_mode import (
+    EAzureStorageEntraIdCredentialsCreationMode,
+)
 from ..models.e_cloud_credentials_type import ECloudCredentialsType
 from ..types import UNSET, Unset
 
@@ -97,7 +99,7 @@ class AzureStorageEntraIdCloudCredentialsSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_storage_entra_id_credentials_existing_account_spec import (
             AzureStorageEntraIdCredentialsExistingAccountSpec,
         )
@@ -112,7 +114,9 @@ class AzureStorageEntraIdCloudCredentialsSpec:
 
         region = EAzureRegionType(d.pop("region"))
 
-        creation_mode = EAzureStorageEntraIdCredentialsCreationMode(d.pop("creationMode"))
+        creation_mode = EAzureStorageEntraIdCredentialsCreationMode(
+            d.pop("creationMode")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -128,14 +132,20 @@ class AzureStorageEntraIdCloudCredentialsSpec:
         if isinstance(_new_account, Unset):
             new_account = UNSET
         else:
-            new_account = AzureStorageEntraIdCredentialsNewAccountSpec.from_dict(_new_account)
+            new_account = AzureStorageEntraIdCredentialsNewAccountSpec.from_dict(
+                _new_account
+            )
 
         _existing_account = d.pop("existingAccount", UNSET)
         existing_account: AzureStorageEntraIdCredentialsExistingAccountSpec | Unset
         if isinstance(_existing_account, Unset):
             existing_account = UNSET
         else:
-            existing_account = AzureStorageEntraIdCredentialsExistingAccountSpec.from_dict(_existing_account)
+            existing_account = (
+                AzureStorageEntraIdCredentialsExistingAccountSpec.from_dict(
+                    _existing_account
+                )
+            )
 
         azure_storage_entra_id_cloud_credentials_spec = cls(
             type_=type_,

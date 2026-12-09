@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFilterExpressionType(str, Enum):
+class EFilterExpressionType(StrEnum):
     GROUPEXPRESSION = "GroupExpression"
     PREDICATEEXPRESSION = "PredicateExpression"
 

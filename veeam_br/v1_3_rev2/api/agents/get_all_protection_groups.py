@@ -1,12 +1,14 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.e_inventory_permission_scope import EInventoryPermissionScope
-from ...models.e_protection_group_filters_order_column import EProtectionGroupFiltersOrderColumn
+from ...models.e_protection_group_filters_order_column import (
+    EProtectionGroupFiltersOrderColumn,
+)
 from ...models.e_protection_group_type import EProtectionGroupType
 from ...models.error import Error
 from ...models.protection_groups_result import ProtectionGroupsResult
@@ -68,7 +70,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | ProtectionGroupsResult | None:
     if response.status_code == 200:
         response_200 = ProtectionGroupsResult.from_dict(response.json())
@@ -102,7 +104,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | ProtectionGroupsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -144,7 +146,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ProtectionGroupsResult]
@@ -200,7 +202,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ProtectionGroupsResult
@@ -251,7 +253,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ProtectionGroupsResult]
@@ -305,7 +307,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ProtectionGroupsResult

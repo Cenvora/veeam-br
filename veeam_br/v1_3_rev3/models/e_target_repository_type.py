@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETargetRepositoryType(str, Enum):
+class ETargetRepositoryType(StrEnum):
     ARCHIVETIER = "ArchiveTier"
     BACKUP = "Backup"
     BACKUPCOPY = "BackupCopy"

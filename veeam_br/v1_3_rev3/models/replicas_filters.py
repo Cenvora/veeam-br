@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_cdp_failover_restriction_type import ECdpFailoverRestrictionType
 from ..models.e_cdp_replica_type import ECdpReplicaType
@@ -125,15 +124,21 @@ class ReplicasFilters:
 
         last_point_created_after_filter: str | Unset = UNSET
         if not isinstance(self.last_point_created_after_filter, Unset):
-            last_point_created_after_filter = self.last_point_created_after_filter.isoformat()
+            last_point_created_after_filter = (
+                self.last_point_created_after_filter.isoformat()
+            )
 
         last_point_created_before_filter: str | Unset = UNSET
         if not isinstance(self.last_point_created_before_filter, Unset):
-            last_point_created_before_filter = self.last_point_created_before_filter.isoformat()
+            last_point_created_before_filter = (
+                self.last_point_created_before_filter.isoformat()
+            )
 
         failover_restriction_type_filter: str | Unset = UNSET
         if not isinstance(self.failover_restriction_type_filter, Unset):
-            failover_restriction_type_filter = self.failover_restriction_type_filter.value
+            failover_restriction_type_filter = (
+                self.failover_restriction_type_filter.value
+            )
 
         original_location_filter = self.original_location_filter
 
@@ -173,9 +178,13 @@ class ReplicasFilters:
         if last_point_created_after_filter is not UNSET:
             field_dict["lastPointCreatedAfterFilter"] = last_point_created_after_filter
         if last_point_created_before_filter is not UNSET:
-            field_dict["lastPointCreatedBeforeFilter"] = last_point_created_before_filter
+            field_dict["lastPointCreatedBeforeFilter"] = (
+                last_point_created_before_filter
+            )
         if failover_restriction_type_filter is not UNSET:
-            field_dict["failoverRestrictionTypeFilter"] = failover_restriction_type_filter
+            field_dict["failoverRestrictionTypeFilter"] = (
+                failover_restriction_type_filter
+            )
         if original_location_filter is not UNSET:
             field_dict["originalLocationFilter"] = original_location_filter
         if replica_location_filter is not UNSET:
@@ -186,7 +195,7 @@ class ReplicasFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.resource_tag_query import ResourceTagQuery
 
         d = dict(src_dict)
@@ -210,14 +219,18 @@ class ReplicasFilters:
         if isinstance(_created_after_filter, Unset):
             created_after_filter = UNSET
         else:
-            created_after_filter = isoparse(_created_after_filter)
+            created_after_filter = datetime.datetime.fromisoformat(
+                _created_after_filter
+            )
 
         _created_before_filter = d.pop("createdBeforeFilter", UNSET)
         created_before_filter: datetime.datetime | Unset
         if isinstance(_created_before_filter, Unset):
             created_before_filter = UNSET
         else:
-            created_before_filter = isoparse(_created_before_filter)
+            created_before_filter = datetime.datetime.fromisoformat(
+                _created_before_filter
+            )
 
         _platform_id_filter = d.pop("platformIdFilter", UNSET)
         platform_id_filter: UUID | Unset
@@ -254,21 +267,29 @@ class ReplicasFilters:
         if isinstance(_last_point_created_after_filter, Unset):
             last_point_created_after_filter = UNSET
         else:
-            last_point_created_after_filter = isoparse(_last_point_created_after_filter)
+            last_point_created_after_filter = datetime.datetime.fromisoformat(
+                _last_point_created_after_filter
+            )
 
         _last_point_created_before_filter = d.pop("lastPointCreatedBeforeFilter", UNSET)
         last_point_created_before_filter: datetime.datetime | Unset
         if isinstance(_last_point_created_before_filter, Unset):
             last_point_created_before_filter = UNSET
         else:
-            last_point_created_before_filter = isoparse(_last_point_created_before_filter)
+            last_point_created_before_filter = datetime.datetime.fromisoformat(
+                _last_point_created_before_filter
+            )
 
-        _failover_restriction_type_filter = d.pop("failoverRestrictionTypeFilter", UNSET)
+        _failover_restriction_type_filter = d.pop(
+            "failoverRestrictionTypeFilter", UNSET
+        )
         failover_restriction_type_filter: ECdpFailoverRestrictionType | Unset
         if isinstance(_failover_restriction_type_filter, Unset):
             failover_restriction_type_filter = UNSET
         else:
-            failover_restriction_type_filter = ECdpFailoverRestrictionType(_failover_restriction_type_filter)
+            failover_restriction_type_filter = ECdpFailoverRestrictionType(
+                _failover_restriction_type_filter
+            )
 
         original_location_filter = d.pop("originalLocationFilter", UNSET)
 

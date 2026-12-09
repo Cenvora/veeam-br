@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,8 +12,12 @@ if TYPE_CHECKING:
     from ..models.application_backup_policy_notification_settings_model import (
         ApplicationBackupPolicyNotificationSettingsModel,
     )
-    from ..models.application_backup_policy_storage_settings_model import ApplicationBackupPolicyStorageSettingsModel
-    from ..models.sap_hana_backup_policy_backup_settings_model import SapHanaBackupPolicyBackupSettingsModel
+    from ..models.application_backup_policy_storage_settings_model import (
+        ApplicationBackupPolicyStorageSettingsModel,
+    )
+    from ..models.sap_hana_backup_policy_backup_settings_model import (
+        SapHanaBackupPolicyBackupSettingsModel,
+    )
     from ..models.sap_hana_options_model import SapHanaOptionsModel
 
 
@@ -70,14 +74,16 @@ class SapHanaBackupPolicyAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.application_backup_policy_notification_settings_model import (
             ApplicationBackupPolicyNotificationSettingsModel,
         )
         from ..models.application_backup_policy_storage_settings_model import (
             ApplicationBackupPolicyStorageSettingsModel,
         )
-        from ..models.sap_hana_backup_policy_backup_settings_model import SapHanaBackupPolicyBackupSettingsModel
+        from ..models.sap_hana_backup_policy_backup_settings_model import (
+            SapHanaBackupPolicyBackupSettingsModel,
+        )
         from ..models.sap_hana_options_model import SapHanaOptionsModel
 
         d = dict(src_dict)
@@ -93,14 +99,18 @@ class SapHanaBackupPolicyAdvancedSettingsModel:
         if isinstance(_storage_data, Unset):
             storage_data = UNSET
         else:
-            storage_data = ApplicationBackupPolicyStorageSettingsModel.from_dict(_storage_data)
+            storage_data = ApplicationBackupPolicyStorageSettingsModel.from_dict(
+                _storage_data
+            )
 
         _notifications = d.pop("notifications", UNSET)
         notifications: ApplicationBackupPolicyNotificationSettingsModel | Unset
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = ApplicationBackupPolicyNotificationSettingsModel.from_dict(_notifications)
+            notifications = ApplicationBackupPolicyNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         _sap_hana = d.pop("sapHana", UNSET)
         sap_hana: SapHanaOptionsModel | Unset

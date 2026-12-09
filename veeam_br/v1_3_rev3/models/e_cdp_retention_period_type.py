@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpRetentionPeriodType(str, Enum):
+class ECdpRetentionPeriodType(StrEnum):
     HOURS = "Hours"
     MINUTES = "Minutes"
 

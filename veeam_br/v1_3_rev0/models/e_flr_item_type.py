@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrItemType(str, Enum):
+class EFlrItemType(StrEnum):
     DRIVE = "Drive"
     FILE = "File"
     FOLDER = "Folder"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGuestOSFamily(str, Enum):
+class EGuestOSFamily(StrEnum):
     LINUX = "Linux"
     OTHER = "Other"
     UNKNOWN = "Unknown"

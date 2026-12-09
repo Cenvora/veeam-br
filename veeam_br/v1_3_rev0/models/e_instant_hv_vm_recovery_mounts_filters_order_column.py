@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstantHvVMRecoveryMountsFiltersOrderColumn(str, Enum):
+class EInstantHvVMRecoveryMountsFiltersOrderColumn(StrEnum):
     HOSTNAME = "hostName"
     JOBNAME = "jobName"
     RESTOREPOINTDATE = "restorePointDate"

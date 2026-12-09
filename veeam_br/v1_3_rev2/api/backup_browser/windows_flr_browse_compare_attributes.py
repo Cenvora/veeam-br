@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -38,7 +38,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | FlrCompareAttributesModel | None:
     if response.status_code == 200:
         response_200 = FlrCompareAttributesModel.from_dict(response.json())
@@ -77,7 +77,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | FlrCompareAttributesModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -94,12 +94,12 @@ def sync_detailed(
     body: FlrCompareAttributesSpec,
     x_api_version: str = "1.3-rev2",
 ) -> Response[Error | FlrCompareAttributesModel]:
-    r"""Compare Attributes
+    """Compare Attributes
 
      The HTTP POST request to the `/api/v1/backupBrowser/flr/{sessionId}/compareAttributes` endpoint
     compares attributes of file system items (drives, folders, files and links) from a restore session
     that has the specified `sessionId` with attributes of original items. <p> <div
-    class=\"note\"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
+    class="note"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
     only.</div><p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
     roles that have restore permissions.</p>
 
@@ -110,7 +110,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | FlrCompareAttributesModel]
@@ -136,12 +136,12 @@ def sync(
     body: FlrCompareAttributesSpec,
     x_api_version: str = "1.3-rev2",
 ) -> Error | FlrCompareAttributesModel | None:
-    r"""Compare Attributes
+    """Compare Attributes
 
      The HTTP POST request to the `/api/v1/backupBrowser/flr/{sessionId}/compareAttributes` endpoint
     compares attributes of file system items (drives, folders, files and links) from a restore session
     that has the specified `sessionId` with attributes of original items. <p> <div
-    class=\"note\"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
+    class="note"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
     only.</div><p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
     roles that have restore permissions.</p>
 
@@ -152,7 +152,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | FlrCompareAttributesModel
@@ -173,12 +173,12 @@ async def asyncio_detailed(
     body: FlrCompareAttributesSpec,
     x_api_version: str = "1.3-rev2",
 ) -> Response[Error | FlrCompareAttributesModel]:
-    r"""Compare Attributes
+    """Compare Attributes
 
      The HTTP POST request to the `/api/v1/backupBrowser/flr/{sessionId}/compareAttributes` endpoint
     compares attributes of file system items (drives, folders, files and links) from a restore session
     that has the specified `sessionId` with attributes of original items. <p> <div
-    class=\"note\"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
+    class="note"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
     only.</div><p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
     roles that have restore permissions.</p>
 
@@ -189,7 +189,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | FlrCompareAttributesModel]
@@ -213,12 +213,12 @@ async def asyncio(
     body: FlrCompareAttributesSpec,
     x_api_version: str = "1.3-rev2",
 ) -> Error | FlrCompareAttributesModel | None:
-    r"""Compare Attributes
+    """Compare Attributes
 
      The HTTP POST request to the `/api/v1/backupBrowser/flr/{sessionId}/compareAttributes` endpoint
     compares attributes of file system items (drives, folders, files and links) from a restore session
     that has the specified `sessionId` with attributes of original items. <p> <div
-    class=\"note\"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
+    class="note"><strong>NOTE</strong><br>The operation is allowed for Microsoft Windows machines
     only.</div><p>**Available to**&#58; Backup Administrator, Restore Operator. Also available to custom
     roles that have restore permissions.</p>
 
@@ -229,7 +229,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | FlrCompareAttributesModel

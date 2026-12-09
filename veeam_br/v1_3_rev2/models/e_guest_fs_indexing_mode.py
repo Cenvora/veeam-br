@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGuestFSIndexingMode(str, Enum):
+class EGuestFSIndexingMode(StrEnum):
     DISABLE = "Disable"
     INDEXALL = "IndexAll"
     INDEXALLEXCEPT = "IndexAllExcept"

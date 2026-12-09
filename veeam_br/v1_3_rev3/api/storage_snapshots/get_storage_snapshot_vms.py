@@ -3,11 +3,13 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.e_storage_snapshot_vm_filters_order_column import EStorageSnapshotVmFiltersOrderColumn
+from ...models.e_storage_snapshot_vm_filters_order_column import (
+    EStorageSnapshotVmFiltersOrderColumn,
+)
 from ...models.error import Error
 from ...models.storage_snapshot_vms_result import StorageSnapshotVmsResult
 from ...types import UNSET, Response, Unset
@@ -61,7 +63,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | StorageSnapshotVmsResult | None:
     if response.status_code == 200:
         response_200 = StorageSnapshotVmsResult.from_dict(response.json())
@@ -100,7 +102,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | StorageSnapshotVmsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -139,7 +141,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | StorageSnapshotVmsResult]
@@ -191,7 +193,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | StorageSnapshotVmsResult
@@ -238,7 +240,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | StorageSnapshotVmsResult]
@@ -288,7 +290,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | StorageSnapshotVmsResult

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,8 +13,12 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.agent_backup_policy_storage_model import AgentBackupPolicyStorageModel
     from ..models.agent_object_model import AgentObjectModel
-    from ..models.windows_agent_backup_job_files_model import WindowsAgentBackupJobFilesModel
-    from ..models.windows_agent_backup_job_volumes_model import WindowsAgentBackupJobVolumesModel
+    from ..models.windows_agent_backup_job_files_model import (
+        WindowsAgentBackupJobFilesModel,
+    )
+    from ..models.windows_agent_backup_job_volumes_model import (
+        WindowsAgentBackupJobVolumesModel,
+    )
     from ..models.windows_agent_backup_policy_workstation_schedule_model import (
         WindowsAgentBackupPolicyWorkstationScheduleModel,
     )
@@ -115,11 +119,17 @@ class WindowsAgentManagementBackupWorkstationPolicySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_policy_storage_model import AgentBackupPolicyStorageModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_policy_storage_model import (
+            AgentBackupPolicyStorageModel,
+        )
         from ..models.agent_object_model import AgentObjectModel
-        from ..models.windows_agent_backup_job_files_model import WindowsAgentBackupJobFilesModel
-        from ..models.windows_agent_backup_job_volumes_model import WindowsAgentBackupJobVolumesModel
+        from ..models.windows_agent_backup_job_files_model import (
+            WindowsAgentBackupJobFilesModel,
+        )
+        from ..models.windows_agent_backup_job_volumes_model import (
+            WindowsAgentBackupJobVolumesModel,
+        )
         from ..models.windows_agent_backup_policy_workstation_schedule_model import (
             WindowsAgentBackupPolicyWorkstationScheduleModel,
         )
@@ -165,7 +175,9 @@ class WindowsAgentManagementBackupWorkstationPolicySpec:
         if isinstance(_schedule, Unset):
             schedule = UNSET
         else:
-            schedule = WindowsAgentBackupPolicyWorkstationScheduleModel.from_dict(_schedule)
+            schedule = WindowsAgentBackupPolicyWorkstationScheduleModel.from_dict(
+                _schedule
+            )
 
         windows_agent_management_backup_workstation_policy_spec = cls(
             name=name,

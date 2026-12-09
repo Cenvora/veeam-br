@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EScaleOutRepositoryExtentType(str, Enum):
+class EScaleOutRepositoryExtentType(StrEnum):
     ARCHIVE = "Archive"
     CAPACITY = "Capacity"
     PERFORMANCE = "Performance"

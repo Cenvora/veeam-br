@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGoogleRepositoryStorageClass(str, Enum):
+class EGoogleRepositoryStorageClass(StrEnum):
     ARCHIVE = "Archive"
     COLDLINE = "Coldline"
     NEARLINE = "Nearline"

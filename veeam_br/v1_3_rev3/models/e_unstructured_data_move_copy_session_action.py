@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataMoveCopySessionAction(str, Enum):
+class EUnstructuredDataMoveCopySessionAction(StrEnum):
     RETRY = "Retry"
 
     def __str__(self) -> str:

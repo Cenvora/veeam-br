@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOperatingSystem(str, Enum):
+class EOperatingSystem(StrEnum):
     AZURESTACKHCI = "AzureStackHCI"
     LINUX = "Linux"
     UNKNOWN = "Unknown"

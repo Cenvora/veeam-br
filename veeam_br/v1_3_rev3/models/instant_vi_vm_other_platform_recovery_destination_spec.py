@@ -1,17 +1,23 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_instant_vi_vm_recovery_bios_uuid_policy_type import EInstantViVmRecoveryBiosUuidPolicyType
+from ..models.e_instant_vi_vm_recovery_bios_uuid_policy_type import (
+    EInstantViVmRecoveryBiosUuidPolicyType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.instant_vi_vm_recovery_helper_appliance_spec import InstantViVMRecoveryHelperApplianceSpec
-    from ..models.vi_restore_target_network_adapter_mapping_model import ViRestoreTargetNetworkAdapterMappingModel
+    from ..models.instant_vi_vm_recovery_helper_appliance_spec import (
+        InstantViVMRecoveryHelperApplianceSpec,
+    )
+    from ..models.vi_restore_target_network_adapter_mapping_model import (
+        ViRestoreTargetNetworkAdapterMappingModel,
+    )
     from ..models.vmware_object_model import VmwareObjectModel
 
 
@@ -102,9 +108,13 @@ class InstantViVMOtherPlatformRecoveryDestinationSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.instant_vi_vm_recovery_helper_appliance_spec import InstantViVMRecoveryHelperApplianceSpec
-        from ..models.vi_restore_target_network_adapter_mapping_model import ViRestoreTargetNetworkAdapterMappingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.instant_vi_vm_recovery_helper_appliance_spec import (
+            InstantViVMRecoveryHelperApplianceSpec,
+        )
+        from ..models.vi_restore_target_network_adapter_mapping_model import (
+            ViRestoreTargetNetworkAdapterMappingModel,
+        )
         from ..models.vmware_object_model import VmwareObjectModel
 
         d = dict(src_dict)
@@ -131,7 +141,11 @@ class InstantViVMOtherPlatformRecoveryDestinationSpec:
         if _network_mapping is not UNSET:
             network_mapping = []
             for network_mapping_item_data in _network_mapping:
-                network_mapping_item = ViRestoreTargetNetworkAdapterMappingModel.from_dict(network_mapping_item_data)
+                network_mapping_item = (
+                    ViRestoreTargetNetworkAdapterMappingModel.from_dict(
+                        network_mapping_item_data
+                    )
+                )
 
                 network_mapping.append(network_mapping_item)
 
@@ -140,7 +154,9 @@ class InstantViVMOtherPlatformRecoveryDestinationSpec:
         if isinstance(_helper_appliance, Unset):
             helper_appliance = UNSET
         else:
-            helper_appliance = InstantViVMRecoveryHelperApplianceSpec.from_dict(_helper_appliance)
+            helper_appliance = InstantViVMRecoveryHelperApplianceSpec.from_dict(
+                _helper_appliance
+            )
 
         _bios_uuid_policy = d.pop("biosUuidPolicy", UNSET)
         bios_uuid_policy: EInstantViVmRecoveryBiosUuidPolicyType | Unset

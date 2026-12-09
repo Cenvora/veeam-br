@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAntivirusScanResult(str, Enum):
+class EAntivirusScanResult(StrEnum):
     CANCELED = "Canceled"
     CLEAN = "Clean"
     FAILED = "Failed"

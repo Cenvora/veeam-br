@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -79,7 +79,7 @@ class HvHostDiscoverySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.host_component_port_model import HostComponentPortModel
 
         d = dict(src_dict)
@@ -104,7 +104,9 @@ class HvHostDiscoverySpec:
         if isinstance(_credentials_storage_type, Unset):
             credentials_storage_type = UNSET
         else:
-            credentials_storage_type = ECredentialsStorageType(_credentials_storage_type)
+            credentials_storage_type = ECredentialsStorageType(
+                _credentials_storage_type
+            )
 
         _components = d.pop("components", UNSET)
         components: list[HostComponentPortModel] | Unset = UNSET

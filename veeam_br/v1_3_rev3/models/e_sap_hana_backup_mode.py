@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESapHanaBackupMode(str, Enum):
+class ESapHanaBackupMode(StrEnum):
     DIFFERENTIAL = "Differential"
     INCREMENTAL = "Incremental"
 

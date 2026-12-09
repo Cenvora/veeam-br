@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EIndicatorOfCompromiseMonitoringStatus(str, Enum):
+class EIndicatorOfCompromiseMonitoringStatus(StrEnum):
     ACTIVE = "Active"
     DISABLED = "Disabled"
 

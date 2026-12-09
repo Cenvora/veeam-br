@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -109,7 +109,7 @@ class WindowsHostModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.managed_host_ports_model import ManagedHostPortsModel
 
         d = dict(src_dict)
@@ -123,7 +123,9 @@ class WindowsHostModel:
 
         status = EManagedServersStatus(d.pop("status"))
 
-        credentials_storage_type = ECredentialsStorageType(d.pop("credentialsStorageType"))
+        credentials_storage_type = ECredentialsStorageType(
+            d.pop("credentialsStorageType")
+        )
 
         _credentials_id = d.pop("credentialsId", UNSET)
         credentials_id: UUID | Unset

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,10 +10,16 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.amazon_s3_storage_account_import_model import AmazonS3StorageAccountImportModel
+    from ..models.amazon_s3_storage_account_import_model import (
+        AmazonS3StorageAccountImportModel,
+    )
     from ..models.amazon_s3_storage_bucket_model import AmazonS3StorageBucketModel
-    from ..models.amazon_s3_storage_proxy_appliance_model import AmazonS3StorageProxyApplianceModel
-    from ..models.mount_servers_settings_import_spec import MountServersSettingsImportSpec
+    from ..models.amazon_s3_storage_proxy_appliance_model import (
+        AmazonS3StorageProxyApplianceModel,
+    )
+    from ..models.mount_servers_settings_import_spec import (
+        MountServersSettingsImportSpec,
+    )
 
 
 T = TypeVar("T", bound="AmazonS3StorageImportSpec")
@@ -97,11 +103,17 @@ class AmazonS3StorageImportSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.amazon_s3_storage_account_import_model import AmazonS3StorageAccountImportModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.amazon_s3_storage_account_import_model import (
+            AmazonS3StorageAccountImportModel,
+        )
         from ..models.amazon_s3_storage_bucket_model import AmazonS3StorageBucketModel
-        from ..models.amazon_s3_storage_proxy_appliance_model import AmazonS3StorageProxyApplianceModel
-        from ..models.mount_servers_settings_import_spec import MountServersSettingsImportSpec
+        from ..models.amazon_s3_storage_proxy_appliance_model import (
+            AmazonS3StorageProxyApplianceModel,
+        )
+        from ..models.mount_servers_settings_import_spec import (
+            MountServersSettingsImportSpec,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -132,7 +144,9 @@ class AmazonS3StorageImportSpec:
         if isinstance(_proxy_appliance, Unset):
             proxy_appliance = UNSET
         else:
-            proxy_appliance = AmazonS3StorageProxyApplianceModel.from_dict(_proxy_appliance)
+            proxy_appliance = AmazonS3StorageProxyApplianceModel.from_dict(
+                _proxy_appliance
+            )
 
         amazon_s3_storage_import_spec = cls(
             name=name,

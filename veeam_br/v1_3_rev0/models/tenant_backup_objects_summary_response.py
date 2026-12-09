@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -73,11 +73,15 @@ class TenantBackupObjectsSummaryResponse:
 
         unified_role_assignment_schedules = self.unified_role_assignment_schedules
 
-        unified_role_assignment_schedule_instances = self.unified_role_assignment_schedule_instances
+        unified_role_assignment_schedule_instances = (
+            self.unified_role_assignment_schedule_instances
+        )
 
         unified_role_eligibility_schedules = self.unified_role_eligibility_schedules
 
-        unified_role_eligibility_schedule_instances = self.unified_role_eligibility_schedule_instances
+        unified_role_eligibility_schedule_instances = (
+            self.unified_role_eligibility_schedule_instances
+        )
 
         conditional_access_policies = self.conditional_access_policies
 
@@ -106,7 +110,7 @@ class TenantBackupObjectsSummaryResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         azure_tenant_id = d.pop("azureTenantId")
 
@@ -130,11 +134,15 @@ class TenantBackupObjectsSummaryResponse:
 
         unified_role_assignment_schedules = d.pop("unifiedRoleAssignmentSchedules")
 
-        unified_role_assignment_schedule_instances = d.pop("unifiedRoleAssignmentScheduleInstances")
+        unified_role_assignment_schedule_instances = d.pop(
+            "unifiedRoleAssignmentScheduleInstances"
+        )
 
         unified_role_eligibility_schedules = d.pop("unifiedRoleEligibilitySchedules")
 
-        unified_role_eligibility_schedule_instances = d.pop("unifiedRoleEligibilityScheduleInstances")
+        unified_role_eligibility_schedule_instances = d.pop(
+            "unifiedRoleEligibilityScheduleInstances"
+        )
 
         conditional_access_policies = d.pop("conditionalAccessPolicies")
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPeriodicallyKinds(str, Enum):
+class EPeriodicallyKinds(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

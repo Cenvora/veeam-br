@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EReplicaState(str, Enum):
+class EReplicaState(StrEnum):
     FAILBACK = "Failback"
     FAILEDFAILOVER = "FailedFailover"
     FAILOVER = "Failover"

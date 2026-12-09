@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureInstantVMRecoverySwitchoverType(str, Enum):
+class EAzureInstantVMRecoverySwitchoverType(StrEnum):
     AUTO = "Auto"
     MANUAL = "Manual"
     SCHEDULED = "Scheduled"

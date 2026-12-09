@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.object_restore_point_network_info_model import ObjectRestorePointNetworkInfoModel
+    from ..models.object_restore_point_network_info_model import (
+        ObjectRestorePointNetworkInfoModel,
+    )
     from ..models.vmware_object_model import VmwareObjectModel
 
 
@@ -44,12 +46,16 @@ class InstantViVMRecoveryNetworkMappingSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.object_restore_point_network_info_model import ObjectRestorePointNetworkInfoModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.object_restore_point_network_info_model import (
+            ObjectRestorePointNetworkInfoModel,
+        )
         from ..models.vmware_object_model import VmwareObjectModel
 
         d = dict(src_dict)
-        source_network = ObjectRestorePointNetworkInfoModel.from_dict(d.pop("sourceNetwork"))
+        source_network = ObjectRestorePointNetworkInfoModel.from_dict(
+            d.pop("sourceNetwork")
+        )
 
         target_network = VmwareObjectModel.from_dict(d.pop("targetNetwork"))
 

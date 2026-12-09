@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +12,9 @@ from ..models.pre_installed_agents_protection_group_package_spec_format import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.pre_installed_agents_packages_model import PreInstalledAgentsPackagesModel
+    from ..models.pre_installed_agents_packages_model import (
+        PreInstalledAgentsPackagesModel,
+    )
 
 
 T = TypeVar("T", bound="PreInstalledAgentsProtectionGroupPackageSpec")
@@ -71,8 +73,10 @@ class PreInstalledAgentsProtectionGroupPackageSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.pre_installed_agents_packages_model import PreInstalledAgentsPackagesModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pre_installed_agents_packages_model import (
+            PreInstalledAgentsPackagesModel,
+        )
 
         d = dict(src_dict)
         format_ = PreInstalledAgentsProtectionGroupPackageSpecFormat(d.pop("format"))

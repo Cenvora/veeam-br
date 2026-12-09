@@ -4,7 +4,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -15,7 +15,9 @@ from ...models.e_session_result import ESessionResult
 from ...models.e_session_state import ESessionState
 from ...models.e_session_type import ESessionType
 from ...models.e_task_session_type import ETaskSessionType
-from ...models.e_task_sessions_filters_order_column import ETaskSessionsFiltersOrderColumn
+from ...models.e_task_sessions_filters_order_column import (
+    ETaskSessionsFiltersOrderColumn,
+)
 from ...models.error import Error
 from ...models.task_sessions_result import TaskSessionsResult
 from ...types import UNSET, Response, Unset
@@ -144,7 +146,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | TaskSessionsResult | None:
     if response.status_code == 200:
         response_200 = TaskSessionsResult.from_dict(response.json())
@@ -173,7 +175,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | TaskSessionsResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -238,7 +240,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | TaskSessionsResult]
@@ -328,7 +330,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | TaskSessionsResult
@@ -413,7 +415,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | TaskSessionsResult]
@@ -501,7 +503,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | TaskSessionsResult

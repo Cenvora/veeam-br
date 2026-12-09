@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFailoverPlanType(str, Enum):
+class EFailoverPlanType(StrEnum):
     VMWARE = "Vmware"
 
     def __str__(self) -> str:

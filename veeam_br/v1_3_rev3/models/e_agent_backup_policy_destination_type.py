@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentBackupPolicyDestinationType(str, Enum):
+class EAgentBackupPolicyDestinationType(StrEnum):
     BACKUPREPOSITORY = "BackupRepository"
     CLOUDCONNECTREPOSITORY = "CloudConnectRepository"
     LOCALSTORAGE = "LocalStorage"

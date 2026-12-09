@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFailoverPlansFiltersOrderColumn(str, Enum):
+class EFailoverPlansFiltersOrderColumn(StrEnum):
     NAME = "Name"
 
     def __str__(self) -> str:

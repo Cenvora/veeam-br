@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -60,8 +60,10 @@ class S3CompatibleStorageAccountModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.object_storage_connection_model import ObjectStorageConnectionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.object_storage_connection_model import (
+            ObjectStorageConnectionModel,
+        )
 
         d = dict(src_dict)
         service_point = d.pop("servicePoint")
@@ -75,7 +77,9 @@ class S3CompatibleStorageAccountModel:
         if isinstance(_connection_settings, Unset):
             connection_settings = UNSET
         else:
-            connection_settings = ObjectStorageConnectionModel.from_dict(_connection_settings)
+            connection_settings = ObjectStorageConnectionModel.from_dict(
+                _connection_settings
+            )
 
         s3_compatible_storage_account_model = cls(
             service_point=service_point,

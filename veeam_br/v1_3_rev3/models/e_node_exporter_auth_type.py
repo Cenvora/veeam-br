@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ENodeExporterAuthType(str, Enum):
+class ENodeExporterAuthType(StrEnum):
     NONE = "None"
     USERNAMEPASSWORD = "UsernamePassword"
 

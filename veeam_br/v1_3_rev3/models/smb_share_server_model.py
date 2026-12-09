@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_unstructured_data_server_type import EUnstructuredDataServerType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.smb_share_server_advanced_settings_model import SMBShareServerAdvancedSettingsModel
+    from ..models.smb_share_server_advanced_settings_model import (
+        SMBShareServerAdvancedSettingsModel,
+    )
     from ..models.smb_share_server_processing_model import SMBShareServerProcessingModel
 
 
@@ -20,14 +22,14 @@ T = TypeVar("T", bound="SMBShareServerModel")
 
 @_attrs_define
 class SMBShareServerModel:
-    r"""SMB share.
+    """SMB share.
 
     Attributes:
         id (UUID): ID of the unstructured data server.
         type_ (EUnstructuredDataServerType): Type of unstructured data server.
-        path (str): Path to the SMB file share. For an `SMBShare` server, the path is in the `\\server\folder` format.
-            For a `SANSMBShare` server, the path is the name of the file share on the NAS filer, for example,
-            `netapp01.tech.local\svm01:\finance`.
+        path (str): Path to the SMB file share. For an `SMBShare` server, the path is in the `\\\\server\\folder`
+            format. For a `SANSMBShare` server, the path is the name of the file share on the NAS filer, for example,
+            `netapp01.tech.local\\svm01:\\finance`.
         processing (SMBShareServerProcessingModel): SMB share processing options.
         name (str | Unset): DNS name of the SMB share.
         access_credentials_required (bool | Unset): If `true`, credentials are required to access the share.
@@ -89,9 +91,13 @@ class SMBShareServerModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.smb_share_server_advanced_settings_model import SMBShareServerAdvancedSettingsModel
-        from ..models.smb_share_server_processing_model import SMBShareServerProcessingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.smb_share_server_advanced_settings_model import (
+            SMBShareServerAdvancedSettingsModel,
+        )
+        from ..models.smb_share_server_processing_model import (
+            SMBShareServerProcessingModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -118,7 +124,9 @@ class SMBShareServerModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = SMBShareServerAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = SMBShareServerAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         smb_share_server_model = cls(
             id=id,

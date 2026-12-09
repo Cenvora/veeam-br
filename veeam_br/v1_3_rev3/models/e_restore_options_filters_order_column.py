@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERestoreOptionsFiltersOrderColumn(str, Enum):
+class ERestoreOptionsFiltersOrderColumn(StrEnum):
     CODE = "Code"
     DESCRIPTION = "Description"
     GROUP = "Group"

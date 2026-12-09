@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELoginGrantType(str, Enum):
+class ELoginGrantType(StrEnum):
     AUTHORIZATION_CODE = "Authorization_code"
     CLIENT_CREDENTIALS = "client_credentials"
     PASSWORD = "Password"

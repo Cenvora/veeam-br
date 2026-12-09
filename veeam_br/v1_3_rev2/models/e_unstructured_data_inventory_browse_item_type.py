@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataInventoryBrowseItemType(str, Enum):
+class EUnstructuredDataInventoryBrowseItemType(StrEnum):
     DRIVE = "Drive"
     FILE = "File"
     FOLDER = "Folder"

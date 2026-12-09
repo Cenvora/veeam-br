@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESangforHciInventoryType(str, Enum):
+class ESangforHciInventoryType(StrEnum):
     CLUSTER = "Cluster"
     SANGFORCLOUDPLATFORM = "SangforCloudPlatform"
     VIRTUALMACHINE = "VirtualMachine"

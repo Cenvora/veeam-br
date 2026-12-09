@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupProxyTransportMode(str, Enum):
+class EBackupProxyTransportMode(StrEnum):
     AUTO = "auto"
     DIRECTACCESS = "directAccess"
     NETWORK = "network"

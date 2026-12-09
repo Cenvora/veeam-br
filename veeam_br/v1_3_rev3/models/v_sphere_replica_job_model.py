@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,13 +12,25 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.backup_schedule_model import BackupScheduleModel
-    from ..models.replica_job_guest_processing_model import ReplicaJobGuestProcessingModel
+    from ..models.replica_job_guest_processing_model import (
+        ReplicaJobGuestProcessingModel,
+    )
     from ..models.replica_job_re_ip_rules_model import ReplicaJobReIpRulesModel
-    from ..models.v_sphere_replica_job_data_transfer_model import VSphereReplicaJobDataTransferModel
-    from ..models.v_sphere_replica_job_destination_model import VSphereReplicaJobDestinationModel
-    from ..models.v_sphere_replica_job_network_mapping_model import VSphereReplicaJobNetworkMappingModel
-    from ..models.v_sphere_replica_job_settings_model import VSphereReplicaJobSettingsModel
-    from ..models.v_sphere_replica_job_virtual_machines_model import VSphereReplicaJobVirtualMachinesModel
+    from ..models.v_sphere_replica_job_data_transfer_model import (
+        VSphereReplicaJobDataTransferModel,
+    )
+    from ..models.v_sphere_replica_job_destination_model import (
+        VSphereReplicaJobDestinationModel,
+    )
+    from ..models.v_sphere_replica_job_network_mapping_model import (
+        VSphereReplicaJobNetworkMappingModel,
+    )
+    from ..models.v_sphere_replica_job_settings_model import (
+        VSphereReplicaJobSettingsModel,
+    )
+    from ..models.v_sphere_replica_job_virtual_machines_model import (
+        VSphereReplicaJobVirtualMachinesModel,
+    )
     from ..models.v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 
 
@@ -150,15 +162,27 @@ class VSphereReplicaJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_schedule_model import BackupScheduleModel
-        from ..models.replica_job_guest_processing_model import ReplicaJobGuestProcessingModel
+        from ..models.replica_job_guest_processing_model import (
+            ReplicaJobGuestProcessingModel,
+        )
         from ..models.replica_job_re_ip_rules_model import ReplicaJobReIpRulesModel
-        from ..models.v_sphere_replica_job_data_transfer_model import VSphereReplicaJobDataTransferModel
-        from ..models.v_sphere_replica_job_destination_model import VSphereReplicaJobDestinationModel
-        from ..models.v_sphere_replica_job_network_mapping_model import VSphereReplicaJobNetworkMappingModel
-        from ..models.v_sphere_replica_job_settings_model import VSphereReplicaJobSettingsModel
-        from ..models.v_sphere_replica_job_virtual_machines_model import VSphereReplicaJobVirtualMachinesModel
+        from ..models.v_sphere_replica_job_data_transfer_model import (
+            VSphereReplicaJobDataTransferModel,
+        )
+        from ..models.v_sphere_replica_job_destination_model import (
+            VSphereReplicaJobDestinationModel,
+        )
+        from ..models.v_sphere_replica_job_network_mapping_model import (
+            VSphereReplicaJobNetworkMappingModel,
+        )
+        from ..models.v_sphere_replica_job_settings_model import (
+            VSphereReplicaJobSettingsModel,
+        )
+        from ..models.v_sphere_replica_job_virtual_machines_model import (
+            VSphereReplicaJobVirtualMachinesModel,
+        )
         from ..models.v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 
         d = dict(src_dict)
@@ -170,7 +194,9 @@ class VSphereReplicaJobModel:
 
         description = d.pop("description")
 
-        virtual_machines = VSphereReplicaJobVirtualMachinesModel.from_dict(d.pop("virtualMachines"))
+        virtual_machines = VSphereReplicaJobVirtualMachinesModel.from_dict(
+            d.pop("virtualMachines")
+        )
 
         destination = VSphereReplicaJobDestinationModel.from_dict(d.pop("destination"))
 
@@ -183,7 +209,9 @@ class VSphereReplicaJobModel:
         if _network is not UNSET:
             network = []
             for network_item_data in _network:
-                network_item = VSphereReplicaJobNetworkMappingModel.from_dict(network_item_data)
+                network_item = VSphereReplicaJobNetworkMappingModel.from_dict(
+                    network_item_data
+                )
 
                 network.append(network_item)
 
@@ -220,7 +248,9 @@ class VSphereReplicaJobModel:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = ReplicaJobGuestProcessingModel.from_dict(_guest_processing)
+            guest_processing = ReplicaJobGuestProcessingModel.from_dict(
+                _guest_processing
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupScheduleModel | Unset

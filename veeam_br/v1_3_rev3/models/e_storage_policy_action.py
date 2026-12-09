@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStoragePolicyAction(str, Enum):
+class EStoragePolicyAction(StrEnum):
     CURRENT = "Current"
     DEFAULT = "Default"
     STORED = "Stored"

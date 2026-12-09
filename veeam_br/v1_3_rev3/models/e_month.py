@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EMonth(str, Enum):
+class EMonth(StrEnum):
     APRIL = "April"
     AUGUST = "August"
     DECEMBER = "December"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -61,8 +61,10 @@ class GoogleComputeRegionBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.google_compute_machine_type_model import GoogleComputeMachineTypeModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.google_compute_machine_type_model import (
+            GoogleComputeMachineTypeModel,
+        )
         from ..models.google_vpc_browser_model import GoogleVPCBrowserModel
 
         d = dict(src_dict)
@@ -82,7 +84,9 @@ class GoogleComputeRegionBrowserModel:
         if _machine_types is not UNSET:
             machine_types = []
             for machine_types_item_data in _machine_types:
-                machine_types_item = GoogleComputeMachineTypeModel.from_dict(machine_types_item_data)
+                machine_types_item = GoogleComputeMachineTypeModel.from_dict(
+                    machine_types_item_data
+                )
 
                 machine_types.append(machine_types_item)
 

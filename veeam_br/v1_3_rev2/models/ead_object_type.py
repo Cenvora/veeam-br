@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EADObjectType(str, Enum):
+class EADObjectType(StrEnum):
     CLUSTER = "Cluster"
     COMPUTER = "Computer"
     CONTAINER = "Container"

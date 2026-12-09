@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECreatingSuspiciousActivitySeverity(str, Enum):
+class ECreatingSuspiciousActivitySeverity(StrEnum):
     INFECTED = "Infected"
     SUSPICIOUS = "Suspicious"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIDTenantItemChangeType(str, Enum):
+class EEntraIDTenantItemChangeType(StrEnum):
     ADDED = "Added"
     DELETED = "Deleted"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureInstantRecoveryMountState(str, Enum):
+class EAzureInstantRecoveryMountState(StrEnum):
     MIGRATING = "Migrating"
     READY = "Ready"
     READYTOSWITCH = "ReadyToSwitch"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUserFiltersOrderColumn(str, Enum):
+class EUserFiltersOrderColumn(StrEnum):
     ISSERVICEACCOUNT = "IsServiceAccount"
     MFAENABLED = "MfaEnabled"
     NAME = "Name"

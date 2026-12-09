@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESizeUnit(str, Enum):
+class ESizeUnit(StrEnum):
     BYTE = "Byte"
     GB = "Gb"
     KB = "Kb"

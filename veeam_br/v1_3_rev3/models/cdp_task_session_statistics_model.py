@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,8 +15,12 @@ if TYPE_CHECKING:
     from ..models.cdp_last_sync_statistics_model import CdpLastSyncStatisticsModel
     from ..models.cdp_rpo_statistics_model import CdpRpoStatisticsModel
     from ..models.cdp_sync_data_statistics_model import CdpSyncDataStatisticsModel
-    from ..models.cdp_sync_duration_statistics_model import CdpSyncDurationStatisticsModel
-    from ..models.cdp_sync_sessions_statistics_model import CdpSyncSessionsStatisticsModel
+    from ..models.cdp_sync_duration_statistics_model import (
+        CdpSyncDurationStatisticsModel,
+    )
+    from ..models.cdp_sync_sessions_statistics_model import (
+        CdpSyncSessionsStatisticsModel,
+    )
     from ..models.cdp_throughput_model import CdpThroughputModel
 
 
@@ -107,14 +111,20 @@ class CdpTaskSessionStatisticsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cdp_bottleneck_statistics_model import CdpBottleneckStatisticsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cdp_bottleneck_statistics_model import (
+            CdpBottleneckStatisticsModel,
+        )
         from ..models.cdp_data_statistics_model import CdpDataStatisticsModel
         from ..models.cdp_last_sync_statistics_model import CdpLastSyncStatisticsModel
         from ..models.cdp_rpo_statistics_model import CdpRpoStatisticsModel
         from ..models.cdp_sync_data_statistics_model import CdpSyncDataStatisticsModel
-        from ..models.cdp_sync_duration_statistics_model import CdpSyncDurationStatisticsModel
-        from ..models.cdp_sync_sessions_statistics_model import CdpSyncSessionsStatisticsModel
+        from ..models.cdp_sync_duration_statistics_model import (
+            CdpSyncDurationStatisticsModel,
+        )
+        from ..models.cdp_sync_sessions_statistics_model import (
+            CdpSyncSessionsStatisticsModel,
+        )
         from ..models.cdp_throughput_model import CdpThroughputModel
 
         d = dict(src_dict)

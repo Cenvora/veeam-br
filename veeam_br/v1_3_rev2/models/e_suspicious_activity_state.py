@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESuspiciousActivityState(str, Enum):
+class ESuspiciousActivityState(StrEnum):
     CREATED = "Created"
     FALSEPOSITIVE = "FalsePositive"
 

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_flr_item_state_type import EFlrItemStateType
 from ..models.e_flr_item_type import EFlrItemType
@@ -82,7 +81,7 @@ class FlrBrowserItemModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         display_name = d.pop("displayName")
 
@@ -92,9 +91,9 @@ class FlrBrowserItemModel:
 
         size = d.pop("size")
 
-        creation_date = isoparse(d.pop("creationDate"))
+        creation_date = datetime.datetime.fromisoformat(d.pop("creationDate"))
 
-        modified_date = isoparse(d.pop("modifiedDate"))
+        modified_date = datetime.datetime.fromisoformat(d.pop("modifiedDate"))
 
         item_state = EFlrItemStateType(d.pop("itemState"))
 

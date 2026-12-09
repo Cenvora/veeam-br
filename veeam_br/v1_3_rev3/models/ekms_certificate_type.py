@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EKMSCertificateType(str, Enum):
+class EKMSCertificateType(StrEnum):
     CLIENT = "Client"
     SERVER = "Server"
 

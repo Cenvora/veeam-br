@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobType(str, Enum):
+class EJobType(StrEnum):
     APPLICATIONBACKUPCOPY = "ApplicationBackupCopy"
     BACKUPCOPY = "BackupCopy"
     CLOUDBACKUPAWS = "CloudBackupAWS"

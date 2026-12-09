@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupIOControlLevel(str, Enum):
+class EBackupIOControlLevel(StrEnum):
     HIGH = "High"
     HIGHEST = "Highest"
     LOW = "Low"

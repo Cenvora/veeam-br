@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.azure_compute_cloud_credentials_deployment_model import AzureComputeCloudCredentialsDeploymentModel
-    from ..models.azure_compute_cloud_credentials_subscription_spec import AzureComputeCloudCredentialsSubscriptionSpec
+    from ..models.azure_compute_cloud_credentials_deployment_model import (
+        AzureComputeCloudCredentialsDeploymentModel,
+    )
+    from ..models.azure_compute_cloud_credentials_subscription_spec import (
+        AzureComputeCloudCredentialsSubscriptionSpec,
+    )
 
 
 T = TypeVar("T", bound="AzureComputeCredentialsExistingAccountSpec")
@@ -45,7 +49,7 @@ class AzureComputeCredentialsExistingAccountSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_compute_cloud_credentials_deployment_model import (
             AzureComputeCloudCredentialsDeploymentModel,
         )
@@ -54,9 +58,13 @@ class AzureComputeCredentialsExistingAccountSpec:
         )
 
         d = dict(src_dict)
-        deployment = AzureComputeCloudCredentialsDeploymentModel.from_dict(d.pop("deployment"))
+        deployment = AzureComputeCloudCredentialsDeploymentModel.from_dict(
+            d.pop("deployment")
+        )
 
-        subscription = AzureComputeCloudCredentialsSubscriptionSpec.from_dict(d.pop("subscription"))
+        subscription = AzureComputeCloudCredentialsSubscriptionSpec.from_dict(
+            d.pop("subscription")
+        )
 
         azure_compute_credentials_existing_account_spec = cls(
             deployment=deployment,

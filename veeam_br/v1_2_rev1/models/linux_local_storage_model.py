@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.linux_local_repository_settings_model import LinuxLocalRepositorySettingsModel
+    from ..models.linux_local_repository_settings_model import (
+        LinuxLocalRepositorySettingsModel,
+    )
     from ..models.mount_server_settings_model import MountServerSettingsModel
 
 
@@ -80,8 +82,10 @@ class LinuxLocalStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.linux_local_repository_settings_model import LinuxLocalRepositorySettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.linux_local_repository_settings_model import (
+            LinuxLocalRepositorySettingsModel,
+        )
         from ..models.mount_server_settings_model import MountServerSettingsModel
 
         d = dict(src_dict)

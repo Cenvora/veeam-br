@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,10 +12,14 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.azure_compute_name_model import AzureComputeNameModel
     from ..models.azure_compute_network_model import AzureComputeNetworkModel
-    from ..models.azure_compute_resource_group_model import AzureComputeResourceGroupModel
+    from ..models.azure_compute_resource_group_model import (
+        AzureComputeResourceGroupModel,
+    )
     from ..models.azure_compute_subscription_model import AzureComputeSubscriptionModel
     from ..models.azure_compute_vm_size_model import AzureComputeVMSizeModel
-    from ..models.azure_instant_vm_recovery_appliance_model import AzureInstantVMRecoveryApplianceModel
+    from ..models.azure_instant_vm_recovery_appliance_model import (
+        AzureInstantVMRecoveryApplianceModel,
+    )
 
 
 T = TypeVar("T", bound="AzureInstantVMRecoverySpec")
@@ -93,13 +97,19 @@ class AzureInstantVMRecoverySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_compute_name_model import AzureComputeNameModel
         from ..models.azure_compute_network_model import AzureComputeNetworkModel
-        from ..models.azure_compute_resource_group_model import AzureComputeResourceGroupModel
-        from ..models.azure_compute_subscription_model import AzureComputeSubscriptionModel
+        from ..models.azure_compute_resource_group_model import (
+            AzureComputeResourceGroupModel,
+        )
+        from ..models.azure_compute_subscription_model import (
+            AzureComputeSubscriptionModel,
+        )
         from ..models.azure_compute_vm_size_model import AzureComputeVMSizeModel
-        from ..models.azure_instant_vm_recovery_appliance_model import AzureInstantVMRecoveryApplianceModel
+        from ..models.azure_instant_vm_recovery_appliance_model import (
+            AzureInstantVMRecoveryApplianceModel,
+        )
 
         d = dict(src_dict)
         restore_point_id = UUID(d.pop("restorePointId"))
@@ -108,7 +118,9 @@ class AzureInstantVMRecoverySpec:
 
         vm_size = AzureComputeVMSizeModel.from_dict(d.pop("vmSize"))
 
-        resource_group = AzureComputeResourceGroupModel.from_dict(d.pop("resourceGroup"))
+        resource_group = AzureComputeResourceGroupModel.from_dict(
+            d.pop("resourceGroup")
+        )
 
         network = AzureComputeNetworkModel.from_dict(d.pop("network"))
 

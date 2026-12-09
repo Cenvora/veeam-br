@@ -3,11 +3,13 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.entra_id_tenant_item_recursive_comparison_spec import EntraIdTenantItemRecursiveComparisonSpec
+from ...models.entra_id_tenant_item_recursive_comparison_spec import (
+    EntraIdTenantItemRecursiveComparisonSpec,
+)
 from ...models.entra_id_tenant_item_start_recursive_comparison_model import (
     EntraIdTenantItemStartRecursiveComparisonModel,
 )
@@ -40,10 +42,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> EntraIdTenantItemStartRecursiveComparisonModel | Error | None:
     if response.status_code == 200:
-        response_200 = EntraIdTenantItemStartRecursiveComparisonModel.from_dict(response.json())
+        response_200 = EntraIdTenantItemStartRecursiveComparisonModel.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -74,7 +78,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[EntraIdTenantItemStartRecursiveComparisonModel | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -91,7 +95,7 @@ def sync_detailed(
     body: EntraIdTenantItemRecursiveComparisonSpec,
     x_api_version: str = "1.2-rev1",
 ) -> Response[EntraIdTenantItemStartRecursiveComparisonModel | Error]:
-    r"""Start Comparing Microsoft Entra ID Conditional Access Policy
+    """Start Comparing Microsoft Entra ID Conditional Access Policy
 
      The HTTP POST request to the `/api/v1/backupBrowser/entraIdTenant/{sessionId}/StartRecursiveCompare`
     path allows you to start a recursive comparison of the properties of a Microsoft Entra ID
@@ -103,7 +107,7 @@ def sync_detailed(
     state to `Success`. To get the comparison results, send the [Get Comparison Results for Microsoft
     Entra ID Conditional Access
     Policy](#tag/BackupBrowsers/operation/GetRecursiveComparisonEntraIdTenantItemResult) request.
-    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>\"
+    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>"
 
     Args:
         session_id (UUID):
@@ -112,7 +116,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EntraIdTenantItemStartRecursiveComparisonModel | Error]
@@ -138,7 +142,7 @@ def sync(
     body: EntraIdTenantItemRecursiveComparisonSpec,
     x_api_version: str = "1.2-rev1",
 ) -> EntraIdTenantItemStartRecursiveComparisonModel | Error | None:
-    r"""Start Comparing Microsoft Entra ID Conditional Access Policy
+    """Start Comparing Microsoft Entra ID Conditional Access Policy
 
      The HTTP POST request to the `/api/v1/backupBrowser/entraIdTenant/{sessionId}/StartRecursiveCompare`
     path allows you to start a recursive comparison of the properties of a Microsoft Entra ID
@@ -150,7 +154,7 @@ def sync(
     state to `Success`. To get the comparison results, send the [Get Comparison Results for Microsoft
     Entra ID Conditional Access
     Policy](#tag/BackupBrowsers/operation/GetRecursiveComparisonEntraIdTenantItemResult) request.
-    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>\"
+    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>"
 
     Args:
         session_id (UUID):
@@ -159,7 +163,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EntraIdTenantItemStartRecursiveComparisonModel | Error
@@ -180,7 +184,7 @@ async def asyncio_detailed(
     body: EntraIdTenantItemRecursiveComparisonSpec,
     x_api_version: str = "1.2-rev1",
 ) -> Response[EntraIdTenantItemStartRecursiveComparisonModel | Error]:
-    r"""Start Comparing Microsoft Entra ID Conditional Access Policy
+    """Start Comparing Microsoft Entra ID Conditional Access Policy
 
      The HTTP POST request to the `/api/v1/backupBrowser/entraIdTenant/{sessionId}/StartRecursiveCompare`
     path allows you to start a recursive comparison of the properties of a Microsoft Entra ID
@@ -192,7 +196,7 @@ async def asyncio_detailed(
     state to `Success`. To get the comparison results, send the [Get Comparison Results for Microsoft
     Entra ID Conditional Access
     Policy](#tag/BackupBrowsers/operation/GetRecursiveComparisonEntraIdTenantItemResult) request.
-    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>\"
+    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>"
 
     Args:
         session_id (UUID):
@@ -201,7 +205,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EntraIdTenantItemStartRecursiveComparisonModel | Error]
@@ -225,7 +229,7 @@ async def asyncio(
     body: EntraIdTenantItemRecursiveComparisonSpec,
     x_api_version: str = "1.2-rev1",
 ) -> EntraIdTenantItemStartRecursiveComparisonModel | Error | None:
-    r"""Start Comparing Microsoft Entra ID Conditional Access Policy
+    """Start Comparing Microsoft Entra ID Conditional Access Policy
 
      The HTTP POST request to the `/api/v1/backupBrowser/entraIdTenant/{sessionId}/StartRecursiveCompare`
     path allows you to start a recursive comparison of the properties of a Microsoft Entra ID
@@ -237,7 +241,7 @@ async def asyncio(
     state to `Success`. To get the comparison results, send the [Get Comparison Results for Microsoft
     Entra ID Conditional Access
     Policy](#tag/BackupBrowsers/operation/GetRecursiveComparisonEntraIdTenantItemResult) request.
-    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>\"
+    </p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore Operator.</p>"
 
     Args:
         session_id (UUID):
@@ -246,7 +250,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EntraIdTenantItemStartRecursiveComparisonModel | Error

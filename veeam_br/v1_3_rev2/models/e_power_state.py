@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPowerState(str, Enum):
+class EPowerState(StrEnum):
     POWEREDOFF = "PoweredOff"
     POWEREDON = "PoweredOn"
     SUSPENDED = "Suspended"

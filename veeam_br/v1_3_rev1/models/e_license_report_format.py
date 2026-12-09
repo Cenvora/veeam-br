@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELicenseReportFormat(str, Enum):
+class ELicenseReportFormat(StrEnum):
     HTML = "Html"
     JSON = "Json"
     PDF = "Pdf"

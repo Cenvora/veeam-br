@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agent_guest_file_system_indexing_model import AgentGuestFileSystemIndexingModel
+    from ..models.agent_guest_file_system_indexing_model import (
+        AgentGuestFileSystemIndexingModel,
+    )
     from ..models.windows_agent_backup_application_aware_processing_model import (
         WindowsAgentBackupApplicationAwareProcessingModel,
     )
@@ -28,7 +30,9 @@ class WindowsAgentBackupJobGuestProcessingModel:
         guest_fs_indexing (AgentGuestFileSystemIndexingModel | Unset): Guest OS file indexing.
     """
 
-    app_aware_processing: WindowsAgentBackupApplicationAwareProcessingModel | Unset = UNSET
+    app_aware_processing: WindowsAgentBackupApplicationAwareProcessingModel | Unset = (
+        UNSET
+    )
     guest_fs_indexing: AgentGuestFileSystemIndexingModel | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,8 +56,10 @@ class WindowsAgentBackupJobGuestProcessingModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_guest_file_system_indexing_model import AgentGuestFileSystemIndexingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_guest_file_system_indexing_model import (
+            AgentGuestFileSystemIndexingModel,
+        )
         from ..models.windows_agent_backup_application_aware_processing_model import (
             WindowsAgentBackupApplicationAwareProcessingModel,
         )
@@ -64,14 +70,20 @@ class WindowsAgentBackupJobGuestProcessingModel:
         if isinstance(_app_aware_processing, Unset):
             app_aware_processing = UNSET
         else:
-            app_aware_processing = WindowsAgentBackupApplicationAwareProcessingModel.from_dict(_app_aware_processing)
+            app_aware_processing = (
+                WindowsAgentBackupApplicationAwareProcessingModel.from_dict(
+                    _app_aware_processing
+                )
+            )
 
         _guest_fs_indexing = d.pop("guestFSIndexing", UNSET)
         guest_fs_indexing: AgentGuestFileSystemIndexingModel | Unset
         if isinstance(_guest_fs_indexing, Unset):
             guest_fs_indexing = UNSET
         else:
-            guest_fs_indexing = AgentGuestFileSystemIndexingModel.from_dict(_guest_fs_indexing)
+            guest_fs_indexing = AgentGuestFileSystemIndexingModel.from_dict(
+                _guest_fs_indexing
+            )
 
         windows_agent_backup_job_guest_processing_model = cls(
             app_aware_processing=app_aware_processing,

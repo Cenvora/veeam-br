@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.sure_backup_job_notification_settings_model import SureBackupJobNotificationSettingsModel
+    from ..models.sure_backup_job_notification_settings_model import (
+        SureBackupJobNotificationSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="SureBackupJobVerificationOptionsModel")
@@ -73,8 +75,10 @@ class SureBackupJobVerificationOptionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.sure_backup_job_notification_settings_model import SureBackupJobNotificationSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.sure_backup_job_notification_settings_model import (
+            SureBackupJobNotificationSettingsModel,
+        )
 
         d = dict(src_dict)
         malware_scan_enabled = d.pop("malwareScanEnabled")
@@ -92,7 +96,9 @@ class SureBackupJobVerificationOptionsModel:
         if isinstance(_notifications, Unset):
             notifications = UNSET
         else:
-            notifications = SureBackupJobNotificationSettingsModel.from_dict(_notifications)
+            notifications = SureBackupJobNotificationSettingsModel.from_dict(
+                _notifications
+            )
 
         sure_backup_job_verification_options_model = cls(
             malware_scan_enabled=malware_scan_enabled,

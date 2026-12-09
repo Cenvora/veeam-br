@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrType(str, Enum):
+class EFlrType(StrEnum):
     LINUX = "Linux"
     WINDOWS = "Windows"
 

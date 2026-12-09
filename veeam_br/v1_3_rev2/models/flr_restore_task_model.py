@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_task_result import ETaskResult
 from ..models.e_task_state import ETaskState
@@ -98,7 +97,7 @@ class FlrRestoreTaskModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.session_log_result import SessionLogResult
         from ..models.task_additional_info_model import TaskAdditionalInfoModel
 
@@ -113,7 +112,7 @@ class FlrRestoreTaskModel:
 
         progress_percent = d.pop("progressPercent")
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         result = ETaskResult(d.pop("result"))
 
@@ -124,7 +123,7 @@ class FlrRestoreTaskModel:
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         _additional_info = d.pop("additionalInfo", UNSET)
         additional_info: TaskAdditionalInfoModel | Unset

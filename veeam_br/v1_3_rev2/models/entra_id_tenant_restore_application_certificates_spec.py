@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -48,7 +48,7 @@ class EntraIdTenantRestoreApplicationCertificatesSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.entra_id_tenant_restore_application_certificate_item_spec import (
             EntraIdTenantRestoreApplicationCertificateItemSpec,
         )
@@ -59,7 +59,11 @@ class EntraIdTenantRestoreApplicationCertificatesSpec:
         certificates = []
         _certificates = d.pop("certificates")
         for certificates_item_data in _certificates:
-            certificates_item = EntraIdTenantRestoreApplicationCertificateItemSpec.from_dict(certificates_item_data)
+            certificates_item = (
+                EntraIdTenantRestoreApplicationCertificateItemSpec.from_dict(
+                    certificates_item_data
+                )
+            )
 
             certificates.append(certificates_item)
 

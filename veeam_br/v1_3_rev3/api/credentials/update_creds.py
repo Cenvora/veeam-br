@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -37,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> CredentialsModel | Error | None:
     if response.status_code == 200:
         response_200 = CredentialsModel.from_dict(response.json())
@@ -76,7 +76,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[CredentialsModel | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -93,10 +93,10 @@ def sync_detailed(
     body: CredentialsModel,
     x_api_version: str = "1.3-rev3",
 ) -> Response[CredentialsModel | Error]:
-    r"""Edit Credentials Record
+    """Edit Credentials Record
 
      The HTTP PUT request to the `/api/v1/credentials/{id}` endpoint edits a credentials record that has
-    the specified `id`.<div class=\"note\"><strong>NOTE</strong><br>For credentials records of the
+    the specified `id`.<div class="note"><strong>NOTE</strong><br>For credentials records of the
     `KubeVirt` type, you can edit the `username`, `description` and `password` properties. To replace
     the token, specify the new token in `password`. If you omit `password` or leave it empty, the stored
     token is kept. If you change `platformId` or `typeName`, the request returns `400 Bad Request`. The
@@ -111,7 +111,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CredentialsModel | Error]
@@ -137,10 +137,10 @@ def sync(
     body: CredentialsModel,
     x_api_version: str = "1.3-rev3",
 ) -> CredentialsModel | Error | None:
-    r"""Edit Credentials Record
+    """Edit Credentials Record
 
      The HTTP PUT request to the `/api/v1/credentials/{id}` endpoint edits a credentials record that has
-    the specified `id`.<div class=\"note\"><strong>NOTE</strong><br>For credentials records of the
+    the specified `id`.<div class="note"><strong>NOTE</strong><br>For credentials records of the
     `KubeVirt` type, you can edit the `username`, `description` and `password` properties. To replace
     the token, specify the new token in `password`. If you omit `password` or leave it empty, the stored
     token is kept. If you change `platformId` or `typeName`, the request returns `400 Bad Request`. The
@@ -155,7 +155,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CredentialsModel | Error
@@ -176,10 +176,10 @@ async def asyncio_detailed(
     body: CredentialsModel,
     x_api_version: str = "1.3-rev3",
 ) -> Response[CredentialsModel | Error]:
-    r"""Edit Credentials Record
+    """Edit Credentials Record
 
      The HTTP PUT request to the `/api/v1/credentials/{id}` endpoint edits a credentials record that has
-    the specified `id`.<div class=\"note\"><strong>NOTE</strong><br>For credentials records of the
+    the specified `id`.<div class="note"><strong>NOTE</strong><br>For credentials records of the
     `KubeVirt` type, you can edit the `username`, `description` and `password` properties. To replace
     the token, specify the new token in `password`. If you omit `password` or leave it empty, the stored
     token is kept. If you change `platformId` or `typeName`, the request returns `400 Bad Request`. The
@@ -194,7 +194,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CredentialsModel | Error]
@@ -218,10 +218,10 @@ async def asyncio(
     body: CredentialsModel,
     x_api_version: str = "1.3-rev3",
 ) -> CredentialsModel | Error | None:
-    r"""Edit Credentials Record
+    """Edit Credentials Record
 
      The HTTP PUT request to the `/api/v1/credentials/{id}` endpoint edits a credentials record that has
-    the specified `id`.<div class=\"note\"><strong>NOTE</strong><br>For credentials records of the
+    the specified `id`.<div class="note"><strong>NOTE</strong><br>For credentials records of the
     `KubeVirt` type, you can edit the `username`, `description` and `password` properties. To replace
     the token, specify the new token in `password`. If you omit `password` or leave it empty, the stored
     token is kept. If you change `platformId` or `typeName`, the request returns `400 Bad Request`. The
@@ -236,7 +236,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CredentialsModel | Error

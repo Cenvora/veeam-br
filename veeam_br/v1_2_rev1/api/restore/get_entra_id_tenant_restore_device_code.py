@@ -1,12 +1,16 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.entra_id_tenant_restore_device_code_model import EntraIdTenantRestoreDeviceCodeModel
-from ...models.entra_id_tenant_restore_device_code_spec import EntraIdTenantRestoreDeviceCodeSpec
+from ...models.entra_id_tenant_restore_device_code_model import (
+    EntraIdTenantRestoreDeviceCodeModel,
+)
+from ...models.entra_id_tenant_restore_device_code_spec import (
+    EntraIdTenantRestoreDeviceCodeSpec,
+)
 from ...models.error import Error
 from ...types import Response
 
@@ -33,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> EntraIdTenantRestoreDeviceCodeModel | Error | None:
     if response.status_code == 201:
         response_201 = EntraIdTenantRestoreDeviceCodeModel.from_dict(response.json())
@@ -67,7 +71,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[EntraIdTenantRestoreDeviceCodeModel | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -95,7 +99,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EntraIdTenantRestoreDeviceCodeModel | Error]
@@ -131,7 +135,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EntraIdTenantRestoreDeviceCodeModel | Error
@@ -162,7 +166,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EntraIdTenantRestoreDeviceCodeModel | Error]
@@ -196,7 +200,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EntraIdTenantRestoreDeviceCodeModel | Error

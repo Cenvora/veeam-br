@@ -1,17 +1,21 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_active_directory_forest_domain_compliance_status import EActiveDirectoryForestDomainComplianceStatus
+from ..models.e_active_directory_forest_domain_compliance_status import (
+    EActiveDirectoryForestDomainComplianceStatus,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_domain_controller_model import ActiveDirectoryForestDomainControllerModel
+    from ..models.active_directory_forest_domain_controller_model import (
+        ActiveDirectoryForestDomainControllerModel,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestDomainModel")
@@ -99,8 +103,10 @@ class ActiveDirectoryForestDomainModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_domain_controller_model import ActiveDirectoryForestDomainControllerModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_domain_controller_model import (
+            ActiveDirectoryForestDomainControllerModel,
+        )
 
         d = dict(src_dict)
         dns_root = d.pop("dnsRoot")
@@ -110,14 +116,20 @@ class ActiveDirectoryForestDomainModel:
         domain_controllers = []
         _domain_controllers = d.pop("domainControllers")
         for domain_controllers_item_data in _domain_controllers:
-            domain_controllers_item = ActiveDirectoryForestDomainControllerModel.from_dict(domain_controllers_item_data)
+            domain_controllers_item = (
+                ActiveDirectoryForestDomainControllerModel.from_dict(
+                    domain_controllers_item_data
+                )
+            )
 
             domain_controllers.append(domain_controllers_item)
 
         child_domains = []
         _child_domains = d.pop("childDomains")
         for child_domains_item_data in _child_domains:
-            child_domains_item = ActiveDirectoryForestDomainModel.from_dict(child_domains_item_data)
+            child_domains_item = ActiveDirectoryForestDomainModel.from_dict(
+                child_domains_item_data
+            )
 
             child_domains.append(child_domains_item)
 

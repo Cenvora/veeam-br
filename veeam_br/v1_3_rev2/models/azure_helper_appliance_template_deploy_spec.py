@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_helper_appliance_template_spec import AzureHelperApplianceTemplateSpec
+    from ..models.azure_helper_appliance_template_spec import (
+        AzureHelperApplianceTemplateSpec,
+    )
 
 
 T = TypeVar("T", bound="AzureHelperApplianceTemplateDeploySpec")
@@ -43,8 +45,10 @@ class AzureHelperApplianceTemplateDeploySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_helper_appliance_template_spec import AzureHelperApplianceTemplateSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_helper_appliance_template_spec import (
+            AzureHelperApplianceTemplateSpec,
+        )
 
         d = dict(src_dict)
         _templates = d.pop("templates", UNSET)
@@ -52,7 +56,9 @@ class AzureHelperApplianceTemplateDeploySpec:
         if _templates is not UNSET:
             templates = []
             for templates_item_data in _templates:
-                templates_item = AzureHelperApplianceTemplateSpec.from_dict(templates_item_data)
+                templates_item = AzureHelperApplianceTemplateSpec.from_dict(
+                    templates_item_data
+                )
 
                 templates.append(templates_item)
 

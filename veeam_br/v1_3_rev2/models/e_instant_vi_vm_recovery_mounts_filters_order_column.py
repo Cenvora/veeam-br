@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstantViVMRecoveryMountsFiltersOrderColumn(str, Enum):
+class EInstantViVMRecoveryMountsFiltersOrderColumn(StrEnum):
     HOSTNAME = "HostName"
     JOBNAME = "JobName"
     RESTOREPOINTDATE = "RestorePointDate"

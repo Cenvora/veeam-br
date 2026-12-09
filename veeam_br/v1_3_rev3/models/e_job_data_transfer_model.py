@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobDataTransferModel(str, Enum):
+class EJobDataTransferModel(StrEnum):
     DIRECT = "Direct"
     WANACCELERATOR = "WANAccelerator"
 

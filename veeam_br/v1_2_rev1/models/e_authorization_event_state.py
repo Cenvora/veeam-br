@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAuthorizationEventState(str, Enum):
+class EAuthorizationEventState(StrEnum):
     APPROVED = "Approved"
     EXPIRED = "Expired"
     INFO = "Info"

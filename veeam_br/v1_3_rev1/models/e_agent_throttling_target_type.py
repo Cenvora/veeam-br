@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentThrottlingTargetType(str, Enum):
+class EAgentThrottlingTargetType(StrEnum):
     ALLHOSTS = "AllHosts"
     SERVERS = "Servers"
     WORKSTATIONS = "Workstations"

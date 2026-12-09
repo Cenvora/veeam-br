@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EComputerRecoveryTokenFiltersOrderColumn(str, Enum):
+class EComputerRecoveryTokenFiltersOrderColumn(StrEnum):
     EXPIRATIONDATE = "ExpirationDate"
     NAME = "Name"
 

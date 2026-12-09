@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.linux_agent_guest_os_credentials_per_machine_model import LinuxAgentGuestOsCredentialsPerMachineModel
+    from ..models.linux_agent_guest_os_credentials_per_machine_model import (
+        LinuxAgentGuestOsCredentialsPerMachineModel,
+    )
 
 
 T = TypeVar("T", bound="LinuxAgentGuestOsCredentialsModel")
@@ -30,7 +32,9 @@ class LinuxAgentGuestOsCredentialsModel:
 
     use_protection_group_credentials: bool | Unset = UNSET
     credentials_id: UUID | Unset = UNSET
-    credentials_per_machine: list[LinuxAgentGuestOsCredentialsPerMachineModel] | Unset = UNSET
+    credentials_per_machine: (
+        list[LinuxAgentGuestOsCredentialsPerMachineModel] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,14 +48,18 @@ class LinuxAgentGuestOsCredentialsModel:
         if not isinstance(self.credentials_per_machine, Unset):
             credentials_per_machine = []
             for credentials_per_machine_item_data in self.credentials_per_machine:
-                credentials_per_machine_item = credentials_per_machine_item_data.to_dict()
+                credentials_per_machine_item = (
+                    credentials_per_machine_item_data.to_dict()
+                )
                 credentials_per_machine.append(credentials_per_machine_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if use_protection_group_credentials is not UNSET:
-            field_dict["useProtectionGroupCredentials"] = use_protection_group_credentials
+            field_dict["useProtectionGroupCredentials"] = (
+                use_protection_group_credentials
+            )
         if credentials_id is not UNSET:
             field_dict["credentialsId"] = credentials_id
         if credentials_per_machine is not UNSET:
@@ -60,7 +68,7 @@ class LinuxAgentGuestOsCredentialsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_agent_guest_os_credentials_per_machine_model import (
             LinuxAgentGuestOsCredentialsPerMachineModel,
         )
@@ -76,12 +84,16 @@ class LinuxAgentGuestOsCredentialsModel:
             credentials_id = UUID(_credentials_id)
 
         _credentials_per_machine = d.pop("credentialsPerMachine", UNSET)
-        credentials_per_machine: list[LinuxAgentGuestOsCredentialsPerMachineModel] | Unset = UNSET
+        credentials_per_machine: (
+            list[LinuxAgentGuestOsCredentialsPerMachineModel] | Unset
+        ) = UNSET
         if _credentials_per_machine is not UNSET:
             credentials_per_machine = []
             for credentials_per_machine_item_data in _credentials_per_machine:
-                credentials_per_machine_item = LinuxAgentGuestOsCredentialsPerMachineModel.from_dict(
-                    credentials_per_machine_item_data
+                credentials_per_machine_item = (
+                    LinuxAgentGuestOsCredentialsPerMachineModel.from_dict(
+                        credentials_per_machine_item_data
+                    )
                 )
 
                 credentials_per_machine.append(credentials_per_machine_item)

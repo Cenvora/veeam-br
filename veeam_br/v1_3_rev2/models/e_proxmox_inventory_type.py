@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProxmoxInventoryType(str, Enum):
+class EProxmoxInventoryType(StrEnum):
     CLUSTER = "Cluster"
     NODE = "Node"
     POOL = "Pool"

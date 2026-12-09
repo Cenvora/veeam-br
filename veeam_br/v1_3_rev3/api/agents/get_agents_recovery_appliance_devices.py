@@ -3,12 +3,16 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.agent_recovery_appliance_devices_result import AgentRecoveryApplianceDevicesResult
-from ...models.e_agent_recovery_appliance_devices_order_column import EAgentRecoveryApplianceDevicesOrderColumn
+from ...models.agent_recovery_appliance_devices_result import (
+    AgentRecoveryApplianceDevicesResult,
+)
+from ...models.e_agent_recovery_appliance_devices_order_column import (
+    EAgentRecoveryApplianceDevicesOrderColumn,
+)
 from ...models.e_device_driver_status_type import EDeviceDriverStatusType
 from ...models.error import Error
 from ...types import UNSET, Response, Unset
@@ -68,7 +72,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> AgentRecoveryApplianceDevicesResult | Error | None:
     if response.status_code == 200:
         response_200 = AgentRecoveryApplianceDevicesResult.from_dict(response.json())
@@ -102,7 +106,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[AgentRecoveryApplianceDevicesResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -143,7 +147,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AgentRecoveryApplianceDevicesResult | Error]
@@ -198,7 +202,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AgentRecoveryApplianceDevicesResult | Error
@@ -248,7 +252,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AgentRecoveryApplianceDevicesResult | Error]
@@ -301,7 +305,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AgentRecoveryApplianceDevicesResult | Error

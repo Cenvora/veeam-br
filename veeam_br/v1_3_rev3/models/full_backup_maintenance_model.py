@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +12,9 @@ if TYPE_CHECKING:
     from ..models.full_backup_maintenance_defragment_and_compact_model import (
         FullBackupMaintenanceDefragmentAndCompactModel,
     )
-    from ..models.full_backup_maintenance_remove_data_model import FullBackupMaintenanceRemoveDataModel
+    from ..models.full_backup_maintenance_remove_data_model import (
+        FullBackupMaintenanceRemoveDataModel,
+    )
 
 
 T = TypeVar("T", bound="FullBackupMaintenanceModel")
@@ -28,7 +30,9 @@ class FullBackupMaintenanceModel:
     """
 
     remove_data: FullBackupMaintenanceRemoveDataModel | Unset = UNSET
-    defragment_and_compact: FullBackupMaintenanceDefragmentAndCompactModel | Unset = UNSET
+    defragment_and_compact: FullBackupMaintenanceDefragmentAndCompactModel | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,11 +55,13 @@ class FullBackupMaintenanceModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.full_backup_maintenance_defragment_and_compact_model import (
             FullBackupMaintenanceDefragmentAndCompactModel,
         )
-        from ..models.full_backup_maintenance_remove_data_model import FullBackupMaintenanceRemoveDataModel
+        from ..models.full_backup_maintenance_remove_data_model import (
+            FullBackupMaintenanceRemoveDataModel,
+        )
 
         d = dict(src_dict)
         _remove_data = d.pop("removeData", UNSET)
@@ -70,7 +76,11 @@ class FullBackupMaintenanceModel:
         if isinstance(_defragment_and_compact, Unset):
             defragment_and_compact = UNSET
         else:
-            defragment_and_compact = FullBackupMaintenanceDefragmentAndCompactModel.from_dict(_defragment_and_compact)
+            defragment_and_compact = (
+                FullBackupMaintenanceDefragmentAndCompactModel.from_dict(
+                    _defragment_and_compact
+                )
+            )
 
         full_backup_maintenance_model = cls(
             remove_data=remove_data,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +12,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.mount_servers_settings_model import MountServersSettingsModel
     from ..models.s3_compatible_proxy_model import S3CompatibleProxyModel
-    from ..models.wasabi_cloud_storage_account_model import WasabiCloudStorageAccountModel
+    from ..models.wasabi_cloud_storage_account_model import (
+        WasabiCloudStorageAccountModel,
+    )
     from ..models.wasabi_cloud_storage_bucket_model import WasabiCloudStorageBucketModel
 
 
@@ -111,11 +113,15 @@ class WasabiCloudStorageSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mount_servers_settings_model import MountServersSettingsModel
         from ..models.s3_compatible_proxy_model import S3CompatibleProxyModel
-        from ..models.wasabi_cloud_storage_account_model import WasabiCloudStorageAccountModel
-        from ..models.wasabi_cloud_storage_bucket_model import WasabiCloudStorageBucketModel
+        from ..models.wasabi_cloud_storage_account_model import (
+            WasabiCloudStorageAccountModel,
+        )
+        from ..models.wasabi_cloud_storage_bucket_model import (
+            WasabiCloudStorageBucketModel,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")

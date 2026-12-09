@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActiveDirectoryForestDomainComplianceStatus(str, Enum):
+class EActiveDirectoryForestDomainComplianceStatus(StrEnum):
     NOTEVALUATED = "NotEvaluated"
     PROTECTED = "Protected"
     UNPROTECTED = "Unprotected"

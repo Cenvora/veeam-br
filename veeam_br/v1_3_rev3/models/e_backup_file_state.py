@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupFileState(str, Enum):
+class EBackupFileState(StrEnum):
     INACCESSIBLE = "Inaccessible"
     OK = "Ok"
     PROCESSING = "Processing"

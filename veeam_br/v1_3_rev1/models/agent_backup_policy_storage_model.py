@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,9 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agent_backup_policy_advanced_settings_model import AgentBackupPolicyAdvancedSettingsModel
-    from ..models.agent_backup_policy_destination_model import AgentBackupPolicyDestinationModel
-    from ..models.backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+    from ..models.agent_backup_policy_advanced_settings_model import (
+        AgentBackupPolicyAdvancedSettingsModel,
+    )
+    from ..models.agent_backup_policy_destination_model import (
+        AgentBackupPolicyDestinationModel,
+    )
+    from ..models.backup_job_retention_policy_settings_model import (
+        BackupJobRetentionPolicySettingsModel,
+    )
     from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
 
 
@@ -68,10 +74,16 @@ class AgentBackupPolicyStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_policy_advanced_settings_model import AgentBackupPolicyAdvancedSettingsModel
-        from ..models.agent_backup_policy_destination_model import AgentBackupPolicyDestinationModel
-        from ..models.backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_policy_advanced_settings_model import (
+            AgentBackupPolicyAdvancedSettingsModel,
+        )
+        from ..models.agent_backup_policy_destination_model import (
+            AgentBackupPolicyDestinationModel,
+        )
+        from ..models.backup_job_retention_policy_settings_model import (
+            BackupJobRetentionPolicySettingsModel,
+        )
         from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
 
         d = dict(src_dict)
@@ -82,7 +94,9 @@ class AgentBackupPolicyStorageModel:
         if isinstance(_retention_policy, Unset):
             retention_policy = UNSET
         else:
-            retention_policy = BackupJobRetentionPolicySettingsModel.from_dict(_retention_policy)
+            retention_policy = BackupJobRetentionPolicySettingsModel.from_dict(
+                _retention_policy
+            )
 
         _gfs_policy = d.pop("gfsPolicy", UNSET)
         gfs_policy: GFSPolicySettingsModel | Unset
@@ -96,7 +110,9 @@ class AgentBackupPolicyStorageModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = AgentBackupPolicyAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = AgentBackupPolicyAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         agent_backup_policy_storage_model = cls(
             destination=destination,

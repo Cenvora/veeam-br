@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_authorization_event_state import EAuthorizationEventState
-from ..models.e_authorization_events_filters_order_column import EAuthorizationEventsFiltersOrderColumn
+from ..models.e_authorization_events_filters_order_column import (
+    EAuthorizationEventsFiltersOrderColumn,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AuthorizationEventsFilters")
@@ -131,7 +132,7 @@ class AuthorizationEventsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -153,28 +154,36 @@ class AuthorizationEventsFilters:
         if isinstance(_created_after_filter, Unset):
             created_after_filter = UNSET
         else:
-            created_after_filter = isoparse(_created_after_filter)
+            created_after_filter = datetime.datetime.fromisoformat(
+                _created_after_filter
+            )
 
         _created_before_filter = d.pop("createdBeforeFilter", UNSET)
         created_before_filter: datetime.datetime | Unset
         if isinstance(_created_before_filter, Unset):
             created_before_filter = UNSET
         else:
-            created_before_filter = isoparse(_created_before_filter)
+            created_before_filter = datetime.datetime.fromisoformat(
+                _created_before_filter
+            )
 
         _processed_after_filter = d.pop("processedAfterFilter", UNSET)
         processed_after_filter: datetime.datetime | Unset
         if isinstance(_processed_after_filter, Unset):
             processed_after_filter = UNSET
         else:
-            processed_after_filter = isoparse(_processed_after_filter)
+            processed_after_filter = datetime.datetime.fromisoformat(
+                _processed_after_filter
+            )
 
         _processed_before_filter = d.pop("processedBeforeFilter", UNSET)
         processed_before_filter: datetime.datetime | Unset
         if isinstance(_processed_before_filter, Unset):
             processed_before_filter = UNSET
         else:
-            processed_before_filter = isoparse(_processed_before_filter)
+            processed_before_filter = datetime.datetime.fromisoformat(
+                _processed_before_filter
+            )
 
         _state_filter = d.pop("stateFilter", UNSET)
         state_filter: EAuthorizationEventState | Unset
@@ -192,14 +201,16 @@ class AuthorizationEventsFilters:
         if isinstance(_expire_before_filter, Unset):
             expire_before_filter = UNSET
         else:
-            expire_before_filter = isoparse(_expire_before_filter)
+            expire_before_filter = datetime.datetime.fromisoformat(
+                _expire_before_filter
+            )
 
         _expire_after_filter = d.pop("expireAfterFilter", UNSET)
         expire_after_filter: datetime.datetime | Unset
         if isinstance(_expire_after_filter, Unset):
             expire_after_filter = UNSET
         else:
-            expire_after_filter = isoparse(_expire_after_filter)
+            expire_after_filter = datetime.datetime.fromisoformat(_expire_after_filter)
 
         authorization_events_filters = cls(
             skip=skip,

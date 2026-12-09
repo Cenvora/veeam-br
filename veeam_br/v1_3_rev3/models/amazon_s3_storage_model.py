@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,7 +13,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.amazon_s3_storage_account_model import AmazonS3StorageAccountModel
     from ..models.amazon_s3_storage_bucket_model import AmazonS3StorageBucketModel
-    from ..models.amazon_s3_storage_proxy_appliance_model import AmazonS3StorageProxyApplianceModel
+    from ..models.amazon_s3_storage_proxy_appliance_model import (
+        AmazonS3StorageProxyApplianceModel,
+    )
     from ..models.mount_servers_settings_model import MountServersSettingsModel
 
 
@@ -111,10 +113,12 @@ class AmazonS3StorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.amazon_s3_storage_account_model import AmazonS3StorageAccountModel
         from ..models.amazon_s3_storage_bucket_model import AmazonS3StorageBucketModel
-        from ..models.amazon_s3_storage_proxy_appliance_model import AmazonS3StorageProxyApplianceModel
+        from ..models.amazon_s3_storage_proxy_appliance_model import (
+            AmazonS3StorageProxyApplianceModel,
+        )
         from ..models.mount_servers_settings_model import MountServersSettingsModel
 
         d = dict(src_dict)
@@ -150,7 +154,9 @@ class AmazonS3StorageModel:
         if isinstance(_proxy_appliance, Unset):
             proxy_appliance = UNSET
         else:
-            proxy_appliance = AmazonS3StorageProxyApplianceModel.from_dict(_proxy_appliance)
+            proxy_appliance = AmazonS3StorageProxyApplianceModel.from_dict(
+                _proxy_appliance
+            )
 
         amazon_s3_storage_model = cls(
             id=id,

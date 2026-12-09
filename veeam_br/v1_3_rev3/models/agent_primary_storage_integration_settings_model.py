@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -56,7 +56,7 @@ class AgentPrimaryStorageIntegrationSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_proxies_settings_model import BackupProxiesSettingsModel
 
         d = dict(src_dict)
@@ -67,7 +67,9 @@ class AgentPrimaryStorageIntegrationSettingsModel:
         if isinstance(_off_host_backup_proxies, Unset):
             off_host_backup_proxies = UNSET
         else:
-            off_host_backup_proxies = BackupProxiesSettingsModel.from_dict(_off_host_backup_proxies)
+            off_host_backup_proxies = BackupProxiesSettingsModel.from_dict(
+                _off_host_backup_proxies
+            )
 
         failover_to_on_host_agent = d.pop("failoverToOnHostAgent", UNSET)
 

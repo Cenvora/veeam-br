@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageProtocol(str, Enum):
+class EStorageProtocol(StrEnum):
     FIBRECHANNEL = "FibreChannel"
     ISCSI = "Iscsi"
     NFS = "Nfs"

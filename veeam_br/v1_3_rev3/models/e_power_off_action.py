@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPowerOffAction(str, Enum):
+class EPowerOffAction(StrEnum):
     BACKUPATPOWERON = "BackupAtPowerOn"
     SKIPBACKUP = "SkipBackup"
 

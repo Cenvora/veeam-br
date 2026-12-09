@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudMachinesObjectType(str, Enum):
+class ECloudMachinesObjectType(StrEnum):
     MACHINE = "Machine"
     REGION = "Region"
     TAG = "Tag"

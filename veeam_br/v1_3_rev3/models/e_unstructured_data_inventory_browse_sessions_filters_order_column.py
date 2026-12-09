@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataInventoryBrowseSessionsFiltersOrderColumn(str, Enum):
+class EUnstructuredDataInventoryBrowseSessionsFiltersOrderColumn(StrEnum):
     SERVERNAME = "ServerName"
 
     def __str__(self) -> str:

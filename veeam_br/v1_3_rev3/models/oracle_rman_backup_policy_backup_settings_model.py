@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -49,7 +49,7 @@ class OracleRmanBackupPolicyBackupSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_full_settings_model import ActiveFullSettingsModel
 
         d = dict(src_dict)
@@ -58,7 +58,9 @@ class OracleRmanBackupPolicyBackupSettingsModel:
         if isinstance(_full_backup_schedule, Unset):
             full_backup_schedule = UNSET
         else:
-            full_backup_schedule = ActiveFullSettingsModel.from_dict(_full_backup_schedule)
+            full_backup_schedule = ActiveFullSettingsModel.from_dict(
+                _full_backup_schedule
+            )
 
         _backup_mode = d.pop("backupMode", UNSET)
         backup_mode: EOracleRmanBackupMode | Unset

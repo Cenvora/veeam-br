@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.flr_browse_properties import FlrBrowseProperties
-    from ..models.unstructured_data_browse_source_properties import UnstructuredDataBrowseSourceProperties
+    from ..models.unstructured_data_browse_source_properties import (
+        UnstructuredDataBrowseSourceProperties,
+    )
 
 
 T = TypeVar("T", bound="UnstructuredDataFlrBrowseMountModel")
@@ -57,9 +59,11 @@ class UnstructuredDataFlrBrowseMountModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.flr_browse_properties import FlrBrowseProperties
-        from ..models.unstructured_data_browse_source_properties import UnstructuredDataBrowseSourceProperties
+        from ..models.unstructured_data_browse_source_properties import (
+            UnstructuredDataBrowseSourceProperties,
+        )
 
         d = dict(src_dict)
         session_id = UUID(d.pop("sessionId"))
@@ -76,7 +80,9 @@ class UnstructuredDataFlrBrowseMountModel:
         if isinstance(_source_properties, Unset):
             source_properties = UNSET
         else:
-            source_properties = UnstructuredDataBrowseSourceProperties.from_dict(_source_properties)
+            source_properties = UnstructuredDataBrowseSourceProperties.from_dict(
+                _source_properties
+            )
 
         unstructured_data_flr_browse_mount_model = cls(
             session_id=session_id,

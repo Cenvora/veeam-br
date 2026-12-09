@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESmbV3HostType(str, Enum):
+class ESmbV3HostType(StrEnum):
     SMBV3CLUSTER = "SmbV3Cluster"
     SMBV3STANDALONEHOST = "SmbV3StandaloneHost"
 

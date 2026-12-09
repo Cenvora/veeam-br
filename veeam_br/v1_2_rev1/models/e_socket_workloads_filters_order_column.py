@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESocketWorkloadsFiltersOrderColumn(str, Enum):
+class ESocketWorkloadsFiltersOrderColumn(StrEnum):
     CORESNUMBER = "CoresNumber"
     HOSTID = "HostId"
     HOSTNAME = "HostName"

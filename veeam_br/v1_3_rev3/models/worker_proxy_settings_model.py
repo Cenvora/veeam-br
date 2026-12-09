@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.worker_proxy_network_settings_model import WorkerProxyNetworkSettingsModel
+    from ..models.worker_proxy_network_settings_model import (
+        WorkerProxyNetworkSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="WorkerProxySettingsModel")
@@ -107,15 +109,19 @@ class WorkerProxySettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.worker_proxy_network_settings_model import WorkerProxyNetworkSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.worker_proxy_network_settings_model import (
+            WorkerProxyNetworkSettingsModel,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         cluster_id = d.pop("clusterId")
 
-        network_settings = WorkerProxyNetworkSettingsModel.from_dict(d.pop("networkSettings"))
+        network_settings = WorkerProxyNetworkSettingsModel.from_dict(
+            d.pop("networkSettings")
+        )
 
         region_id = d.pop("regionId", UNSET)
 

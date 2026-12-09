@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.google_cloud_storage_account_model import GoogleCloudStorageAccountModel
+    from ..models.google_cloud_storage_account_model import (
+        GoogleCloudStorageAccountModel,
+    )
     from ..models.google_cloud_storage_bucket_model import GoogleCloudStorageBucketModel
     from ..models.mount_servers_settings_model import MountServersSettingsModel
 
@@ -99,9 +101,13 @@ class GoogleCloudStorageSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.google_cloud_storage_account_model import GoogleCloudStorageAccountModel
-        from ..models.google_cloud_storage_bucket_model import GoogleCloudStorageBucketModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.google_cloud_storage_account_model import (
+            GoogleCloudStorageAccountModel,
+        )
+        from ..models.google_cloud_storage_bucket_model import (
+            GoogleCloudStorageBucketModel,
+        )
         from ..models.mount_servers_settings_model import MountServersSettingsModel
 
         d = dict(src_dict)

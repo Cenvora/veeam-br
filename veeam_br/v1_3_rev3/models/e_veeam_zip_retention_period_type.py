@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVeeamZipRetentionPeriodType(str, Enum):
+class EVeeamZipRetentionPeriodType(StrEnum):
     DAYS = "Days"
     MONTHS = "Months"
     YEARS = "Years"

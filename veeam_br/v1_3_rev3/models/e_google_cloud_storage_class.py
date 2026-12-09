@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGoogleCloudStorageClass(str, Enum):
+class EGoogleCloudStorageClass(StrEnum):
     COLDLINE = "Coldline"
     NEARLINE = "Nearline"
     STANDARD = "Standard"

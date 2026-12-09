@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_entra_id_tenant_group_sorting_property import EEntraIdTenantGroupSortingProperty
+from ..models.e_entra_id_tenant_group_sorting_property import (
+    EEntraIdTenantGroupSortingProperty,
+)
 from ..models.e_sort_expression_direction_type import ESortExpressionDirectionType
 from ..types import UNSET, Unset
 
@@ -46,7 +48,7 @@ class EntraIdTenantGroupSortingBrowseSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _property_ = d.pop("property", UNSET)
         property_: EEntraIdTenantGroupSortingProperty | Unset

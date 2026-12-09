@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_entra_id_tenant_restore_session_state import EEntraIdTenantRestoreSessionState
+from ..models.e_entra_id_tenant_restore_session_state import (
+    EEntraIdTenantRestoreSessionState,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="EntraIdTenantRestoreSessionModel")
@@ -80,7 +81,7 @@ class EntraIdTenantRestoreSessionModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -93,14 +94,14 @@ class EntraIdTenantRestoreSessionModel:
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         _end_time = d.pop("endTime", UNSET)
         end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         reason = d.pop("reason", UNSET)
 

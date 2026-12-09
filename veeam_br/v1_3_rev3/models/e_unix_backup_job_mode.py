@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnixBackupJobMode(str, Enum):
+class EUnixBackupJobMode(StrEnum):
     CUSTOM = "Custom"
     ENTIREMACHINE = "EntireMachine"
 

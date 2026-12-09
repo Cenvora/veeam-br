@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.object_storage_backup_job_tag_mask_model import ObjectStorageBackupJobTagMaskModel
+    from ..models.object_storage_backup_job_tag_mask_model import (
+        ObjectStorageBackupJobTagMaskModel,
+    )
 
 
 T = TypeVar("T", bound="ObjectStorageBackupJobObjectModel")
@@ -89,8 +91,10 @@ class ObjectStorageBackupJobObjectModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.object_storage_backup_job_tag_mask_model import ObjectStorageBackupJobTagMaskModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.object_storage_backup_job_tag_mask_model import (
+            ObjectStorageBackupJobTagMaskModel,
+        )
 
         d = dict(src_dict)
         _object_storage_server_id = d.pop("objectStorageServerId", UNSET)
@@ -109,7 +113,9 @@ class ObjectStorageBackupJobObjectModel:
         if _inclusion_tag_mask is not UNSET:
             inclusion_tag_mask = []
             for inclusion_tag_mask_item_data in _inclusion_tag_mask:
-                inclusion_tag_mask_item = ObjectStorageBackupJobTagMaskModel.from_dict(inclusion_tag_mask_item_data)
+                inclusion_tag_mask_item = ObjectStorageBackupJobTagMaskModel.from_dict(
+                    inclusion_tag_mask_item_data
+                )
 
                 inclusion_tag_mask.append(inclusion_tag_mask_item)
 
@@ -118,7 +124,9 @@ class ObjectStorageBackupJobObjectModel:
         if _exclusion_tag_mask is not UNSET:
             exclusion_tag_mask = []
             for exclusion_tag_mask_item_data in _exclusion_tag_mask:
-                exclusion_tag_mask_item = ObjectStorageBackupJobTagMaskModel.from_dict(exclusion_tag_mask_item_data)
+                exclusion_tag_mask_item = ObjectStorageBackupJobTagMaskModel.from_dict(
+                    exclusion_tag_mask_item_data
+                )
 
                 exclusion_tag_mask.append(exclusion_tag_mask_item)
 

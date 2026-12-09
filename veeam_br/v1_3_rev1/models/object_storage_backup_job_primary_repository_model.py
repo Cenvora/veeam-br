@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,8 +10,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.object_storage_backup_job_advanced_settings_model import ObjectStorageBackupJobAdvancedSettingsModel
-    from ..models.unstructured_data_retention_policy_settings_model import UnstructuredDataRetentionPolicySettingsModel
+    from ..models.object_storage_backup_job_advanced_settings_model import (
+        ObjectStorageBackupJobAdvancedSettingsModel,
+    )
+    from ..models.unstructured_data_retention_policy_settings_model import (
+        UnstructuredDataRetentionPolicySettingsModel,
+    )
 
 
 T = TypeVar("T", bound="ObjectStorageBackupJobPrimaryRepositoryModel")
@@ -70,7 +74,7 @@ class ObjectStorageBackupJobPrimaryRepositoryModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.object_storage_backup_job_advanced_settings_model import (
             ObjectStorageBackupJobAdvancedSettingsModel,
         )
@@ -98,14 +102,18 @@ class ObjectStorageBackupJobPrimaryRepositoryModel:
         if isinstance(_retention_policy, Unset):
             retention_policy = UNSET
         else:
-            retention_policy = UnstructuredDataRetentionPolicySettingsModel.from_dict(_retention_policy)
+            retention_policy = UnstructuredDataRetentionPolicySettingsModel.from_dict(
+                _retention_policy
+            )
 
         _advanced_settings = d.pop("advancedSettings", UNSET)
         advanced_settings: ObjectStorageBackupJobAdvancedSettingsModel | Unset
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = ObjectStorageBackupJobAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = ObjectStorageBackupJobAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         object_storage_backup_job_primary_repository_model = cls(
             backup_repository_id=backup_repository_id,

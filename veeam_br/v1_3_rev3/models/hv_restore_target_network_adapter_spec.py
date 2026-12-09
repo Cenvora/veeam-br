@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.hv_restore_target_network_adapter_mapping_model import HvRestoreTargetNetworkAdapterMappingModel
+    from ..models.hv_restore_target_network_adapter_mapping_model import (
+        HvRestoreTargetNetworkAdapterMappingModel,
+    )
 
 
 T = TypeVar("T", bound="HvRestoreTargetNetworkAdapterSpec")
@@ -44,14 +46,18 @@ class HvRestoreTargetNetworkAdapterSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.hv_restore_target_network_adapter_mapping_model import HvRestoreTargetNetworkAdapterMappingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.hv_restore_target_network_adapter_mapping_model import (
+            HvRestoreTargetNetworkAdapterMappingModel,
+        )
 
         d = dict(src_dict)
         mappings = []
         _mappings = d.pop("mappings")
         for mappings_item_data in _mappings:
-            mappings_item = HvRestoreTargetNetworkAdapterMappingModel.from_dict(mappings_item_data)
+            mappings_item = HvRestoreTargetNetworkAdapterMappingModel.from_dict(
+                mappings_item_data
+            )
 
             mappings.append(mappings_item)
 

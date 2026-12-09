@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EJobFiltersOrderColumn(str, Enum):
+class EJobFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
     TYPE = "Type"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,9 +11,15 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.google_cloud_external_repository_account_model import GoogleCloudExternalRepositoryAccountModel
-    from ..models.google_cloud_external_repository_bucket_model import GoogleCloudExternalRepositoryBucketModel
-    from ..models.google_cloud_external_repository_encryption_model import GoogleCloudExternalRepositoryEncryptionModel
+    from ..models.google_cloud_external_repository_account_model import (
+        GoogleCloudExternalRepositoryAccountModel,
+    )
+    from ..models.google_cloud_external_repository_bucket_model import (
+        GoogleCloudExternalRepositoryBucketModel,
+    )
+    from ..models.google_cloud_external_repository_encryption_model import (
+        GoogleCloudExternalRepositoryEncryptionModel,
+    )
     from ..models.mount_servers_settings_model import MountServersSettingsModel
 
 
@@ -104,9 +110,13 @@ class GoogleCloudExternalRepositoryModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.google_cloud_external_repository_account_model import GoogleCloudExternalRepositoryAccountModel
-        from ..models.google_cloud_external_repository_bucket_model import GoogleCloudExternalRepositoryBucketModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.google_cloud_external_repository_account_model import (
+            GoogleCloudExternalRepositoryAccountModel,
+        )
+        from ..models.google_cloud_external_repository_bucket_model import (
+            GoogleCloudExternalRepositoryBucketModel,
+        )
         from ..models.google_cloud_external_repository_encryption_model import (
             GoogleCloudExternalRepositoryEncryptionModel,
         )
@@ -132,7 +142,9 @@ class GoogleCloudExternalRepositoryModel:
         if isinstance(_encryption, Unset):
             encryption = UNSET
         else:
-            encryption = GoogleCloudExternalRepositoryEncryptionModel.from_dict(_encryption)
+            encryption = GoogleCloudExternalRepositoryEncryptionModel.from_dict(
+                _encryption
+            )
 
         _mount_server = d.pop("mountServer", UNSET)
         mount_server: MountServersSettingsModel | Unset

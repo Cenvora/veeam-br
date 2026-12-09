@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESoftwareApplianceEventsFiltersOrderColumn(str, Enum):
+class ESoftwareApplianceEventsFiltersOrderColumn(StrEnum):
     CREATEDBY = "CreatedBy"
     CREATIONTIME = "CreationTime"
     DESCRIPTION = "Description"

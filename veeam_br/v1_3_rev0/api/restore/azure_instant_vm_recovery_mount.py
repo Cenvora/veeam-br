@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> AzureInstantVMRecoveryMount | Error | None:
     if response.status_code == 201:
         response_201 = AzureInstantVMRecoveryMount.from_dict(response.json())
@@ -72,7 +72,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[AzureInstantVMRecoveryMount | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -88,22 +88,21 @@ def sync_detailed(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev0",
 ) -> Response[AzureInstantVMRecoveryMount | Error]:
-    r"""Start Instant Recovery to Azure
+    """Start Instant Recovery to Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` path allows you to start
-    Instant Recovery of a Linux or Windows machine to Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
-    supported in this version. Before you run this request, you must deploy a helper appliance template
-    in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
-    <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
-    [Get All Restore Points](Restore-Points#operation/GetAllObjectRestorePoints) request to get the
-    `RestorePointId` property value.</li> <li> Run the [Get Restore Point Disks](Restore-
-    Points#operation/GetObjectRestorePointDisks) request to get the `diskUid` property value.</li> <li>
-    Run the [Get All Cloud Credentials](Credentials#operation/GetAllCloudCreds) request to get the
-    `subscriptionId` property value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-
-    Browser#operation/BrowseCloudEntity) request to get the values for the remaining required
-    properties.</li></ol> <p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore
-    Operator.</p>
+    Instant Recovery of a Linux or Windows machine to Azure. <div class="note"><strong>NOTE</strong><br>
+    Deploying a helper appliance template with REST API is not supported in this version. Before you run
+    this request, you must deploy a helper appliance template in the Veeam Backup & Replication UI or
+    with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div> <p> To get the values required in the
+    request body, run the following requests:<ol> <li> Run the [Get All Restore Points](Restore-
+    Points#operation/GetAllObjectRestorePoints) request to get the `RestorePointId` property value.</li>
+    <li> Run the [Get Restore Point Disks](Restore-Points#operation/GetObjectRestorePointDisks) request
+    to get the `diskUid` property value.</li> <li> Run the [Get All Cloud
+    Credentials](Credentials#operation/GetAllCloudCreds) request to get the `subscriptionId` property
+    value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-Browser#operation/BrowseCloudEntity) request to
+    get the values for the remaining required properties.</li></ol> <p>**Available to**&#58; Veeam
+    Backup Administrator, Veeam Restore Operator.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
@@ -111,7 +110,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AzureInstantVMRecoveryMount | Error]
@@ -135,22 +134,21 @@ def sync(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev0",
 ) -> AzureInstantVMRecoveryMount | Error | None:
-    r"""Start Instant Recovery to Azure
+    """Start Instant Recovery to Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` path allows you to start
-    Instant Recovery of a Linux or Windows machine to Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
-    supported in this version. Before you run this request, you must deploy a helper appliance template
-    in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
-    <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
-    [Get All Restore Points](Restore-Points#operation/GetAllObjectRestorePoints) request to get the
-    `RestorePointId` property value.</li> <li> Run the [Get Restore Point Disks](Restore-
-    Points#operation/GetObjectRestorePointDisks) request to get the `diskUid` property value.</li> <li>
-    Run the [Get All Cloud Credentials](Credentials#operation/GetAllCloudCreds) request to get the
-    `subscriptionId` property value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-
-    Browser#operation/BrowseCloudEntity) request to get the values for the remaining required
-    properties.</li></ol> <p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore
-    Operator.</p>
+    Instant Recovery of a Linux or Windows machine to Azure. <div class="note"><strong>NOTE</strong><br>
+    Deploying a helper appliance template with REST API is not supported in this version. Before you run
+    this request, you must deploy a helper appliance template in the Veeam Backup & Replication UI or
+    with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div> <p> To get the values required in the
+    request body, run the following requests:<ol> <li> Run the [Get All Restore Points](Restore-
+    Points#operation/GetAllObjectRestorePoints) request to get the `RestorePointId` property value.</li>
+    <li> Run the [Get Restore Point Disks](Restore-Points#operation/GetObjectRestorePointDisks) request
+    to get the `diskUid` property value.</li> <li> Run the [Get All Cloud
+    Credentials](Credentials#operation/GetAllCloudCreds) request to get the `subscriptionId` property
+    value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-Browser#operation/BrowseCloudEntity) request to
+    get the values for the remaining required properties.</li></ol> <p>**Available to**&#58; Veeam
+    Backup Administrator, Veeam Restore Operator.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
@@ -158,7 +156,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AzureInstantVMRecoveryMount | Error
@@ -177,22 +175,21 @@ async def asyncio_detailed(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev0",
 ) -> Response[AzureInstantVMRecoveryMount | Error]:
-    r"""Start Instant Recovery to Azure
+    """Start Instant Recovery to Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` path allows you to start
-    Instant Recovery of a Linux or Windows machine to Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
-    supported in this version. Before you run this request, you must deploy a helper appliance template
-    in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
-    <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
-    [Get All Restore Points](Restore-Points#operation/GetAllObjectRestorePoints) request to get the
-    `RestorePointId` property value.</li> <li> Run the [Get Restore Point Disks](Restore-
-    Points#operation/GetObjectRestorePointDisks) request to get the `diskUid` property value.</li> <li>
-    Run the [Get All Cloud Credentials](Credentials#operation/GetAllCloudCreds) request to get the
-    `subscriptionId` property value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-
-    Browser#operation/BrowseCloudEntity) request to get the values for the remaining required
-    properties.</li></ol> <p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore
-    Operator.</p>
+    Instant Recovery of a Linux or Windows machine to Azure. <div class="note"><strong>NOTE</strong><br>
+    Deploying a helper appliance template with REST API is not supported in this version. Before you run
+    this request, you must deploy a helper appliance template in the Veeam Backup & Replication UI or
+    with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div> <p> To get the values required in the
+    request body, run the following requests:<ol> <li> Run the [Get All Restore Points](Restore-
+    Points#operation/GetAllObjectRestorePoints) request to get the `RestorePointId` property value.</li>
+    <li> Run the [Get Restore Point Disks](Restore-Points#operation/GetObjectRestorePointDisks) request
+    to get the `diskUid` property value.</li> <li> Run the [Get All Cloud
+    Credentials](Credentials#operation/GetAllCloudCreds) request to get the `subscriptionId` property
+    value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-Browser#operation/BrowseCloudEntity) request to
+    get the values for the remaining required properties.</li></ol> <p>**Available to**&#58; Veeam
+    Backup Administrator, Veeam Restore Operator.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
@@ -200,7 +197,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AzureInstantVMRecoveryMount | Error]
@@ -222,22 +219,21 @@ async def asyncio(
     body: AzureInstantVMRecoverySpec,
     x_api_version: str = "1.3-rev0",
 ) -> AzureInstantVMRecoveryMount | Error | None:
-    r"""Start Instant Recovery to Azure
+    """Start Instant Recovery to Azure
 
      The HTTP POST request to the `/api/v1/restore/instantRecovery/azure/vm` path allows you to start
-    Instant Recovery of a Linux or Windows machine to Azure. <div
-    class=\"note\"><strong>NOTE</strong><br> Deploying a helper appliance template with REST API is not
-    supported in this version. Before you run this request, you must deploy a helper appliance template
-    in the Veeam Backup & Replication UI or with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div>
-    <p> To get the values required in the request body, run the following requests:<ol> <li> Run the
-    [Get All Restore Points](Restore-Points#operation/GetAllObjectRestorePoints) request to get the
-    `RestorePointId` property value.</li> <li> Run the [Get Restore Point Disks](Restore-
-    Points#operation/GetObjectRestorePointDisks) request to get the `diskUid` property value.</li> <li>
-    Run the [Get All Cloud Credentials](Credentials#operation/GetAllCloudCreds) request to get the
-    `subscriptionId` property value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-
-    Browser#operation/BrowseCloudEntity) request to get the values for the remaining required
-    properties.</li></ol> <p>**Available to**&#58; Veeam Backup Administrator, Veeam Restore
-    Operator.</p>
+    Instant Recovery of a Linux or Windows machine to Azure. <div class="note"><strong>NOTE</strong><br>
+    Deploying a helper appliance template with REST API is not supported in this version. Before you run
+    this request, you must deploy a helper appliance template in the Veeam Backup & Replication UI or
+    with the `Deploy-VBRAzureApplianceTemplate` cmdlet.</div> <p> To get the values required in the
+    request body, run the following requests:<ol> <li> Run the [Get All Restore Points](Restore-
+    Points#operation/GetAllObjectRestorePoints) request to get the `RestorePointId` property value.</li>
+    <li> Run the [Get Restore Point Disks](Restore-Points#operation/GetObjectRestorePointDisks) request
+    to get the `diskUid` property value.</li> <li> Run the [Get All Cloud
+    Credentials](Credentials#operation/GetAllCloudCreds) request to get the `subscriptionId` property
+    value.</li> <li> Run the [Get Cloud Hierarchy](Cloud-Browser#operation/BrowseCloudEntity) request to
+    get the values for the remaining required properties.</li></ol> <p>**Available to**&#58; Veeam
+    Backup Administrator, Veeam Restore Operator.</p>
 
     Args:
         x_api_version (str):  Default: '1.3-rev0'.
@@ -245,7 +241,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AzureInstantVMRecoveryMount | Error

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupContentDiskPublishMode(str, Enum):
+class EBackupContentDiskPublishMode(StrEnum):
     FUSE = "Fuse"
     ISCSI = "ISCSI"
 

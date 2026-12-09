@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_creating_suspicious_activity_severity import ECreatingSuspiciousActivitySeverity
+from ..models.e_creating_suspicious_activity_severity import (
+    ECreatingSuspiciousActivitySeverity,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -71,11 +72,13 @@ class SuspiciousActivityEventSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.suspicious_activity_machine_spec import SuspiciousActivityMachineSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.suspicious_activity_machine_spec import (
+            SuspiciousActivityMachineSpec,
+        )
 
         d = dict(src_dict)
-        detection_time_utc = isoparse(d.pop("detectionTimeUtc"))
+        detection_time_utc = datetime.datetime.fromisoformat(d.pop("detectionTimeUtc"))
 
         machine = SuspiciousActivityMachineSpec.from_dict(d.pop("machine"))
 

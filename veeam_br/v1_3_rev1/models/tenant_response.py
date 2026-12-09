@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -77,9 +77,13 @@ class TenantResponse:
 
         device_compliance_policies = self.device_compliance_policies
 
-        device_management_configuration_policies = self.device_management_configuration_policies
+        device_management_configuration_policies = (
+            self.device_management_configuration_policies
+        )
 
-        device_management_compliance_policies = self.device_management_compliance_policies
+        device_management_compliance_policies = (
+            self.device_management_compliance_policies
+        )
 
         org_contacts = self.org_contacts
 
@@ -109,7 +113,7 @@ class TenantResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         users = d.pop("users")
 
@@ -137,9 +141,13 @@ class TenantResponse:
 
         device_compliance_policies = d.pop("deviceCompliancePolicies")
 
-        device_management_configuration_policies = d.pop("deviceManagementConfigurationPolicies")
+        device_management_configuration_policies = d.pop(
+            "deviceManagementConfigurationPolicies"
+        )
 
-        device_management_compliance_policies = d.pop("deviceManagementCompliancePolicies")
+        device_management_compliance_policies = d.pop(
+            "deviceManagementCompliancePolicies"
+        )
 
         org_contacts = d.pop("orgContacts")
 

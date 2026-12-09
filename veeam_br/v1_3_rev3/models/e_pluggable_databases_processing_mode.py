@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPluggableDatabasesProcessingMode(str, Enum):
+class EPluggableDatabasesProcessingMode(StrEnum):
     ALL = "All"
     ALLEXCEPTSELECTED = "AllExceptSelected"
     SELECTEDONLY = "SelectedOnly"

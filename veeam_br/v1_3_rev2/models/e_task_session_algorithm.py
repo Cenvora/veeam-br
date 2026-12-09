@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskSessionAlgorithm(str, Enum):
+class ETaskSessionAlgorithm(StrEnum):
     FULL = "Full"
     INCREMENT = "Increment"
     NONE = "None"

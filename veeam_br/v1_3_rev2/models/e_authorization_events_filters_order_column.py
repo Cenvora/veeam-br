@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAuthorizationEventsFiltersOrderColumn(str, Enum):
+class EAuthorizationEventsFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     DESCRIPTION = "Description"
     EXPIRATIONTIME = "ExpirationTime"

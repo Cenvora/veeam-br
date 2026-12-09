@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDriverStatus(str, Enum):
+class EDriverStatus(StrEnum):
     FAILED = "Failed"
     INSTALLED = "Installed"
     INSTALLEDREBOOTREQUIRED = "InstalledRebootRequired"

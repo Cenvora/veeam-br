@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_credentials_storage_type import ECredentialsStorageType
 from ..models.e_host_updates_state import EHostUpdatesState
@@ -148,7 +147,7 @@ class LinuxHostModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.host_optional_components import HostOptionalComponents
         from ..models.linux_credentials_spec import LinuxCredentialsSpec
         from ..models.linux_host_ssh_settings_model import LinuxHostSSHSettingsModel
@@ -164,7 +163,9 @@ class LinuxHostModel:
 
         status = EManagedServersStatus(d.pop("status"))
 
-        credentials_storage_type = ECredentialsStorageType(d.pop("credentialsStorageType"))
+        credentials_storage_type = ECredentialsStorageType(
+            d.pop("credentialsStorageType")
+        )
 
         _credentials_id = d.pop("credentialsId", UNSET)
         credentials_id: UUID | Unset
@@ -178,7 +179,9 @@ class LinuxHostModel:
         if isinstance(_single_use_credentials, Unset):
             single_use_credentials = UNSET
         else:
-            single_use_credentials = LinuxCredentialsSpec.from_dict(_single_use_credentials)
+            single_use_credentials = LinuxCredentialsSpec.from_dict(
+                _single_use_credentials
+            )
 
         _ssh_settings = d.pop("sshSettings", UNSET)
         ssh_settings: LinuxHostSSHSettingsModel | Unset
@@ -201,7 +204,9 @@ class LinuxHostModel:
         if isinstance(_auto_update_deadline, Unset):
             auto_update_deadline = UNSET
         else:
-            auto_update_deadline = isoparse(_auto_update_deadline)
+            auto_update_deadline = datetime.datetime.fromisoformat(
+                _auto_update_deadline
+            )
 
         is_default_mount_server = d.pop("isDefaultMountServer", UNSET)
 

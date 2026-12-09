@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFileServerHostType(str, Enum):
+class EFileServerHostType(StrEnum):
     BACKUPSERVER = "BackupServer"
     LINUX = "Linux"
     WINDOWS = "Windows"

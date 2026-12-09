@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -96,7 +96,7 @@ class SCVMMModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.hv_host_discovery_model import HvHostDiscoveryModel
         from ..models.managed_host_ports_model import ManagedHostPortsModel
 
@@ -127,7 +127,9 @@ class SCVMMModel:
         if _child_servers is not UNSET:
             child_servers = []
             for child_servers_item_data in _child_servers:
-                child_servers_item = HvHostDiscoveryModel.from_dict(child_servers_item_data)
+                child_servers_item = HvHostDiscoveryModel.from_dict(
+                    child_servers_item_data
+                )
 
                 child_servers.append(child_servers_item)
 

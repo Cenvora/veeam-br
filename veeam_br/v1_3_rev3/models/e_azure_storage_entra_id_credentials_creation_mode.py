@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureStorageEntraIdCredentialsCreationMode(str, Enum):
+class EAzureStorageEntraIdCredentialsCreationMode(StrEnum):
     EXISTINGACCOUNT = "ExistingAccount"
     NEWACCOUNT = "NewAccount"
 

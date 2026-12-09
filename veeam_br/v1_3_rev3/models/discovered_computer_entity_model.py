@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_agent_status import EAgentStatus
 from ..models.e_cdp_component_status import ECdpComponentStatus
@@ -20,7 +19,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.discovered_computer_plugin_model import DiscoveredComputerPluginModel
-    from ..models.embedded_recovery_media_state_model import EmbeddedRecoveryMediaStateModel
+    from ..models.embedded_recovery_media_state_model import (
+        EmbeddedRecoveryMediaStateModel,
+    )
 
 
 T = TypeVar("T", bound="DiscoveredComputerEntityModel")
@@ -213,9 +214,13 @@ class DiscoveredComputerEntityModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.discovered_computer_plugin_model import DiscoveredComputerPluginModel
-        from ..models.embedded_recovery_media_state_model import EmbeddedRecoveryMediaStateModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.discovered_computer_plugin_model import (
+            DiscoveredComputerPluginModel,
+        )
+        from ..models.embedded_recovery_media_state_model import (
+            EmbeddedRecoveryMediaStateModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -263,7 +268,7 @@ class DiscoveredComputerEntityModel:
         if isinstance(_last_connected, Unset):
             last_connected = UNSET
         else:
-            last_connected = isoparse(_last_connected)
+            last_connected = datetime.datetime.fromisoformat(_last_connected)
 
         _operating_system = d.pop("operatingSystem", UNSET)
         operating_system: EOperatingSystem | Unset
@@ -277,7 +282,9 @@ class DiscoveredComputerEntityModel:
         if isinstance(_operating_system_platform, Unset):
             operating_system_platform = UNSET
         else:
-            operating_system_platform = EOperatingSystemPlatform(_operating_system_platform)
+            operating_system_platform = EOperatingSystemPlatform(
+                _operating_system_platform
+            )
 
         operating_system_version = d.pop("operatingSystemVersion", UNSET)
 
@@ -295,7 +302,9 @@ class DiscoveredComputerEntityModel:
         if isinstance(_embedded_recovery_media_state, Unset):
             embedded_recovery_media_state = UNSET
         else:
-            embedded_recovery_media_state = EmbeddedRecoveryMediaStateModel.from_dict(_embedded_recovery_media_state)
+            embedded_recovery_media_state = EmbeddedRecoveryMediaStateModel.from_dict(
+                _embedded_recovery_media_state
+            )
 
         _cdp_agent_status = d.pop("cdpAgentStatus", UNSET)
         cdp_agent_status: ECdpComponentStatus | Unset

@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_protecting_job_dc_model import ActiveDirectoryForestProtectingJobDcModel
+    from ..models.active_directory_forest_protecting_job_dc_model import (
+        ActiveDirectoryForestProtectingJobDcModel,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestProtectingJobModel")
@@ -55,8 +57,10 @@ class ActiveDirectoryForestProtectingJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_protecting_job_dc_model import ActiveDirectoryForestProtectingJobDcModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_protecting_job_dc_model import (
+            ActiveDirectoryForestProtectingJobDcModel,
+        )
 
         d = dict(src_dict)
         job_id = UUID(d.pop("jobId"))
@@ -66,7 +70,11 @@ class ActiveDirectoryForestProtectingJobModel:
         domain_controllers = []
         _domain_controllers = d.pop("domainControllers")
         for domain_controllers_item_data in _domain_controllers:
-            domain_controllers_item = ActiveDirectoryForestProtectingJobDcModel.from_dict(domain_controllers_item_data)
+            domain_controllers_item = (
+                ActiveDirectoryForestProtectingJobDcModel.from_dict(
+                    domain_controllers_item_data
+                )
+            )
 
             domain_controllers.append(domain_controllers_item)
 

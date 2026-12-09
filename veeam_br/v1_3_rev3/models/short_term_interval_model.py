@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="ShortTermIntervalModel")
 
@@ -34,7 +33,9 @@ class ShortTermIntervalModel:
 
         restore_points_timestamps = []
         for restore_points_timestamps_item_data in self.restore_points_timestamps:
-            restore_points_timestamps_item = restore_points_timestamps_item_data.isoformat()
+            restore_points_timestamps_item = (
+                restore_points_timestamps_item_data.isoformat()
+            )
             restore_points_timestamps.append(restore_points_timestamps_item)
 
         field_dict: dict[str, Any] = {}
@@ -50,16 +51,18 @@ class ShortTermIntervalModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        from_ = isoparse(d.pop("from"))
+        from_ = datetime.datetime.fromisoformat(d.pop("from"))
 
-        to = isoparse(d.pop("to"))
+        to = datetime.datetime.fromisoformat(d.pop("to"))
 
         restore_points_timestamps = []
         _restore_points_timestamps = d.pop("restorePointsTimestamps")
         for restore_points_timestamps_item_data in _restore_points_timestamps:
-            restore_points_timestamps_item = isoparse(restore_points_timestamps_item_data)
+            restore_points_timestamps_item = datetime.datetime.fromisoformat(
+                restore_points_timestamps_item_data
+            )
 
             restore_points_timestamps.append(restore_points_timestamps_item)
 

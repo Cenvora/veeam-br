@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +12,9 @@ if TYPE_CHECKING:
     from ..models.linux_agent_backup_job_files_advanced_settings_model import (
         LinuxAgentBackupJobFilesAdvancedSettingsModel,
     )
-    from ..models.mac_agent_backup_job_personal_files_settings_model import MacAgentBackupJobPersonalFilesSettingsModel
+    from ..models.mac_agent_backup_job_personal_files_settings_model import (
+        MacAgentBackupJobPersonalFilesSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="MacAgentBackupJobFilesModel")
@@ -64,7 +66,7 @@ class MacAgentBackupJobFilesModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_agent_backup_job_files_advanced_settings_model import (
             LinuxAgentBackupJobFilesAdvancedSettingsModel,
         )
@@ -78,7 +80,9 @@ class MacAgentBackupJobFilesModel:
         if isinstance(_personal_files, Unset):
             personal_files = UNSET
         else:
-            personal_files = MacAgentBackupJobPersonalFilesSettingsModel.from_dict(_personal_files)
+            personal_files = MacAgentBackupJobPersonalFilesSettingsModel.from_dict(
+                _personal_files
+            )
 
         custom_files = cast(list[str], d.pop("customFiles", UNSET))
 
@@ -87,7 +91,9 @@ class MacAgentBackupJobFilesModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = LinuxAgentBackupJobFilesAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = LinuxAgentBackupJobFilesAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         mac_agent_backup_job_files_model = cls(
             personal_files=personal_files,

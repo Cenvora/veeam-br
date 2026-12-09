@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EKMSFiltersOrderColumn(str, Enum):
+class EKMSFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
     TYPE = "Type"

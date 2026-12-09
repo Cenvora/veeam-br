@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStoragePluginFiltersOrderColumn(str, Enum):
+class EStoragePluginFiltersOrderColumn(StrEnum):
     DISPLAYNAME = "DisplayName"
     STORAGETYPENAME = "StorageTypeName"
 

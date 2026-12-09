@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EReplicaFailbackType(str, Enum):
+class EReplicaFailbackType(StrEnum):
     CUSTOMIZED = "Customized"
     ORIGINALLOCATION = "OriginalLocation"
     ORIGINALVM = "OriginalVM"

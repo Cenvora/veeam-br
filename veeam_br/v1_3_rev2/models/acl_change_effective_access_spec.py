@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -42,14 +42,16 @@ class AclChangeEffectiveAccessSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.acl_principal_delegation_model import AclPrincipalDelegationModel
 
         d = dict(src_dict)
         effective_access = []
         _effective_access = d.pop("effectiveAccess")
         for effective_access_item_data in _effective_access:
-            effective_access_item = AclPrincipalDelegationModel.from_dict(effective_access_item_data)
+            effective_access_item = AclPrincipalDelegationModel.from_dict(
+                effective_access_item_data
+            )
 
             effective_access.append(effective_access_item)
 

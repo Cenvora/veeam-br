@@ -1,9 +1,11 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActiveDirectoryProtectingJobStatus(str, Enum):
+class EActiveDirectoryProtectingJobStatus(StrEnum):
     INCLUDED = "Included"
-    INCLUDEDWITHOUTAPPLICATIONAWAREPROCESSING = "IncludedWithoutApplicationAwareProcessing"
+    INCLUDEDWITHOUTAPPLICATIONAWAREPROCESSING = (
+        "IncludedWithoutApplicationAwareProcessing"
+    )
 
     def __str__(self) -> str:
         return str(self.value)

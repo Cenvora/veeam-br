@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EApplicationPluginType(str, Enum):
+class EApplicationPluginType(StrEnum):
     MSSQL = "MSSQL"
     ORACLERMAN = "OracleRMAN"
     SAPHANA = "SAPHANA"

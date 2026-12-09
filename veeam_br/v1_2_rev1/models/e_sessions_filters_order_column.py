@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESessionsFiltersOrderColumn(str, Enum):
+class ESessionsFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     ENDTIME = "EndTime"
     NAME = "Name"

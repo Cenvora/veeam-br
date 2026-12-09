@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESennightOfMonth(str, Enum):
+class ESennightOfMonth(StrEnum):
     FIFTH = "Fifth"
     FIRST = "First"
     FOURTH = "Fourth"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupExclusionPolicy(str, Enum):
+class EBackupExclusionPolicy(StrEnum):
     DISABLED = "Disabled"
     EXCLUDEONLY = "ExcludeOnly"
     INCLUDEONLY = "IncludeOnly"

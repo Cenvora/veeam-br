@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantCredentialsType(str, Enum):
+class EEntraIdTenantCredentialsType(StrEnum):
     CERTIFICATE = "Certificate"
     SECRET = "Secret"
 

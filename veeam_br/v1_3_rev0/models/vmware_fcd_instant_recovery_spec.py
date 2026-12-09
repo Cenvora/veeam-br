@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.inventory_object_model import InventoryObjectModel
-    from ..models.vmware_fcd_instant_recovery_disk_spec import VmwareFcdInstantRecoveryDiskSpec
+    from ..models.vmware_fcd_instant_recovery_disk_spec import (
+        VmwareFcdInstantRecoveryDiskSpec,
+    )
     from ..models.vmware_fcd_write_cache_spec import VmwareFcdWriteCacheSpec
 
 
@@ -65,20 +67,26 @@ class VmwareFcdInstantRecoverySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
-        from ..models.vmware_fcd_instant_recovery_disk_spec import VmwareFcdInstantRecoveryDiskSpec
+        from ..models.vmware_fcd_instant_recovery_disk_spec import (
+            VmwareFcdInstantRecoveryDiskSpec,
+        )
         from ..models.vmware_fcd_write_cache_spec import VmwareFcdWriteCacheSpec
 
         d = dict(src_dict)
         restore_point_id = UUID(d.pop("restorePointId"))
 
-        destination_cluster = InventoryObjectModel.from_dict(d.pop("destinationCluster"))
+        destination_cluster = InventoryObjectModel.from_dict(
+            d.pop("destinationCluster")
+        )
 
         disks_mapping = []
         _disks_mapping = d.pop("disksMapping")
         for disks_mapping_item_data in _disks_mapping:
-            disks_mapping_item = VmwareFcdInstantRecoveryDiskSpec.from_dict(disks_mapping_item_data)
+            disks_mapping_item = VmwareFcdInstantRecoveryDiskSpec.from_dict(
+                disks_mapping_item_data
+            )
 
             disks_mapping.append(disks_mapping_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESessionState(str, Enum):
+class ESessionState(StrEnum):
     ACTIONREQUIRED = "ActionRequired"
     IDLE = "Idle"
     PAUSING = "Pausing"

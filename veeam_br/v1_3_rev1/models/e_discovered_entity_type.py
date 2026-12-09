@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiscoveredEntityType(str, Enum):
+class EDiscoveredEntityType(StrEnum):
     ACTIVEDIRECTORY = "ActiveDirectory"
     CLUSTER = "Cluster"
     COMPUTER = "Computer"

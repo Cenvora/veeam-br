@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.service_endpoint_certificate_model import ServiceEndpointCertificateModel
+    from ..models.service_endpoint_certificate_model import (
+        ServiceEndpointCertificateModel,
+    )
 
 
 T = TypeVar("T", bound="ServiceEndpointCertificatesModel")
@@ -42,14 +44,18 @@ class ServiceEndpointCertificatesModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.service_endpoint_certificate_model import ServiceEndpointCertificateModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.service_endpoint_certificate_model import (
+            ServiceEndpointCertificateModel,
+        )
 
         d = dict(src_dict)
         certificates = []
         _certificates = d.pop("certificates")
         for certificates_item_data in _certificates:
-            certificates_item = ServiceEndpointCertificateModel.from_dict(certificates_item_data)
+            certificates_item = ServiceEndpointCertificateModel.from_dict(
+                certificates_item_data
+            )
 
             certificates.append(certificates_item)
 

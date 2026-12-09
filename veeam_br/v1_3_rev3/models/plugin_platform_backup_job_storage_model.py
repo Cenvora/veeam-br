@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.active_full_settings_model import ActiveFullSettingsModel
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-    from ..models.backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
+    from ..models.backup_job_retention_policy_settings_model import (
+        BackupJobRetentionPolicySettingsModel,
+    )
     from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
     from ..models.synthetic_full_settings_model import SyntheticFullSettingsModel
 
@@ -85,17 +89,23 @@ class PluginPlatformBackupJobStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_full_settings_model import ActiveFullSettingsModel
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-        from ..models.backup_job_retention_policy_settings_model import BackupJobRetentionPolicySettingsModel
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
+        from ..models.backup_job_retention_policy_settings_model import (
+            BackupJobRetentionPolicySettingsModel,
+        )
         from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
         from ..models.synthetic_full_settings_model import SyntheticFullSettingsModel
 
         d = dict(src_dict)
         backup_repository_id = UUID(d.pop("backupRepositoryId"))
 
-        retention_policy = BackupJobRetentionPolicySettingsModel.from_dict(d.pop("retentionPolicy"))
+        retention_policy = BackupJobRetentionPolicySettingsModel.from_dict(
+            d.pop("retentionPolicy")
+        )
 
         _gfs_policy = d.pop("gfsPolicy", UNSET)
         gfs_policy: GFSPolicySettingsModel | Unset

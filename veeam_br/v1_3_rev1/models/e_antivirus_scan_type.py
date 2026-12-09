@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAntivirusScanType(str, Enum):
+class EAntivirusScanType(StrEnum):
     ANTIVIRUS = "Antivirus"
     YARA = "Yara"
 

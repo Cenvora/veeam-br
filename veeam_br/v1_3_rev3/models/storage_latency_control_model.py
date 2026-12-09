@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -34,7 +34,9 @@ class StorageLatencyControlModel:
 
         storage_latency_control_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.storage_latency_control_options, Unset):
-            storage_latency_control_options = self.storage_latency_control_options.to_dict()
+            storage_latency_control_options = (
+                self.storage_latency_control_options.to_dict()
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -49,8 +51,10 @@ class StorageLatencyControlModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.storage_latency_control_options import StorageLatencyControlOptions
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.storage_latency_control_options import (
+            StorageLatencyControlOptions,
+        )
 
         d = dict(src_dict)
         storage_latency_control_enabled = d.pop("storageLatencyControlEnabled")
@@ -60,7 +64,9 @@ class StorageLatencyControlModel:
         if isinstance(_storage_latency_control_options, Unset):
             storage_latency_control_options = UNSET
         else:
-            storage_latency_control_options = StorageLatencyControlOptions.from_dict(_storage_latency_control_options)
+            storage_latency_control_options = StorageLatencyControlOptions.from_dict(
+                _storage_latency_control_options
+            )
 
         storage_latency_control_model = cls(
             storage_latency_control_enabled=storage_latency_control_enabled,

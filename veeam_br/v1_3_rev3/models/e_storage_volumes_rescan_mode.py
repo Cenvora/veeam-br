@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageVolumesRescanMode(str, Enum):
+class EStorageVolumesRescanMode(StrEnum):
     EVERYTHING = "Everything"
     EXCEPTEXCLUDED = "ExceptExcluded"
     INCLUDEDONLY = "IncludedOnly"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProtectionGroupCloudAccountType(str, Enum):
+class EProtectionGroupCloudAccountType(StrEnum):
     AWS = "AWS"
     AZURE = "Azure"
 

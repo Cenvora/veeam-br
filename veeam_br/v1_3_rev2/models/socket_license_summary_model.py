@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_license_package_type import ELicensePackageType
 from ..types import UNSET, Unset
@@ -89,7 +88,7 @@ class SocketLicenseSummaryModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.socket_license_workload_model import SocketLicenseWorkloadModel
 
         d = dict(src_dict)
@@ -120,14 +119,16 @@ class SocketLicenseSummaryModel:
         if isinstance(_expiration_date, Unset):
             expiration_date = UNSET
         else:
-            expiration_date = isoparse(_expiration_date)
+            expiration_date = datetime.datetime.fromisoformat(_expiration_date)
 
         _support_expiration_date = d.pop("supportExpirationDate", UNSET)
         support_expiration_date: datetime.datetime | Unset
         if isinstance(_support_expiration_date, Unset):
             support_expiration_date = UNSET
         else:
-            support_expiration_date = isoparse(_support_expiration_date)
+            support_expiration_date = datetime.datetime.fromisoformat(
+                _support_expiration_date
+            )
 
         socket_license_summary_model = cls(
             licensed_sockets_number=licensed_sockets_number,

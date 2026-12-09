@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,7 +13,9 @@ from ..models.e_entra_id_tenant_resource import EEntraIdTenantResource
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_tenant_existing_account_spec import EntraIDTenantExistingAccountSpec
+    from ..models.entra_id_tenant_existing_account_spec import (
+        EntraIDTenantExistingAccountSpec,
+    )
     from ..models.entra_id_tenant_new_account_spec import EntraIDTenantNewAccountSpec
 
 
@@ -101,9 +103,13 @@ class EntraIDTenantSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_tenant_existing_account_spec import EntraIDTenantExistingAccountSpec
-        from ..models.entra_id_tenant_new_account_spec import EntraIDTenantNewAccountSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_tenant_existing_account_spec import (
+            EntraIDTenantExistingAccountSpec,
+        )
+        from ..models.entra_id_tenant_new_account_spec import (
+            EntraIDTenantNewAccountSpec,
+        )
 
         d = dict(src_dict)
         azure_tenant_id = UUID(d.pop("azureTenantId"))
@@ -131,7 +137,9 @@ class EntraIDTenantSpec:
         if isinstance(_existing_account, Unset):
             existing_account = UNSET
         else:
-            existing_account = EntraIDTenantExistingAccountSpec.from_dict(_existing_account)
+            existing_account = EntraIDTenantExistingAccountSpec.from_dict(
+                _existing_account
+            )
 
         _new_account = d.pop("newAccount", UNSET)
         new_account: EntraIDTenantNewAccountSpec | Unset
@@ -145,7 +153,9 @@ class EntraIDTenantSpec:
         if _protection_scope is not UNSET:
             protection_scope = []
             for protection_scope_item_data in _protection_scope:
-                protection_scope_item = EEntraIdTenantResource(protection_scope_item_data)
+                protection_scope_item = EEntraIdTenantResource(
+                    protection_scope_item_data
+                )
 
                 protection_scope.append(protection_scope_item)
 

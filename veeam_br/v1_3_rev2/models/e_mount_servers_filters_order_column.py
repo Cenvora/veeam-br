@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EMountServersFiltersOrderColumn(str, Enum):
+class EMountServersFiltersOrderColumn(StrEnum):
     TYPE = "Type"
     WRITECACHEFOLDER = "WriteCacheFolder"
 

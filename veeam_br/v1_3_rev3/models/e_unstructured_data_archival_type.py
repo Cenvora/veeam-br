@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataArchivalType(str, Enum):
+class EUnstructuredDataArchivalType(StrEnum):
     ALL = "All"
     EXCLUSIONMASK = "ExclusionMask"
     INCLUSIONMASK = "InclusionMask"

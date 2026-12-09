@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EntraIdTenantItemComparisonSessionModelStatus(str, Enum):
+class EntraIdTenantItemComparisonSessionModelStatus(StrEnum):
     FAILURE = "Failure"
     RUNNING = "Running"
     SUCCESS = "Success"

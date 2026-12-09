@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EProtectedComputerType(str, Enum):
+class EProtectedComputerType(StrEnum):
     LINUX = "Linux"
 
     def __str__(self) -> str:

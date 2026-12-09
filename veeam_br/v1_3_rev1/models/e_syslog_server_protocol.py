@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESyslogServerProtocol(str, Enum):
+class ESyslogServerProtocol(StrEnum):
     TCP = "Tcp"
     TLS = "Tls"
     UDP = "Udp"

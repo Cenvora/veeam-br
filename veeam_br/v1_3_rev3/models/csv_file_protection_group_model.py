@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.e_protection_group_type import EProtectionGroupType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.csv_file_options_protection_group_model import CSVFileOptionsProtectionGroupModel
-    from ..models.csv_file_protection_group_credential_model import CSVFileProtectionGroupCredentialModel
+    from ..models.csv_file_options_protection_group_model import (
+        CSVFileOptionsProtectionGroupModel,
+    )
+    from ..models.csv_file_protection_group_credential_model import (
+        CSVFileProtectionGroupCredentialModel,
+    )
     from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
 
@@ -96,9 +100,13 @@ class CSVFileProtectionGroupModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.csv_file_options_protection_group_model import CSVFileOptionsProtectionGroupModel
-        from ..models.csv_file_protection_group_credential_model import CSVFileProtectionGroupCredentialModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.csv_file_options_protection_group_model import (
+            CSVFileOptionsProtectionGroupModel,
+        )
+        from ..models.csv_file_protection_group_credential_model import (
+            CSVFileProtectionGroupCredentialModel,
+        )
         from ..models.protection_group_options_model import ProtectionGroupOptionsModel
 
         d = dict(src_dict)

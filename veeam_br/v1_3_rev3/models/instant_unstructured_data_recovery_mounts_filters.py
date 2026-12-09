@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..models.e_instant_unstructured_data_recovery_mounts_filters_order_column import (
     EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn,
 )
-from ..models.e_unstructured_data_instant_recovery_mount_state import EUnstructuredDataInstantRecoveryMountState
+from ..models.e_unstructured_data_instant_recovery_mount_state import (
+    EUnstructuredDataInstantRecoveryMountState,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="InstantUnstructuredDataRecoveryMountsFilters")
@@ -33,7 +35,9 @@ class InstantUnstructuredDataRecoveryMountsFilters:
 
     skip: int | Unset = UNSET
     limit: int | Unset = UNSET
-    order_column: EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn | Unset = UNSET
+    order_column: EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn | Unset = (
+        UNSET
+    )
     order_asc: bool | Unset = UNSET
     state_filter: EUnstructuredDataInstantRecoveryMountState | Unset = UNSET
     share_name_filter: str | Unset = UNSET
@@ -75,7 +79,7 @@ class InstantUnstructuredDataRecoveryMountsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -86,7 +90,9 @@ class InstantUnstructuredDataRecoveryMountsFilters:
         if isinstance(_order_column, Unset):
             order_column = UNSET
         else:
-            order_column = EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn(_order_column)
+            order_column = EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn(
+                _order_column
+            )
 
         order_asc = d.pop("orderAsc", UNSET)
 

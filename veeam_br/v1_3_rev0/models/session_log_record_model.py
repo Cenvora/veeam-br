@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_task_log_record_status import ETaskLogRecordStatus
 from ..types import UNSET, Unset
@@ -79,7 +78,7 @@ class SessionLogRecordModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -95,14 +94,14 @@ class SessionLogRecordModel:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _update_time = d.pop("updateTime", UNSET)
         update_time: datetime.datetime | Unset
         if isinstance(_update_time, Unset):
             update_time = UNSET
         else:
-            update_time = isoparse(_update_time)
+            update_time = datetime.datetime.fromisoformat(_update_time)
 
         title = d.pop("title", UNSET)
 

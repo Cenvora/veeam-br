@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.agent_backup_job_personal_files_inclusion_model import AgentBackupJobPersonalFilesInclusionModel
-    from ..models.agent_backup_personal_files_exclusion_model import AgentBackupPersonalFilesExclusionModel
+    from ..models.agent_backup_job_personal_files_inclusion_model import (
+        AgentBackupJobPersonalFilesInclusionModel,
+    )
+    from ..models.agent_backup_personal_files_exclusion_model import (
+        AgentBackupPersonalFilesExclusionModel,
+    )
 
 
 T = TypeVar("T", bound="AgentBackupJobPersonalFilesSettingsModel")
@@ -57,9 +61,13 @@ class AgentBackupJobPersonalFilesSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_backup_job_personal_files_inclusion_model import AgentBackupJobPersonalFilesInclusionModel
-        from ..models.agent_backup_personal_files_exclusion_model import AgentBackupPersonalFilesExclusionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.agent_backup_job_personal_files_inclusion_model import (
+            AgentBackupJobPersonalFilesInclusionModel,
+        )
+        from ..models.agent_backup_personal_files_exclusion_model import (
+            AgentBackupPersonalFilesExclusionModel,
+        )
 
         d = dict(src_dict)
         backup_personal_files = d.pop("backupPersonalFiles", UNSET)

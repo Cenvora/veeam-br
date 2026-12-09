@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EColdStorageOperationType(str, Enum):
+class EColdStorageOperationType(StrEnum):
     BACKUPTRANSFER = "BackupTransfer"
     FLRBLOBS = "FlrBlobs"
     GFSMETADATADOWNLOAD = "GfsMetadataDownload"

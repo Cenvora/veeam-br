@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECloudCredentialsType(str, Enum):
+class ECloudCredentialsType(StrEnum):
     AMAZON = "Amazon"
     AZURECOMPUTE = "AzureCompute"
     AZURESTORAGE = "AzureStorage"

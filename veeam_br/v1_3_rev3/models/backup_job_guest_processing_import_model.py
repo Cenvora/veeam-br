@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,9 +9,13 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_application_aware_processing_import_model import BackupApplicationAwareProcessingImportModel
+    from ..models.backup_application_aware_processing_import_model import (
+        BackupApplicationAwareProcessingImportModel,
+    )
     from ..models.guest_file_system_indexing_model import GuestFileSystemIndexingModel
-    from ..models.guest_interaction_proxies_settings_import_model import GuestInteractionProxiesSettingsImportModel
+    from ..models.guest_interaction_proxies_settings_import_model import (
+        GuestInteractionProxiesSettingsImportModel,
+    )
     from ..models.guest_os_credentials_import_model import GuestOsCredentialsImportModel
 
 
@@ -33,7 +37,9 @@ class BackupJobGuestProcessingImportModel:
 
     application_aware_processing: BackupApplicationAwareProcessingImportModel
     guest_file_system_indexing: GuestFileSystemIndexingModel
-    guest_interaction_proxies: GuestInteractionProxiesSettingsImportModel | Unset = UNSET
+    guest_interaction_proxies: GuestInteractionProxiesSettingsImportModel | Unset = (
+        UNSET
+    )
     guest_credentials: GuestOsCredentialsImportModel | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -66,34 +72,50 @@ class BackupJobGuestProcessingImportModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_application_aware_processing_import_model import (
             BackupApplicationAwareProcessingImportModel,
         )
-        from ..models.guest_file_system_indexing_model import GuestFileSystemIndexingModel
-        from ..models.guest_interaction_proxies_settings_import_model import GuestInteractionProxiesSettingsImportModel
-        from ..models.guest_os_credentials_import_model import GuestOsCredentialsImportModel
-
-        d = dict(src_dict)
-        application_aware_processing = BackupApplicationAwareProcessingImportModel.from_dict(
-            d.pop("applicationAwareProcessing")
+        from ..models.guest_file_system_indexing_model import (
+            GuestFileSystemIndexingModel,
+        )
+        from ..models.guest_interaction_proxies_settings_import_model import (
+            GuestInteractionProxiesSettingsImportModel,
+        )
+        from ..models.guest_os_credentials_import_model import (
+            GuestOsCredentialsImportModel,
         )
 
-        guest_file_system_indexing = GuestFileSystemIndexingModel.from_dict(d.pop("guestFileSystemIndexing"))
+        d = dict(src_dict)
+        application_aware_processing = (
+            BackupApplicationAwareProcessingImportModel.from_dict(
+                d.pop("applicationAwareProcessing")
+            )
+        )
+
+        guest_file_system_indexing = GuestFileSystemIndexingModel.from_dict(
+            d.pop("guestFileSystemIndexing")
+        )
 
         _guest_interaction_proxies = d.pop("guestInteractionProxies", UNSET)
         guest_interaction_proxies: GuestInteractionProxiesSettingsImportModel | Unset
         if isinstance(_guest_interaction_proxies, Unset):
             guest_interaction_proxies = UNSET
         else:
-            guest_interaction_proxies = GuestInteractionProxiesSettingsImportModel.from_dict(_guest_interaction_proxies)
+            guest_interaction_proxies = (
+                GuestInteractionProxiesSettingsImportModel.from_dict(
+                    _guest_interaction_proxies
+                )
+            )
 
         _guest_credentials = d.pop("guestCredentials", UNSET)
         guest_credentials: GuestOsCredentialsImportModel | Unset
         if isinstance(_guest_credentials, Unset):
             guest_credentials = UNSET
         else:
-            guest_credentials = GuestOsCredentialsImportModel.from_dict(_guest_credentials)
+            guest_credentials = GuestOsCredentialsImportModel.from_dict(
+                _guest_credentials
+            )
 
         backup_job_guest_processing_import_model = cls(
             application_aware_processing=application_aware_processing,

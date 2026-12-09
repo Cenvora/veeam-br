@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EConfigBackupSMTPSettingsType(str, Enum):
+class EConfigBackupSMTPSettingsType(StrEnum):
     CUSTOM = "Custom"
     GLOBAL = "Global"
 

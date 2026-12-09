@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHostUpdatesState(str, Enum):
+class EHostUpdatesState(StrEnum):
     AVAILABLE = "Available"
     CHECKINPROGRESS = "CheckInProgress"
     CHECKUPDATESFAILED = "CheckUpdatesFailed"

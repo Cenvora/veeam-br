@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_helper_appliance_template_spec import AzureHelperApplianceTemplateSpec
+    from ..models.azure_helper_appliance_template_spec import (
+        AzureHelperApplianceTemplateSpec,
+    )
 
 
 T = TypeVar("T", bound="AzureHelperApplianceTemplateModel")
@@ -54,8 +56,10 @@ class AzureHelperApplianceTemplateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_helper_appliance_template_spec import AzureHelperApplianceTemplateSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_helper_appliance_template_spec import (
+            AzureHelperApplianceTemplateSpec,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))

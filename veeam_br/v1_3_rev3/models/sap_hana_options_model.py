@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -49,12 +49,14 @@ class SapHanaOptionsModel:
         if custom_prefix_format is not UNSET:
             field_dict["customPrefixFormat"] = custom_prefix_format
         if throttle_backup_activities_enabled is not UNSET:
-            field_dict["throttleBackupActivitiesEnabled"] = throttle_backup_activities_enabled
+            field_dict["throttleBackupActivitiesEnabled"] = (
+                throttle_backup_activities_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         parallel_channels_count = d.pop("parallelChannelsCount")
 
@@ -62,7 +64,9 @@ class SapHanaOptionsModel:
 
         custom_prefix_format = d.pop("customPrefixFormat", UNSET)
 
-        throttle_backup_activities_enabled = d.pop("throttleBackupActivitiesEnabled", UNSET)
+        throttle_backup_activities_enabled = d.pop(
+            "throttleBackupActivitiesEnabled", UNSET
+        )
 
         sap_hana_options_model = cls(
             parallel_channels_count=parallel_channels_count,

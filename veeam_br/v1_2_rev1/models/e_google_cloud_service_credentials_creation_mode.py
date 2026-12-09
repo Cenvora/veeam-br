@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGoogleCloudServiceCredentialsCreationMode(str, Enum):
+class EGoogleCloudServiceCredentialsCreationMode(StrEnum):
     EXISTINGACCOUNT = "ExistingAccount"
     NEWACCOUNT = "NewAccount"
 

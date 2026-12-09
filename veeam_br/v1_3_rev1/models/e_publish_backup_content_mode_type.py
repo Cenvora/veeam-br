@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPublishBackupContentModeType(str, Enum):
+class EPublishBackupContentModeType(StrEnum):
     FUSELINUXMOUNT = "FUSELinuxMount"
     ISCSITARGET = "ISCSITarget"
     ISCSIWINDOWSMOUNT = "ISCSIWindowsMount"

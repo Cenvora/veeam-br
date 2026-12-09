@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVergeInventoryType(str, Enum):
+class EVergeInventoryType(StrEnum):
     CLUSTER = "Cluster"
     DATACENTER = "DataCenter"
     SUBCLUSTER = "SubCluster"

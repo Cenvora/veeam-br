@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.e_inventory_permission_scope import EInventoryPermissionScope
-from ..models.e_protection_group_filters_order_column import EProtectionGroupFiltersOrderColumn
+from ..models.e_protection_group_filters_order_column import (
+    EProtectionGroupFiltersOrderColumn,
+)
 from ..models.e_protection_group_type import EProtectionGroupType
 from ..types import UNSET, Unset
 
@@ -81,7 +83,7 @@ class ProtectionGroupFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 

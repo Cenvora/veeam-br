@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHelperApplianceTemplateStatus(str, Enum):
+class EHelperApplianceTemplateStatus(StrEnum):
     DELETING = "Deleting"
     DEPLOYING = "Deploying"
     OK = "OK"

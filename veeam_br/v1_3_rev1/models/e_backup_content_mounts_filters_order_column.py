@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupContentMountsFiltersOrderColumn(str, Enum):
+class EBackupContentMountsFiltersOrderColumn(StrEnum):
     STATE = "State"
 
     def __str__(self) -> str:

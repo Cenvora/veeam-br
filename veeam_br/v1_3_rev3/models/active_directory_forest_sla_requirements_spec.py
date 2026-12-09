@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -65,7 +65,7 @@ class ActiveDirectoryForestSlaRequirementsSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_directory_forest_sla_frequency_requirement_spec import (
             ActiveDirectoryForestSlaFrequencyRequirementSpec,
         )
@@ -79,14 +79,18 @@ class ActiveDirectoryForestSlaRequirementsSpec:
         if isinstance(_frequency, Unset):
             frequency = UNSET
         else:
-            frequency = ActiveDirectoryForestSlaFrequencyRequirementSpec.from_dict(_frequency)
+            frequency = ActiveDirectoryForestSlaFrequencyRequirementSpec.from_dict(
+                _frequency
+            )
 
         _retention = d.pop("retention", UNSET)
         retention: ActiveDirectoryForestSlaRetentionRequirementSpec | Unset
         if isinstance(_retention, Unset):
             retention = UNSET
         else:
-            retention = ActiveDirectoryForestSlaRetentionRequirementSpec.from_dict(_retention)
+            retention = ActiveDirectoryForestSlaRetentionRequirementSpec.from_dict(
+                _retention
+            )
 
         require_all_domain_controllers = d.pop("requireAllDomainControllers", UNSET)
 

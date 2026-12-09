@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIDTenantItemCounterType(str, Enum):
+class EEntraIDTenantItemCounterType(StrEnum):
     FAILED = "Failed"
     SUCCESSFUL = "Successful"
 

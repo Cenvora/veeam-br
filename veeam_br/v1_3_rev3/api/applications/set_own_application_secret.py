@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> ApplicationSecretModel | Error | None:
     if response.status_code == 200:
         response_200 = ApplicationSecretModel.from_dict(response.json())
@@ -67,7 +67,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[ApplicationSecretModel | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,14 +83,14 @@ def sync_detailed(
     body: ApplicationSecretSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[ApplicationSecretModel | Error]:
-    r"""Set Own Application Secret
+    """Set Own Application Secret
 
      The HTTP POST request to the `/api/v1/security/applications/self/secrets` endpoint sets a client
     secret for the application that sends the request. The application must be authorized with an access
     token obtained with the `client_credentials` grant type. If the application already has a secret,
     the new secret replaces it, and the previous secret stops working immediately.<div
-    class=\"note\"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get
-    the secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
+    class="note"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get the
+    secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
     applications.</p>
 
     Args:
@@ -99,7 +99,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ApplicationSecretModel | Error]
@@ -123,14 +123,14 @@ def sync(
     body: ApplicationSecretSpec,
     x_api_version: str = "1.3-rev3",
 ) -> ApplicationSecretModel | Error | None:
-    r"""Set Own Application Secret
+    """Set Own Application Secret
 
      The HTTP POST request to the `/api/v1/security/applications/self/secrets` endpoint sets a client
     secret for the application that sends the request. The application must be authorized with an access
     token obtained with the `client_credentials` grant type. If the application already has a secret,
     the new secret replaces it, and the previous secret stops working immediately.<div
-    class=\"note\"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get
-    the secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
+    class="note"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get the
+    secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
     applications.</p>
 
     Args:
@@ -139,7 +139,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ApplicationSecretModel | Error
@@ -158,14 +158,14 @@ async def asyncio_detailed(
     body: ApplicationSecretSpec,
     x_api_version: str = "1.3-rev3",
 ) -> Response[ApplicationSecretModel | Error]:
-    r"""Set Own Application Secret
+    """Set Own Application Secret
 
      The HTTP POST request to the `/api/v1/security/applications/self/secrets` endpoint sets a client
     secret for the application that sends the request. The application must be authorized with an access
     token obtained with the `client_credentials` grant type. If the application already has a secret,
     the new secret replaces it, and the previous secret stops working immediately.<div
-    class=\"note\"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get
-    the secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
+    class="note"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get the
+    secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
     applications.</p>
 
     Args:
@@ -174,7 +174,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ApplicationSecretModel | Error]
@@ -196,14 +196,14 @@ async def asyncio(
     body: ApplicationSecretSpec,
     x_api_version: str = "1.3-rev3",
 ) -> ApplicationSecretModel | Error | None:
-    r"""Set Own Application Secret
+    """Set Own Application Secret
 
      The HTTP POST request to the `/api/v1/security/applications/self/secrets` endpoint sets a client
     secret for the application that sends the request. The application must be authorized with an access
     token obtained with the `client_credentials` grant type. If the application already has a secret,
     the new secret replaces it, and the previous secret stops working immediately.<div
-    class=\"note\"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get
-    the secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
+    class="note"><strong>NOTE</strong><br>The response contains the secret only once. You cannot get the
+    secret later, so store it in a secure location.</div><p>**Available to**&#58; Registered
     applications.</p>
 
     Args:
@@ -212,7 +212,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ApplicationSecretModel | Error

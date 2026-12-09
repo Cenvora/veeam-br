@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -130,12 +130,14 @@ class CustomRoleModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_permissions_scope_model import BackupPermissionsScopeModel
         from ..models.inventory_scope_model import InventoryScopeModel
         from ..models.managed_server_scope_model import ManagedServerScopeModel
         from ..models.repository_scope_model import RepositoryScopeModel
-        from ..models.restore_permissions_scope_model import RestorePermissionsScopeModel
+        from ..models.restore_permissions_scope_model import (
+            RestorePermissionsScopeModel,
+        )
         from ..models.restore_target_scope_model import RestoreTargetScopeModel
 
         d = dict(src_dict)
@@ -168,28 +170,36 @@ class CustomRoleModel:
         if isinstance(_managed_server_scope, Unset):
             managed_server_scope = UNSET
         else:
-            managed_server_scope = ManagedServerScopeModel.from_dict(_managed_server_scope)
+            managed_server_scope = ManagedServerScopeModel.from_dict(
+                _managed_server_scope
+            )
 
         _restore_permissions_scope = d.pop("restorePermissionsScope", UNSET)
         restore_permissions_scope: RestorePermissionsScopeModel | Unset
         if isinstance(_restore_permissions_scope, Unset):
             restore_permissions_scope = UNSET
         else:
-            restore_permissions_scope = RestorePermissionsScopeModel.from_dict(_restore_permissions_scope)
+            restore_permissions_scope = RestorePermissionsScopeModel.from_dict(
+                _restore_permissions_scope
+            )
 
         _backup_permissions_scope = d.pop("backupPermissionsScope", UNSET)
         backup_permissions_scope: BackupPermissionsScopeModel | Unset
         if isinstance(_backup_permissions_scope, Unset):
             backup_permissions_scope = UNSET
         else:
-            backup_permissions_scope = BackupPermissionsScopeModel.from_dict(_backup_permissions_scope)
+            backup_permissions_scope = BackupPermissionsScopeModel.from_dict(
+                _backup_permissions_scope
+            )
 
         _restore_target_scope = d.pop("restoreTargetScope", UNSET)
         restore_target_scope: RestoreTargetScopeModel | Unset
         if isinstance(_restore_target_scope, Unset):
             restore_target_scope = UNSET
         else:
-            restore_target_scope = RestoreTargetScopeModel.from_dict(_restore_target_scope)
+            restore_target_scope = RestoreTargetScopeModel.from_dict(
+                _restore_target_scope
+            )
 
         _capabilities = d.pop("capabilities", UNSET)
         capabilities: list[CustomRoleCapability] | Unset = UNSET

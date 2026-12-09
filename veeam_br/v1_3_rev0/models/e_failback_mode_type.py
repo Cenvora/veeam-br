@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFailbackModeType(str, Enum):
+class EFailbackModeType(StrEnum):
     AUTO = "Auto"
     MANUAL = "Manual"
     SCHEDULED = "Scheduled"

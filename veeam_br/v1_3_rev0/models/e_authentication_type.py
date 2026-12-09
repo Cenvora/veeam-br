@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAuthenticationType(str, Enum):
+class EAuthenticationType(StrEnum):
     PASSWORD = "Password"
     SSHKEY = "SshKey"
 

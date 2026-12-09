@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -51,7 +51,7 @@ class GuestFileSystemIndexingModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_indexing_settings_model import BackupIndexingSettingsModel
 
         d = dict(src_dict)
@@ -62,7 +62,9 @@ class GuestFileSystemIndexingModel:
         if _indexing_settings is not UNSET:
             indexing_settings = []
             for indexing_settings_item_data in _indexing_settings:
-                indexing_settings_item = BackupIndexingSettingsModel.from_dict(indexing_settings_item_data)
+                indexing_settings_item = BackupIndexingSettingsModel.from_dict(
+                    indexing_settings_item_data
+                )
 
                 indexing_settings.append(indexing_settings_item)
 

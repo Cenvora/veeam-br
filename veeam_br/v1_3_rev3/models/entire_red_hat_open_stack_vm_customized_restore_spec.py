@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,9 +11,13 @@ from ..models.e_platform_plugin_vm_restore_type import EPlatformPluginVMRestoreT
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.red_hat_open_stack_disk_restore_spec import RedHatOpenStackDiskRestoreSpec
+    from ..models.red_hat_open_stack_disk_restore_spec import (
+        RedHatOpenStackDiskRestoreSpec,
+    )
     from ..models.red_hat_open_stack_object_model import RedHatOpenStackObjectModel
-    from ..models.red_hat_open_stack_restore_target_network_spec import RedHatOpenStackRestoreTargetNetworkSpec
+    from ..models.red_hat_open_stack_restore_target_network_spec import (
+        RedHatOpenStackRestoreTargetNetworkSpec,
+    )
 
 
 T = TypeVar("T", bound="EntireRedHatOpenStackVMCustomizedRestoreSpec")
@@ -145,10 +149,14 @@ class EntireRedHatOpenStackVMCustomizedRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.red_hat_open_stack_disk_restore_spec import RedHatOpenStackDiskRestoreSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.red_hat_open_stack_disk_restore_spec import (
+            RedHatOpenStackDiskRestoreSpec,
+        )
         from ..models.red_hat_open_stack_object_model import RedHatOpenStackObjectModel
-        from ..models.red_hat_open_stack_restore_target_network_spec import RedHatOpenStackRestoreTargetNetworkSpec
+        from ..models.red_hat_open_stack_restore_target_network_spec import (
+            RedHatOpenStackRestoreTargetNetworkSpec,
+        )
 
         d = dict(src_dict)
         restore_point_id = UUID(d.pop("restorePointId"))
@@ -164,7 +172,9 @@ class EntireRedHatOpenStackVMCustomizedRestoreSpec:
         disk_settings = []
         _disk_settings = d.pop("diskSettings")
         for disk_settings_item_data in _disk_settings:
-            disk_settings_item = RedHatOpenStackDiskRestoreSpec.from_dict(disk_settings_item_data)
+            disk_settings_item = RedHatOpenStackDiskRestoreSpec.from_dict(
+                disk_settings_item_data
+            )
 
             disk_settings.append(disk_settings_item)
 

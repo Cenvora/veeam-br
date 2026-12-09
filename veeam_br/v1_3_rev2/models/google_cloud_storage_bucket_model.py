@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.object_storage_consumption_limit_model import ObjectStorageConsumptionLimitModel
-    from ..models.object_storage_immutability_model import ObjectStorageImmutabilityModel
+    from ..models.object_storage_consumption_limit_model import (
+        ObjectStorageConsumptionLimitModel,
+    )
+    from ..models.object_storage_immutability_model import (
+        ObjectStorageImmutabilityModel,
+    )
 
 
 T = TypeVar("T", bound="GoogleCloudStorageBucketModel")
@@ -69,9 +73,13 @@ class GoogleCloudStorageBucketModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.object_storage_consumption_limit_model import ObjectStorageConsumptionLimitModel
-        from ..models.object_storage_immutability_model import ObjectStorageImmutabilityModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.object_storage_consumption_limit_model import (
+            ObjectStorageConsumptionLimitModel,
+        )
+        from ..models.object_storage_immutability_model import (
+            ObjectStorageImmutabilityModel,
+        )
 
         d = dict(src_dict)
         bucket_name = d.pop("bucketName")
@@ -83,7 +91,9 @@ class GoogleCloudStorageBucketModel:
         if isinstance(_storage_consumption_limit, Unset):
             storage_consumption_limit = UNSET
         else:
-            storage_consumption_limit = ObjectStorageConsumptionLimitModel.from_dict(_storage_consumption_limit)
+            storage_consumption_limit = ObjectStorageConsumptionLimitModel.from_dict(
+                _storage_consumption_limit
+            )
 
         nearline_storage_enabled = d.pop("nearlineStorageEnabled", UNSET)
 

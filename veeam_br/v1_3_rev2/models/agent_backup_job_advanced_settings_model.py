@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,10 +10,18 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.active_full_settings_model import ActiveFullSettingsModel
-    from ..models.agent_backup_storage_settings_model import AgentBackupStorageSettingsModel
-    from ..models.agent_notification_settings_model import AgentNotificationSettingsModel
-    from ..models.agent_primary_storage_integration_settings_model import AgentPrimaryStorageIntegrationSettingsModel
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
+    from ..models.agent_backup_storage_settings_model import (
+        AgentBackupStorageSettingsModel,
+    )
+    from ..models.agent_notification_settings_model import (
+        AgentNotificationSettingsModel,
+    )
+    from ..models.agent_primary_storage_integration_settings_model import (
+        AgentPrimaryStorageIntegrationSettingsModel,
+    )
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
     from ..models.full_backup_maintenance_model import FullBackupMaintenanceModel
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
     from ..models.synthetic_full_settings_model import SyntheticFullSettingsModel
@@ -106,14 +114,20 @@ class AgentBackupJobAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_full_settings_model import ActiveFullSettingsModel
-        from ..models.agent_backup_storage_settings_model import AgentBackupStorageSettingsModel
-        from ..models.agent_notification_settings_model import AgentNotificationSettingsModel
+        from ..models.agent_backup_storage_settings_model import (
+            AgentBackupStorageSettingsModel,
+        )
+        from ..models.agent_notification_settings_model import (
+            AgentNotificationSettingsModel,
+        )
         from ..models.agent_primary_storage_integration_settings_model import (
             AgentPrimaryStorageIntegrationSettingsModel,
         )
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
         from ..models.full_backup_maintenance_model import FullBackupMaintenanceModel
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
         from ..models.synthetic_full_settings_model import SyntheticFullSettingsModel
@@ -145,7 +159,9 @@ class AgentBackupJobAdvancedSettingsModel:
         if isinstance(_full_backup_maintenance, Unset):
             full_backup_maintenance = UNSET
         else:
-            full_backup_maintenance = FullBackupMaintenanceModel.from_dict(_full_backup_maintenance)
+            full_backup_maintenance = FullBackupMaintenanceModel.from_dict(
+                _full_backup_maintenance
+            )
 
         _storage_data = d.pop("storageData", UNSET)
         storage_data: AgentBackupStorageSettingsModel | Unset
@@ -166,7 +182,9 @@ class AgentBackupJobAdvancedSettingsModel:
         if isinstance(_storage_integration, Unset):
             storage_integration = UNSET
         else:
-            storage_integration = AgentPrimaryStorageIntegrationSettingsModel.from_dict(_storage_integration)
+            storage_integration = AgentPrimaryStorageIntegrationSettingsModel.from_dict(
+                _storage_integration
+            )
 
         _scripts = d.pop("scripts", UNSET)
         scripts: JobScriptsSettingsModel | Unset

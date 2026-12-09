@@ -2,17 +2,20 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_tenant_item_comparison_reference_model import EntraIdTenantItemComparisonReferenceModel
-    from ..models.entra_id_tenant_item_recursive_comparison_node import EntraIdTenantItemRecursiveComparisonNode
+    from ..models.entra_id_tenant_item_comparison_reference_model import (
+        EntraIdTenantItemComparisonReferenceModel,
+    )
+    from ..models.entra_id_tenant_item_recursive_comparison_node import (
+        EntraIdTenantItemRecursiveComparisonNode,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantItemRecursiveComparisonModel")
@@ -73,9 +76,13 @@ class EntraIdTenantItemRecursiveComparisonModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_tenant_item_comparison_reference_model import EntraIdTenantItemComparisonReferenceModel
-        from ..models.entra_id_tenant_item_recursive_comparison_node import EntraIdTenantItemRecursiveComparisonNode
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_tenant_item_comparison_reference_model import (
+            EntraIdTenantItemComparisonReferenceModel,
+        )
+        from ..models.entra_id_tenant_item_recursive_comparison_node import (
+            EntraIdTenantItemRecursiveComparisonNode,
+        )
 
         d = dict(src_dict)
         exists_in_old_restore_point = d.pop("existsInOldRestorePoint")
@@ -85,18 +92,22 @@ class EntraIdTenantItemRecursiveComparisonModel:
         properties = []
         _properties = d.pop("properties")
         for properties_item_data in _properties:
-            properties_item = EntraIdTenantItemRecursiveComparisonNode.from_dict(properties_item_data)
+            properties_item = EntraIdTenantItemRecursiveComparisonNode.from_dict(
+                properties_item_data
+            )
 
             properties.append(properties_item)
 
-        cache_timestamp = isoparse(d.pop("cacheTimestamp"))
+        cache_timestamp = datetime.datetime.fromisoformat(d.pop("cacheTimestamp"))
 
         _references = d.pop("references", UNSET)
         references: list[EntraIdTenantItemComparisonReferenceModel] | Unset = UNSET
         if _references is not UNSET:
             references = []
             for references_item_data in _references:
-                references_item = EntraIdTenantItemComparisonReferenceModel.from_dict(references_item_data)
+                references_item = EntraIdTenantItemComparisonReferenceModel.from_dict(
+                    references_item_data
+                )
 
                 references.append(references_item)
 

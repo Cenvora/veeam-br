@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAntivirusScanState(str, Enum):
+class EAntivirusScanState(StrEnum):
     FINISHED = "Finished"
     INPROGRESS = "InProgress"
     NOTSTARTED = "NotStarted"

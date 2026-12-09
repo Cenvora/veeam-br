@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVirusDetectionAction(str, Enum):
+class EVirusDetectionAction(StrEnum):
     ABORTRECOVERY = "AbortRecovery"
     DISABLENETWORK = "DisableNetwork"
     IGNORE = "Ignore"

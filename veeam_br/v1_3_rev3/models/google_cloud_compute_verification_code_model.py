@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="GoogleCloudComputeVerificationCodeModel")
 
@@ -47,13 +46,13 @@ class GoogleCloudComputeVerificationCodeModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         url = d.pop("url")
 
         verification_code = d.pop("verificationCode")
 
-        expiration_time = isoparse(d.pop("expirationTime"))
+        expiration_time = datetime.datetime.fromisoformat(d.pop("expirationTime"))
 
         google_cloud_compute_verification_code_model = cls(
             url=url,

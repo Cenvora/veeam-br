@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERecoveryMediaFormat(str, Enum):
+class ERecoveryMediaFormat(StrEnum):
     ISO = "Iso"
 
     def __str__(self) -> str:

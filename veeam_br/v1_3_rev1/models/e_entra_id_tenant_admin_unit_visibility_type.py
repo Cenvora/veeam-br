@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantAdminUnitVisibilityType(str, Enum):
+class EEntraIdTenantAdminUnitVisibilityType(StrEnum):
     HIDDEN = "Hidden"
     PUBLIC = "Public"
 

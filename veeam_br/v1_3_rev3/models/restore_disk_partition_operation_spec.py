@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -41,7 +41,9 @@ class RestoreDiskPartitionOperationSpec:
 
         is_target_disk_dynamic = self.is_target_disk_dynamic
 
-        target_partition_starting_offset = self.target_partition_starting_offset.to_dict()
+        target_partition_starting_offset = (
+            self.target_partition_starting_offset.to_dict()
+        )
 
         source_disk_number = self.source_disk_number
 
@@ -63,7 +65,7 @@ class RestoreDiskPartitionOperationSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.size_model import SizeModel
 
         d = dict(src_dict)
@@ -73,7 +75,9 @@ class RestoreDiskPartitionOperationSpec:
 
         is_target_disk_dynamic = d.pop("isTargetDiskDynamic")
 
-        target_partition_starting_offset = SizeModel.from_dict(d.pop("targetPartitionStartingOffset"))
+        target_partition_starting_offset = SizeModel.from_dict(
+            d.pop("targetPartitionStartingOffset")
+        )
 
         source_disk_number = d.pop("sourceDiskNumber")
 

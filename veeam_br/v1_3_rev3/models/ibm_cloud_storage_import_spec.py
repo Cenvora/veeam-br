@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,9 +10,13 @@ from ..models.e_repository_type import ERepositoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.ibm_cloud_storage_account_import_model import IBMCloudStorageAccountImportModel
+    from ..models.ibm_cloud_storage_account_import_model import (
+        IBMCloudStorageAccountImportModel,
+    )
     from ..models.ibm_cloud_storage_bucket_model import IBMCloudStorageBucketModel
-    from ..models.mount_servers_settings_import_spec import MountServersSettingsImportSpec
+    from ..models.mount_servers_settings_import_spec import (
+        MountServersSettingsImportSpec,
+    )
     from ..models.s3_compatible_proxy_model import S3CompatibleProxyModel
 
 
@@ -97,10 +101,14 @@ class IBMCloudStorageImportSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.ibm_cloud_storage_account_import_model import IBMCloudStorageAccountImportModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.ibm_cloud_storage_account_import_model import (
+            IBMCloudStorageAccountImportModel,
+        )
         from ..models.ibm_cloud_storage_bucket_model import IBMCloudStorageBucketModel
-        from ..models.mount_servers_settings_import_spec import MountServersSettingsImportSpec
+        from ..models.mount_servers_settings_import_spec import (
+            MountServersSettingsImportSpec,
+        )
         from ..models.s3_compatible_proxy_model import S3CompatibleProxyModel
 
         d = dict(src_dict)

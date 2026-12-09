@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_repository_states_filters_order_column import ERepositoryStatesFiltersOrderColumn
+from ..models.e_repository_states_filters_order_column import (
+    ERepositoryStatesFiltersOrderColumn,
+)
 from ..models.e_repository_type import ERepositoryType
 from ..models.e_scale_out_repository_extent_type import EScaleOutRepositoryExtentType
 from ..types import UNSET, Unset
@@ -159,7 +161,7 @@ class RepositoryStatesFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -214,7 +216,9 @@ class RepositoryStatesFilters:
         if _sobr_extent_type_filter is not UNSET:
             sobr_extent_type_filter = []
             for sobr_extent_type_filter_item_data in _sobr_extent_type_filter:
-                sobr_extent_type_filter_item = EScaleOutRepositoryExtentType(sobr_extent_type_filter_item_data)
+                sobr_extent_type_filter_item = EScaleOutRepositoryExtentType(
+                    sobr_extent_type_filter_item_data
+                )
 
                 sobr_extent_type_filter.append(sobr_extent_type_filter_item)
 

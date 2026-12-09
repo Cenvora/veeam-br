@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.e_entire_vm_restore_mode_type import EEntireVMRestoreModeType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cloud_director_restore_target_datastore_spec import CloudDirectorRestoreTargetDatastoreSpec
-    from ..models.entire_cloud_director_vm_restore_location_model import EntireCloudDirectorVMRestoreLocationModel
+    from ..models.cloud_director_restore_target_datastore_spec import (
+        CloudDirectorRestoreTargetDatastoreSpec,
+    )
+    from ..models.entire_cloud_director_vm_restore_location_model import (
+        EntireCloudDirectorVMRestoreLocationModel,
+    )
     from ..models.restore_proxy_spec import RestoreProxySpec
     from ..models.restore_target_network_spec import RestoreTargetNetworkSpec
     from ..models.secure_restore_spec import SecureRestoreSpec
@@ -113,9 +117,13 @@ class EntireCloudDirectorVMCustomizedRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cloud_director_restore_target_datastore_spec import CloudDirectorRestoreTargetDatastoreSpec
-        from ..models.entire_cloud_director_vm_restore_location_model import EntireCloudDirectorVMRestoreLocationModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cloud_director_restore_target_datastore_spec import (
+            CloudDirectorRestoreTargetDatastoreSpec,
+        )
+        from ..models.entire_cloud_director_vm_restore_location_model import (
+            EntireCloudDirectorVMRestoreLocationModel,
+        )
         from ..models.restore_proxy_spec import RestoreProxySpec
         from ..models.restore_target_network_spec import RestoreTargetNetworkSpec
         from ..models.secure_restore_spec import SecureRestoreSpec
@@ -125,7 +133,9 @@ class EntireCloudDirectorVMCustomizedRestoreSpec:
 
         type_ = EEntireVMRestoreModeType(d.pop("type"))
 
-        location = EntireCloudDirectorVMRestoreLocationModel.from_dict(d.pop("location"))
+        location = EntireCloudDirectorVMRestoreLocationModel.from_dict(
+            d.pop("location")
+        )
 
         _restore_proxies = d.pop("restoreProxies", UNSET)
         restore_proxies: RestoreProxySpec | Unset

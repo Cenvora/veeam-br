@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_license_package_type import ELicensePackageType
 from ..types import UNSET, Unset
@@ -85,7 +84,9 @@ class InstanceLicenseSummaryModel:
 
         promo_instances_number = self.promo_instances_number
 
-        licensed_instances_promo_included_number = self.licensed_instances_promo_included_number
+        licensed_instances_promo_included_number = (
+            self.licensed_instances_promo_included_number
+        )
 
         promo_expires_on: str | Unset = UNSET
         if not isinstance(self.promo_expires_on, Unset):
@@ -118,7 +119,9 @@ class InstanceLicenseSummaryModel:
         if promo_instances_number is not UNSET:
             field_dict["promoInstancesNumber"] = promo_instances_number
         if licensed_instances_promo_included_number is not UNSET:
-            field_dict["licensedInstancesPromoIncludedNumber"] = licensed_instances_promo_included_number
+            field_dict["licensedInstancesPromoIncludedNumber"] = (
+                licensed_instances_promo_included_number
+            )
         if promo_expires_on is not UNSET:
             field_dict["promoExpiresOn"] = promo_expires_on
         if expiration_date is not UNSET:
@@ -129,9 +132,11 @@ class InstanceLicenseSummaryModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.instance_license_object_model import InstanceLicenseObjectModel
-        from ..models.instance_license_workload_model import InstanceLicenseWorkloadModel
+        from ..models.instance_license_workload_model import (
+            InstanceLicenseWorkloadModel,
+        )
 
         d = dict(src_dict)
         licensed_instances_number = d.pop("licensedInstancesNumber")
@@ -156,7 +161,9 @@ class InstanceLicenseSummaryModel:
         if _workload is not UNSET:
             workload = []
             for workload_item_data in _workload:
-                workload_item = InstanceLicenseWorkloadModel.from_dict(workload_item_data)
+                workload_item = InstanceLicenseWorkloadModel.from_dict(
+                    workload_item_data
+                )
 
                 workload.append(workload_item)
 
@@ -169,28 +176,32 @@ class InstanceLicenseSummaryModel:
 
         promo_instances_number = d.pop("promoInstancesNumber", UNSET)
 
-        licensed_instances_promo_included_number = d.pop("licensedInstancesPromoIncludedNumber", UNSET)
+        licensed_instances_promo_included_number = d.pop(
+            "licensedInstancesPromoIncludedNumber", UNSET
+        )
 
         _promo_expires_on = d.pop("promoExpiresOn", UNSET)
         promo_expires_on: datetime.datetime | Unset
         if isinstance(_promo_expires_on, Unset):
             promo_expires_on = UNSET
         else:
-            promo_expires_on = isoparse(_promo_expires_on)
+            promo_expires_on = datetime.datetime.fromisoformat(_promo_expires_on)
 
         _expiration_date = d.pop("expirationDate", UNSET)
         expiration_date: datetime.datetime | Unset
         if isinstance(_expiration_date, Unset):
             expiration_date = UNSET
         else:
-            expiration_date = isoparse(_expiration_date)
+            expiration_date = datetime.datetime.fromisoformat(_expiration_date)
 
         _support_expiration_date = d.pop("supportExpirationDate", UNSET)
         support_expiration_date: datetime.datetime | Unset
         if isinstance(_support_expiration_date, Unset):
             support_expiration_date = UNSET
         else:
-            support_expiration_date = isoparse(_support_expiration_date)
+            support_expiration_date = datetime.datetime.fromisoformat(
+                _support_expiration_date
+            )
 
         instance_license_summary_model = cls(
             licensed_instances_number=licensed_instances_number,

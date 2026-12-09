@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ELicensePackageType(str, Enum):
+class ELicensePackageType(StrEnum):
     BACKUP = "Backup"
     ESSENTIALS = "Essentials"
     INVALID = "Invalid"

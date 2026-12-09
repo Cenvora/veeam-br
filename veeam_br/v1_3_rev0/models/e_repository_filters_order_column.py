@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERepositoryFiltersOrderColumn(str, Enum):
+class ERepositoryFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     HOST = "Host"
     NAME = "Name"

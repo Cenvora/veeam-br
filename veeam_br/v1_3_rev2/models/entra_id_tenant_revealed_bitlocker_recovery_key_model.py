@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.entra_id_tenant_revealed_bitlocker_recovery_key_model_volume_type import (
     EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType,
@@ -33,7 +32,9 @@ class EntraIdTenantRevealedBitlockerRecoveryKeyModel:
     device_id: str
     recovery_key: str
     created_date_time: datetime.datetime | Unset = UNSET
-    volume_type: EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType | Unset = UNSET
+    volume_type: EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -68,7 +69,7 @@ class EntraIdTenantRevealedBitlockerRecoveryKeyModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         bitlocker_recovery_key_id = d.pop("bitlockerRecoveryKeyId")
 
@@ -81,14 +82,16 @@ class EntraIdTenantRevealedBitlockerRecoveryKeyModel:
         if isinstance(_created_date_time, Unset):
             created_date_time = UNSET
         else:
-            created_date_time = isoparse(_created_date_time)
+            created_date_time = datetime.datetime.fromisoformat(_created_date_time)
 
         _volume_type = d.pop("volumeType", UNSET)
         volume_type: EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType | Unset
         if isinstance(_volume_type, Unset):
             volume_type = UNSET
         else:
-            volume_type = EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType(_volume_type)
+            volume_type = EntraIdTenantRevealedBitlockerRecoveryKeyModelVolumeType(
+                _volume_type
+            )
 
         entra_id_tenant_revealed_bitlocker_recovery_key_model = cls(
             bitlocker_recovery_key_id=bitlocker_recovery_key_id,

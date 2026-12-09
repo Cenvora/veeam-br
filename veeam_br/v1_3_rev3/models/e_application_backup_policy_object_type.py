@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EApplicationBackupPolicyObjectType(str, Enum):
+class EApplicationBackupPolicyObjectType(StrEnum):
     CLUSTER = "Cluster"
     COMPUTERLINUX = "ComputerLinux"
     COMPUTERWINDOWS = "ComputerWindows"

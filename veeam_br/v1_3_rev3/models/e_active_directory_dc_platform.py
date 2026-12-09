@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActiveDirectoryDcPlatform(str, Enum):
+class EActiveDirectoryDcPlatform(StrEnum):
     AGENT = "Agent"
     HYPERV = "HyperV"
     VSPHERE = "VSphere"

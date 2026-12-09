@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESortExpressionDirectionType(str, Enum):
+class ESortExpressionDirectionType(StrEnum):
     ASCENDING = "Ascending"
     DESCENDING = "Descending"
 

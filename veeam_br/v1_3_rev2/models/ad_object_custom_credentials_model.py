@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_individual_computer_connection_type import EIndividualComputerConnectionType
+from ..models.e_individual_computer_connection_type import (
+    EIndividualComputerConnectionType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -73,7 +75,7 @@ class ADObjectCustomCredentialsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ad_object_model import ADObjectModel
         from ..models.linux_credentials_spec import LinuxCredentialsSpec
 
@@ -101,7 +103,9 @@ class ADObjectCustomCredentialsModel:
         if isinstance(_single_use_credentials, Unset):
             single_use_credentials = UNSET
         else:
-            single_use_credentials = LinuxCredentialsSpec.from_dict(_single_use_credentials)
+            single_use_credentials = LinuxCredentialsSpec.from_dict(
+                _single_use_credentials
+            )
 
         ad_object_custom_credentials_model = cls(
             use_master_credentials=use_master_credentials,

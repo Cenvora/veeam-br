@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.performance_extent_spec import PerformanceExtentSpec
-    from ..models.performance_tier_advanced_settings_model import PerformanceTierAdvancedSettingsModel
+    from ..models.performance_tier_advanced_settings_model import (
+        PerformanceTierAdvancedSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="PerformanceTierSpec")
@@ -52,15 +54,19 @@ class PerformanceTierSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.performance_extent_spec import PerformanceExtentSpec
-        from ..models.performance_tier_advanced_settings_model import PerformanceTierAdvancedSettingsModel
+        from ..models.performance_tier_advanced_settings_model import (
+            PerformanceTierAdvancedSettingsModel,
+        )
 
         d = dict(src_dict)
         performance_extents = []
         _performance_extents = d.pop("performanceExtents")
         for performance_extents_item_data in _performance_extents:
-            performance_extents_item = PerformanceExtentSpec.from_dict(performance_extents_item_data)
+            performance_extents_item = PerformanceExtentSpec.from_dict(
+                performance_extents_item_data
+            )
 
             performance_extents.append(performance_extents_item)
 
@@ -69,7 +75,9 @@ class PerformanceTierSpec:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = PerformanceTierAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = PerformanceTierAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         performance_tier_spec = cls(
             performance_extents=performance_extents,

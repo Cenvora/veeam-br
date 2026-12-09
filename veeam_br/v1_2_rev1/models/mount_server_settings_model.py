@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -59,7 +59,7 @@ class MountServerSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.v_power_nfs_port_settings_model import VPowerNFSPortSettingsModel
 
         d = dict(src_dict)
@@ -74,7 +74,9 @@ class MountServerSettingsModel:
         if isinstance(_v_power_nfs_port_settings, Unset):
             v_power_nfs_port_settings = UNSET
         else:
-            v_power_nfs_port_settings = VPowerNFSPortSettingsModel.from_dict(_v_power_nfs_port_settings)
+            v_power_nfs_port_settings = VPowerNFSPortSettingsModel.from_dict(
+                _v_power_nfs_port_settings
+            )
 
         mount_server_settings_model = cls(
             mount_server_id=mount_server_id,

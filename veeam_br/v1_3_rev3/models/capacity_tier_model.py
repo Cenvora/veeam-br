@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,11 +10,17 @@ from ..models.e_capacity_tier_copy_scope import ECapacityTierCopyScope
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-    from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
+    from ..models.backup_storage_settings_encryption_model import (
+        BackupStorageSettingsEncryptionModel,
+    )
     from ..models.backup_window_setting_model import BackupWindowSettingModel
     from ..models.capacity_extent_model import CapacityExtentModel
-    from ..models.capacity_tier_override_policy_model import CapacityTierOverridePolicyModel
+    from ..models.capacity_tier_override_policy_model import (
+        CapacityTierOverridePolicyModel,
+    )
 
 
 T = TypeVar("T", bound="CapacityTierModel")
@@ -111,7 +117,9 @@ class CapacityTierModel:
 
         copy_existing_plugin_backups_scope: str | Unset = UNSET
         if not isinstance(self.copy_existing_plugin_backups_scope, Unset):
-            copy_existing_plugin_backups_scope = self.copy_existing_plugin_backups_scope.value
+            copy_existing_plugin_backups_scope = (
+                self.copy_existing_plugin_backups_scope.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -139,17 +147,25 @@ class CapacityTierModel:
         if copy_existing_backups_scope is not UNSET:
             field_dict["copyExistingBackupsScope"] = copy_existing_backups_scope
         if copy_existing_plugin_backups_scope is not UNSET:
-            field_dict["copyExistingPluginBackupsScope"] = copy_existing_plugin_backups_scope
+            field_dict["copyExistingPluginBackupsScope"] = (
+                copy_existing_plugin_backups_scope
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-        from ..models.backup_storage_settings_encryption_model import BackupStorageSettingsEncryptionModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
+        from ..models.backup_storage_settings_encryption_model import (
+            BackupStorageSettingsEncryptionModel,
+        )
         from ..models.backup_window_setting_model import BackupWindowSettingModel
         from ..models.capacity_extent_model import CapacityExtentModel
-        from ..models.capacity_tier_override_policy_model import CapacityTierOverridePolicyModel
+        from ..models.capacity_tier_override_policy_model import (
+            CapacityTierOverridePolicyModel,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
@@ -188,7 +204,9 @@ class CapacityTierModel:
         if isinstance(_override_policy, Unset):
             override_policy = UNSET
         else:
-            override_policy = CapacityTierOverridePolicyModel.from_dict(_override_policy)
+            override_policy = CapacityTierOverridePolicyModel.from_dict(
+                _override_policy
+            )
 
         _encryption = d.pop("encryption", UNSET)
         encryption: BackupStorageSettingsEncryptionModel | Unset
@@ -202,14 +220,20 @@ class CapacityTierModel:
         if isinstance(_copy_existing_backups_scope, Unset):
             copy_existing_backups_scope = UNSET
         else:
-            copy_existing_backups_scope = ECapacityTierCopyScope(_copy_existing_backups_scope)
+            copy_existing_backups_scope = ECapacityTierCopyScope(
+                _copy_existing_backups_scope
+            )
 
-        _copy_existing_plugin_backups_scope = d.pop("copyExistingPluginBackupsScope", UNSET)
+        _copy_existing_plugin_backups_scope = d.pop(
+            "copyExistingPluginBackupsScope", UNSET
+        )
         copy_existing_plugin_backups_scope: ECapacityTierCopyScope | Unset
         if isinstance(_copy_existing_plugin_backups_scope, Unset):
             copy_existing_plugin_backups_scope = UNSET
         else:
-            copy_existing_plugin_backups_scope = ECapacityTierCopyScope(_copy_existing_plugin_backups_scope)
+            copy_existing_plugin_backups_scope = ECapacityTierCopyScope(
+                _copy_existing_plugin_backups_scope
+            )
 
         capacity_tier_model = cls(
             is_enabled=is_enabled,

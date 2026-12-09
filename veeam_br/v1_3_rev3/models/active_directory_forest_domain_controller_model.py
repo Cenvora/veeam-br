@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.e_active_directory_dc_mapping_type import EActiveDirectoryDcMappingType
-from ..models.e_active_directory_forest_dc_compliance_status import EActiveDirectoryForestDcComplianceStatus
+from ..models.e_active_directory_forest_dc_compliance_status import (
+    EActiveDirectoryForestDcComplianceStatus,
+)
 from ..models.e_inventory_platform_type import EInventoryPlatformType
 from ..types import UNSET, Unset
 
@@ -132,7 +134,7 @@ class ActiveDirectoryForestDomainControllerModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
 
         d = dict(src_dict)

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHpeVmeInventoryType(str, Enum):
+class EHpeVmeInventoryType(StrEnum):
     CLUSTER = "Cluster"
     MORPHEUS = "Morpheus"
     TENANT = "Tenant"

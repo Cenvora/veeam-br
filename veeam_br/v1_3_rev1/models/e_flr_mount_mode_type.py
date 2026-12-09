@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrMountModeType(str, Enum):
+class EFlrMountModeType(StrEnum):
     AUTOMATIC = "Automatic"
     MANUAL = "Manual"
 

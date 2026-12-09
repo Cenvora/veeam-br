@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -54,7 +54,7 @@ class RestoreScopeBackupModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.scopes_workload_model import ScopesWorkloadModel
 
         d = dict(src_dict)
@@ -65,7 +65,9 @@ class RestoreScopeBackupModel:
         if _backup_sources is not UNSET:
             backup_sources = []
             for backup_sources_item_data in _backup_sources:
-                backup_sources_item = ScopesWorkloadModel.from_dict(backup_sources_item_data)
+                backup_sources_item = ScopesWorkloadModel.from_dict(
+                    backup_sources_item_data
+                )
 
                 backup_sources.append(backup_sources_item)
 

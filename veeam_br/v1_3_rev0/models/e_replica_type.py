@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EReplicaType(str, Enum):
+class EReplicaType(StrEnum):
     CDP = "CDP"
     REGULAR = "Regular"
 

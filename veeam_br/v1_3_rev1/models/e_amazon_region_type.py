@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAmazonRegionType(str, Enum):
+class EAmazonRegionType(StrEnum):
     CHINA = "China"
     GLOBAL = "Global"
     GOVERNMENT = "Government"

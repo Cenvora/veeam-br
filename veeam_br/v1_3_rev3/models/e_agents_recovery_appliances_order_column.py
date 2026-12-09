@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAgentsRecoveryAppliancesOrderColumn(str, Enum):
+class EAgentsRecoveryAppliancesOrderColumn(StrEnum):
     ADDRESSES = "Addresses"
     CREATIONTIME = "CreationTime"
     HOSTNAME = "HostName"

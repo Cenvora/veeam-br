@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_repository_immutability_mode import ERepositoryImmutabilityMode
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.repository_advanced_settings_model import RepositoryAdvancedSettingsModel
+    from ..models.repository_advanced_settings_model import (
+        RepositoryAdvancedSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="LinuxHardenedRepositorySettingsModel")
@@ -90,7 +92,9 @@ class LinuxHardenedRepositorySettingsModel:
         if use_fast_cloning_on_xfs_volumes is not UNSET:
             field_dict["useFastCloningOnXFSVolumes"] = use_fast_cloning_on_xfs_volumes
         if make_recent_backups_immutable_days is not UNSET:
-            field_dict["makeRecentBackupsImmutableDays"] = make_recent_backups_immutable_days
+            field_dict["makeRecentBackupsImmutableDays"] = (
+                make_recent_backups_immutable_days
+            )
         if immutability_mode is not UNSET:
             field_dict["immutabilityMode"] = immutability_mode
         if advanced_settings is not UNSET:
@@ -99,8 +103,10 @@ class LinuxHardenedRepositorySettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.repository_advanced_settings_model import RepositoryAdvancedSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.repository_advanced_settings_model import (
+            RepositoryAdvancedSettingsModel,
+        )
 
         d = dict(src_dict)
         path = d.pop("path", UNSET)
@@ -115,7 +121,9 @@ class LinuxHardenedRepositorySettingsModel:
 
         use_fast_cloning_on_xfs_volumes = d.pop("useFastCloningOnXFSVolumes", UNSET)
 
-        make_recent_backups_immutable_days = d.pop("makeRecentBackupsImmutableDays", UNSET)
+        make_recent_backups_immutable_days = d.pop(
+            "makeRecentBackupsImmutableDays", UNSET
+        )
 
         _immutability_mode = d.pop("immutabilityMode", UNSET)
         immutability_mode: ERepositoryImmutabilityMode | Unset
@@ -129,7 +137,9 @@ class LinuxHardenedRepositorySettingsModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = RepositoryAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = RepositoryAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         linux_hardened_repository_settings_model = cls(
             path=path,

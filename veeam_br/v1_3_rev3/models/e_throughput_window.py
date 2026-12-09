@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EThroughputWindow(str, Enum):
+class EThroughputWindow(StrEnum):
     ENTIRESESSION = "EntireSession"
     LAST5MINUTES = "Last5Minutes"
 

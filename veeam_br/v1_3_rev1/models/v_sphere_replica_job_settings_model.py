@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.v_sphere_replica_job_advanced_settings_model import VSphereReplicaJobAdvancedSettingsModel
+    from ..models.v_sphere_replica_job_advanced_settings_model import (
+        VSphereReplicaJobAdvancedSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="VSphereReplicaJobSettingsModel")
@@ -60,8 +62,10 @@ class VSphereReplicaJobSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.v_sphere_replica_job_advanced_settings_model import VSphereReplicaJobAdvancedSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.v_sphere_replica_job_advanced_settings_model import (
+            VSphereReplicaJobAdvancedSettingsModel,
+        )
 
         d = dict(src_dict)
         metadata_repository_id = UUID(d.pop("metadataRepositoryId"))
@@ -75,7 +79,9 @@ class VSphereReplicaJobSettingsModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = VSphereReplicaJobAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = VSphereReplicaJobAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         v_sphere_replica_job_settings_model = cls(
             metadata_repository_id=metadata_repository_id,

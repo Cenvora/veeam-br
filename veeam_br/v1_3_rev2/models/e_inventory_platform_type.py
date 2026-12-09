@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInventoryPlatformType(str, Enum):
+class EInventoryPlatformType(StrEnum):
     AGENT = "Agent"
     CLOUDDIRECTOR = "CloudDirector"
     HYPERV = "HyperV"

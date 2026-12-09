@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECertificateFileFormatType(str, Enum):
+class ECertificateFileFormatType(StrEnum):
     PEM = "Pem"
     PFX = "Pfx"
 

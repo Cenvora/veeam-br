@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDailyKinds(str, Enum):
+class EDailyKinds(StrEnum):
     EVERYDAY = "Everyday"
     SELECTEDDAYS = "SelectedDays"
     WEEKDAYS = "WeekDays"

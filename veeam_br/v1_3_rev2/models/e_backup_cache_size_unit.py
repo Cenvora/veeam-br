@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupCacheSizeUnit(str, Enum):
+class EBackupCacheSizeUnit(StrEnum):
     GB = "GB"
     TB = "TB"
 

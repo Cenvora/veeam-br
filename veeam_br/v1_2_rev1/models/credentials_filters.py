@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_credentials_filters_order_column import ECredentialsFiltersOrderColumn
 from ..models.e_credentials_type import ECredentialsType
@@ -89,7 +88,7 @@ class CredentialsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -118,14 +117,18 @@ class CredentialsFilters:
         if isinstance(_created_after_filter, Unset):
             created_after_filter = UNSET
         else:
-            created_after_filter = isoparse(_created_after_filter)
+            created_after_filter = datetime.datetime.fromisoformat(
+                _created_after_filter
+            )
 
         _created_before_filter = d.pop("createdBeforeFilter", UNSET)
         created_before_filter: datetime.datetime | Unset
         if isinstance(_created_before_filter, Unset):
             created_before_filter = UNSET
         else:
-            created_before_filter = isoparse(_created_before_filter)
+            created_before_filter = datetime.datetime.fromisoformat(
+                _created_before_filter
+            )
 
         credentials_filters = cls(
             skip=skip,

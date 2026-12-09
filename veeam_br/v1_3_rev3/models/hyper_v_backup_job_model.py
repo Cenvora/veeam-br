@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,7 +14,9 @@ if TYPE_CHECKING:
     from ..models.backup_job_guest_processing_model import BackupJobGuestProcessingModel
     from ..models.backup_schedule_model import BackupScheduleModel
     from ..models.hyper_v_backup_job_storage_model import HyperVBackupJobStorageModel
-    from ..models.hyper_v_backup_job_virtual_machines_model import HyperVBackupJobVirtualMachinesModel
+    from ..models.hyper_v_backup_job_virtual_machines_model import (
+        HyperVBackupJobVirtualMachinesModel,
+    )
 
 
 T = TypeVar("T", bound="HyperVBackupJobModel")
@@ -95,11 +97,17 @@ class HyperVBackupJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_job_guest_processing_model import BackupJobGuestProcessingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_job_guest_processing_model import (
+            BackupJobGuestProcessingModel,
+        )
         from ..models.backup_schedule_model import BackupScheduleModel
-        from ..models.hyper_v_backup_job_storage_model import HyperVBackupJobStorageModel
-        from ..models.hyper_v_backup_job_virtual_machines_model import HyperVBackupJobVirtualMachinesModel
+        from ..models.hyper_v_backup_job_storage_model import (
+            HyperVBackupJobStorageModel,
+        )
+        from ..models.hyper_v_backup_job_virtual_machines_model import (
+            HyperVBackupJobVirtualMachinesModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -114,7 +122,9 @@ class HyperVBackupJobModel:
 
         storage = HyperVBackupJobStorageModel.from_dict(d.pop("storage"))
 
-        guest_processing = BackupJobGuestProcessingModel.from_dict(d.pop("guestProcessing"))
+        guest_processing = BackupJobGuestProcessingModel.from_dict(
+            d.pop("guestProcessing")
+        )
 
         schedule = BackupScheduleModel.from_dict(d.pop("schedule"))
 
@@ -125,7 +135,9 @@ class HyperVBackupJobModel:
         if isinstance(_virtual_machines, Unset):
             virtual_machines = UNSET
         else:
-            virtual_machines = HyperVBackupJobVirtualMachinesModel.from_dict(_virtual_machines)
+            virtual_machines = HyperVBackupJobVirtualMachinesModel.from_dict(
+                _virtual_machines
+            )
 
         hyper_v_backup_job_model = cls(
             id=id,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -61,8 +61,10 @@ class WindowsHostPortsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_host_component_port_model import WindowsHostComponentPortModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_host_component_port_model import (
+            WindowsHostComponentPortModel,
+        )
 
         d = dict(src_dict)
         _components = d.pop("components", UNSET)
@@ -70,7 +72,9 @@ class WindowsHostPortsModel:
         if _components is not UNSET:
             components = []
             for components_item_data in _components:
-                components_item = WindowsHostComponentPortModel.from_dict(components_item_data)
+                components_item = WindowsHostComponentPortModel.from_dict(
+                    components_item_data
+                )
 
                 components.append(components_item)
 

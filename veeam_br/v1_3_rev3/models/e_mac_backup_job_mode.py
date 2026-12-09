@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EMacBackupJobMode(str, Enum):
+class EMacBackupJobMode(StrEnum):
     CUSTOM = "Custom"
     USERDATA = "UserData"
 

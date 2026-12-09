@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERetentionPolicyType(str, Enum):
+class ERetentionPolicyType(StrEnum):
     DAYS = "Days"
     RESTOREPOINTS = "RestorePoints"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -91,7 +91,7 @@ class CdpIoFilterModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         cluster_name = d.pop("clusterName")
 
@@ -134,7 +134,9 @@ class CdpIoFilterModel:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        unavailable_host_names = _parse_unavailable_host_names(d.pop("unavailableHostNames", UNSET))
+        unavailable_host_names = _parse_unavailable_host_names(
+            d.pop("unavailableHostNames", UNSET)
+        )
 
         cdp_io_filter_model = cls(
             cluster_name=cluster_name,

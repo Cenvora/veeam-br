@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_tenant_missing_item_model import EntraIdTenantMissingItemModel
+    from ..models.entra_id_tenant_missing_item_model import (
+        EntraIdTenantMissingItemModel,
+    )
     from ..models.pagination_result import PaginationResult
 
 
@@ -52,8 +54,10 @@ class EntraIdTenantValidateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_tenant_missing_item_model import EntraIdTenantMissingItemModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_tenant_missing_item_model import (
+            EntraIdTenantMissingItemModel,
+        )
         from ..models.pagination_result import PaginationResult
 
         d = dict(src_dict)

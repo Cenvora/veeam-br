@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPlatformPluginVMRestoreType(str, Enum):
+class EPlatformPluginVMRestoreType(StrEnum):
     REDHATOPENSTACKCUSTOMIZED = "RedHatOpenStackCustomized"
     REDHATOPENSTACKORIGINALLOCATION = "RedHatOpenStackOriginalLocation"
     VIRTUOZZOCUSTOMIZED = "VirtuozzoCustomized"

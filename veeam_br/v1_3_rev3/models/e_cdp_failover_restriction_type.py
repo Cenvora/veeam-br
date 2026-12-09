@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECdpFailoverRestrictionType(str, Enum):
+class ECdpFailoverRestrictionType(StrEnum):
     RESTRICTED = "Restricted"
     UNRESTRICTED = "Unrestricted"
 

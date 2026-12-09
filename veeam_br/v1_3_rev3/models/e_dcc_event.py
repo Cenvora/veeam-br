@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDccEvent(str, Enum):
+class EDccEvent(StrEnum):
     CONNECTIONLOST = "ConnectionLost"
     CONNECTIONRESTORED = "ConnectionRestored"
 

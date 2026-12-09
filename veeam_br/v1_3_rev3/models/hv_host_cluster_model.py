@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,7 +14,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.hv_host_discovery_model import HvHostDiscoveryModel
-    from ..models.managed_host_network_settings_model import ManagedHostNetworkSettingsModel
+    from ..models.managed_host_network_settings_model import (
+        ManagedHostNetworkSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="HvHostClusterModel")
@@ -116,9 +118,11 @@ class HvHostClusterModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.hv_host_discovery_model import HvHostDiscoveryModel
-        from ..models.managed_host_network_settings_model import ManagedHostNetworkSettingsModel
+        from ..models.managed_host_network_settings_model import (
+            ManagedHostNetworkSettingsModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -136,7 +140,9 @@ class HvHostClusterModel:
         if isinstance(_credentials_storage_type, Unset):
             credentials_storage_type = UNSET
         else:
-            credentials_storage_type = ECredentialsStorageType(_credentials_storage_type)
+            credentials_storage_type = ECredentialsStorageType(
+                _credentials_storage_type
+            )
 
         _credentials_id = d.pop("credentialsId", UNSET)
         credentials_id: UUID | Unset
@@ -150,14 +156,18 @@ class HvHostClusterModel:
         if isinstance(_network_settings, Unset):
             network_settings = UNSET
         else:
-            network_settings = ManagedHostNetworkSettingsModel.from_dict(_network_settings)
+            network_settings = ManagedHostNetworkSettingsModel.from_dict(
+                _network_settings
+            )
 
         _child_servers = d.pop("childServers", UNSET)
         child_servers: list[HvHostDiscoveryModel] | Unset = UNSET
         if _child_servers is not UNSET:
             child_servers = []
             for child_servers_item_data in _child_servers:
-                child_servers_item = HvHostDiscoveryModel.from_dict(child_servers_item_data)
+                child_servers_item = HvHostDiscoveryModel.from_dict(
+                    child_servers_item_data
+                )
 
                 child_servers.append(child_servers_item)
 

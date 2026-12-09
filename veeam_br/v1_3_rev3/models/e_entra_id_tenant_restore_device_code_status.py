@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantRestoreDeviceCodeStatus(str, Enum):
+class EEntraIdTenantRestoreDeviceCodeStatus(StrEnum):
     FAILURE = "Failure"
     PENDING = "Pending"
     SUCCESS = "Success"

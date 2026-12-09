@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESuspiciousActivitySourceType(str, Enum):
+class ESuspiciousActivitySourceType(StrEnum):
     EXTERNAL = "External"
     INTERNALVEEAMDETECTOR = "InternalVeeamDetector"
     MANUAL = "Manual"

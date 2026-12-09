@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ECDPRestorePointFailoverType(str, Enum):
+class ECDPRestorePointFailoverType(StrEnum):
     CUSTOM = "Custom"
     LATESTAPPCONSISTENT = "LatestAppConsistent"
     LATESTCRASHCONSISTENT = "LatestCrashConsistent"

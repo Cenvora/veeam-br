@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantConditionalAccessPolicyState(str, Enum):
+class EEntraIdTenantConditionalAccessPolicyState(StrEnum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"
     ENABLEDFORREPORTINGBUTNOTENFORCED = "EnabledForReportingButNotEnforced"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantGroupType(str, Enum):
+class EEntraIdTenantGroupType(StrEnum):
     DISTRIBUTIONGROUP = "DistributionGroup"
     MAILENABLEDSECURITYGROUP = "MailEnabledSecurityGroup"
     MICROSOFT365GROUP = "Microsoft365Group"

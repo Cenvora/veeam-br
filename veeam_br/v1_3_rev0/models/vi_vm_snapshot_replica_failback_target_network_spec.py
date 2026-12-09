@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -55,7 +55,7 @@ class ViVMSnapshotReplicaFailbackTargetNetworkSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vi_vm_snapshot_replica_failback_network_mapping_model import (
             ViVmSnapshotReplicaFailbackNetworkMappingModel,
         )
@@ -73,7 +73,11 @@ class ViVMSnapshotReplicaFailbackTargetNetworkSpec:
         if _networks is not UNSET:
             networks = []
             for networks_item_data in _networks:
-                networks_item = ViVmSnapshotReplicaFailbackNetworkMappingModel.from_dict(networks_item_data)
+                networks_item = (
+                    ViVmSnapshotReplicaFailbackNetworkMappingModel.from_dict(
+                        networks_item_data
+                    )
+                )
 
                 networks.append(networks_item)
 

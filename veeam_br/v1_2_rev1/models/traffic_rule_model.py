@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -113,7 +113,7 @@ class TrafficRuleModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_window_setting_model import BackupWindowSettingModel
 
         d = dict(src_dict)
@@ -154,7 +154,9 @@ class TrafficRuleModel:
         if isinstance(_throttling_window_options, Unset):
             throttling_window_options = UNSET
         else:
-            throttling_window_options = BackupWindowSettingModel.from_dict(_throttling_window_options)
+            throttling_window_options = BackupWindowSettingModel.from_dict(
+                _throttling_window_options
+            )
 
         traffic_rule_model = cls(
             name=name,

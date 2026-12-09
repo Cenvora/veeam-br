@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_job_type import EJobType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.hyper_v_backup_job_virtual_machines_model import HyperVBackupJobVirtualMachinesModel
+    from ..models.hyper_v_backup_job_virtual_machines_model import (
+        HyperVBackupJobVirtualMachinesModel,
+    )
 
 
 T = TypeVar("T", bound="HyperVBackupJobSourcesSizeCalculationSpec")
@@ -53,13 +55,17 @@ class HyperVBackupJobSourcesSizeCalculationSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.hyper_v_backup_job_virtual_machines_model import HyperVBackupJobVirtualMachinesModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.hyper_v_backup_job_virtual_machines_model import (
+            HyperVBackupJobVirtualMachinesModel,
+        )
 
         d = dict(src_dict)
         type_ = EJobType(d.pop("type"))
 
-        virtual_machines = HyperVBackupJobVirtualMachinesModel.from_dict(d.pop("virtualMachines"))
+        virtual_machines = HyperVBackupJobVirtualMachinesModel.from_dict(
+            d.pop("virtualMachines")
+        )
 
         reset_cache = d.pop("resetCache", UNSET)
 

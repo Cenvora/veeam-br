@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EApplicationBackupRepositoryFiltersOrderColumn(str, Enum):
+class EApplicationBackupRepositoryFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
 

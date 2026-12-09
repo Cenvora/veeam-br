@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_protection_group_type import EProtectionGroupType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.advanced_protection_group_settings_model import AdvancedProtectionGroupSettingsModel
+    from ..models.advanced_protection_group_settings_model import (
+        AdvancedProtectionGroupSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="PreInstalledAgentsProtectionGroupModel")
@@ -71,8 +73,10 @@ class PreInstalledAgentsProtectionGroupModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.advanced_protection_group_settings_model import AdvancedProtectionGroupSettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.advanced_protection_group_settings_model import (
+            AdvancedProtectionGroupSettingsModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -90,7 +94,9 @@ class PreInstalledAgentsProtectionGroupModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = AdvancedProtectionGroupSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = AdvancedProtectionGroupSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         pre_installed_agents_protection_group_model = cls(
             id=id,

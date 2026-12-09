@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantConditionalAccessPolicySortingProperty(str, Enum):
+class EEntraIdTenantConditionalAccessPolicySortingProperty(StrEnum):
     DISPLAYNAME = "displayName"
     LASTRESTOREPOINT = "lastRestorePoint"
     OBJECTID = "objectId"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.e_amazon_s3_glacier_storage_class import EAmazonS3GlacierStorageCl
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.object_storage_immutability_model import ObjectStorageImmutabilityModel
+    from ..models.object_storage_immutability_model import (
+        ObjectStorageImmutabilityModel,
+    )
 
 
 T = TypeVar("T", bound="AmazonS3GlacierStorageBucketModel")
@@ -68,8 +70,10 @@ class AmazonS3GlacierStorageBucketModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.object_storage_immutability_model import ObjectStorageImmutabilityModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.object_storage_immutability_model import (
+            ObjectStorageImmutabilityModel,
+        )
 
         d = dict(src_dict)
         region_id = d.pop("regionId")

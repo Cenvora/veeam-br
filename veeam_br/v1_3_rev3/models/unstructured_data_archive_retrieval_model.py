@@ -2,15 +2,16 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_cold_storage_operation_type import EColdStorageOperationType
-from ..models.e_cold_storage_retrieval_session_state import EColdStorageRetrievalSessionState
+from ..models.e_cold_storage_retrieval_session_state import (
+    EColdStorageRetrievalSessionState,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="UnstructuredDataArchiveRetrievalModel")
@@ -98,7 +99,7 @@ class UnstructuredDataArchiveRetrievalModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         operation_id = UUID(d.pop("operationId"))
 
@@ -122,7 +123,9 @@ class UnstructuredDataArchiveRetrievalModel:
         if isinstance(_retrieval_expiration_time, Unset):
             retrieval_expiration_time = UNSET
         else:
-            retrieval_expiration_time = isoparse(_retrieval_expiration_time)
+            retrieval_expiration_time = datetime.datetime.fromisoformat(
+                _retrieval_expiration_time
+            )
 
         object_name = d.pop("objectName", UNSET)
 
@@ -133,7 +136,7 @@ class UnstructuredDataArchiveRetrievalModel:
         if isinstance(_restore_point_date, Unset):
             restore_point_date = UNSET
         else:
-            restore_point_date = isoparse(_restore_point_date)
+            restore_point_date = datetime.datetime.fromisoformat(_restore_point_date)
 
         unstructured_data_archive_retrieval_model = cls(
             operation_id=operation_id,

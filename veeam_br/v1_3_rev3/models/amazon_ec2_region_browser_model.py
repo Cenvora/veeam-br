@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -61,7 +61,7 @@ class AmazonEC2RegionBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.amazon_ec2_instance_type_model import AmazonEC2InstanceTypeModel
         from ..models.amazon_vpc_browser_model import AmazonVPCBrowserModel
 
@@ -82,7 +82,9 @@ class AmazonEC2RegionBrowserModel:
         if _instance_types is not UNSET:
             instance_types = []
             for instance_types_item_data in _instance_types:
-                instance_types_item = AmazonEC2InstanceTypeModel.from_dict(instance_types_item_data)
+                instance_types_item = AmazonEC2InstanceTypeModel.from_dict(
+                    instance_types_item_data
+                )
 
                 instance_types.append(instance_types_item)
 

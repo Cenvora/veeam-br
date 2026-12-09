@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ExportLogsScopeType(str, Enum):
+class ExportLogsScopeType(StrEnum):
     HOSTS = "Hosts"
     JOBS = "Jobs"
 

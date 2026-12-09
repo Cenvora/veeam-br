@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -78,7 +78,7 @@ class ManageServerImportSpecCollection:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_director_host_import_spec import CloudDirectorHostImportSpec
         from ..models.linux_host_import_spec import LinuxHostImportSpec
         from ..models.vi_host_import_spec import ViHostImportSpec
@@ -90,7 +90,9 @@ class ManageServerImportSpecCollection:
         if _windows_hosts is not UNSET:
             windows_hosts = []
             for windows_hosts_item_data in _windows_hosts:
-                windows_hosts_item = WindowsHostImportSpec.from_dict(windows_hosts_item_data)
+                windows_hosts_item = WindowsHostImportSpec.from_dict(
+                    windows_hosts_item_data
+                )
 
                 windows_hosts.append(windows_hosts_item)
 
@@ -117,7 +119,9 @@ class ManageServerImportSpecCollection:
         if _cloud_director_hosts is not UNSET:
             cloud_director_hosts = []
             for cloud_director_hosts_item_data in _cloud_director_hosts:
-                cloud_director_hosts_item = CloudDirectorHostImportSpec.from_dict(cloud_director_hosts_item_data)
+                cloud_director_hosts_item = CloudDirectorHostImportSpec.from_dict(
+                    cloud_director_hosts_item_data
+                )
 
                 cloud_director_hosts.append(cloud_director_hosts_item)
 

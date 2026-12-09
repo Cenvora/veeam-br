@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataFlrBrowseRestorePointsSortingProperty(str, Enum):
+class EUnstructuredDataFlrBrowseRestorePointsSortingProperty(StrEnum):
     CREATIONTIME = "CreationTime"
 
     def __str__(self) -> str:

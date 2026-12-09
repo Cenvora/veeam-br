@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -78,7 +78,7 @@ class HostConnectionSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_credentials_spec import LinuxCredentialsSpec
 
         d = dict(src_dict)
@@ -91,7 +91,9 @@ class HostConnectionSpec:
         if isinstance(_credentials_storage_type, Unset):
             credentials_storage_type = UNSET
         else:
-            credentials_storage_type = ECredentialsStorageType(_credentials_storage_type)
+            credentials_storage_type = ECredentialsStorageType(
+                _credentials_storage_type
+            )
 
         _credentials_id = d.pop("credentialsId", UNSET)
         credentials_id: UUID | Unset
@@ -105,7 +107,9 @@ class HostConnectionSpec:
         if isinstance(_single_use_credentials, Unset):
             single_use_credentials = UNSET
         else:
-            single_use_credentials = LinuxCredentialsSpec.from_dict(_single_use_credentials)
+            single_use_credentials = LinuxCredentialsSpec.from_dict(
+                _single_use_credentials
+            )
 
         port = d.pop("port", UNSET)
 

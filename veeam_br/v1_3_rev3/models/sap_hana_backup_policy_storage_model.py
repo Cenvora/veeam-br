@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,7 +14,9 @@ if TYPE_CHECKING:
         ApplicationBackupPolicyRetentionPolicySettingsModel,
     )
     from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
-    from ..models.sap_hana_backup_policy_advanced_settings_model import SapHanaBackupPolicyAdvancedSettingsModel
+    from ..models.sap_hana_backup_policy_advanced_settings_model import (
+        SapHanaBackupPolicyAdvancedSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="SapHanaBackupPolicyStorageModel")
@@ -35,7 +37,9 @@ class SapHanaBackupPolicyStorageModel:
     """
 
     backup_repository_id: UUID
-    retention_policy: ApplicationBackupPolicyRetentionPolicySettingsModel | Unset = UNSET
+    retention_policy: ApplicationBackupPolicyRetentionPolicySettingsModel | Unset = (
+        UNSET
+    )
     gfs_policy: GFSPolicySettingsModel | Unset = UNSET
     advanced_settings: SapHanaBackupPolicyAdvancedSettingsModel | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -72,12 +76,14 @@ class SapHanaBackupPolicyStorageModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.application_backup_policy_retention_policy_settings_model import (
             ApplicationBackupPolicyRetentionPolicySettingsModel,
         )
         from ..models.gfs_policy_settings_model import GFSPolicySettingsModel
-        from ..models.sap_hana_backup_policy_advanced_settings_model import SapHanaBackupPolicyAdvancedSettingsModel
+        from ..models.sap_hana_backup_policy_advanced_settings_model import (
+            SapHanaBackupPolicyAdvancedSettingsModel,
+        )
 
         d = dict(src_dict)
         backup_repository_id = UUID(d.pop("backupRepositoryId"))
@@ -87,7 +93,11 @@ class SapHanaBackupPolicyStorageModel:
         if isinstance(_retention_policy, Unset):
             retention_policy = UNSET
         else:
-            retention_policy = ApplicationBackupPolicyRetentionPolicySettingsModel.from_dict(_retention_policy)
+            retention_policy = (
+                ApplicationBackupPolicyRetentionPolicySettingsModel.from_dict(
+                    _retention_policy
+                )
+            )
 
         _gfs_policy = d.pop("gfsPolicy", UNSET)
         gfs_policy: GFSPolicySettingsModel | Unset
@@ -101,7 +111,9 @@ class SapHanaBackupPolicyStorageModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = SapHanaBackupPolicyAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = SapHanaBackupPolicyAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         sap_hana_backup_policy_storage_model = cls(
             backup_repository_id=backup_repository_id,

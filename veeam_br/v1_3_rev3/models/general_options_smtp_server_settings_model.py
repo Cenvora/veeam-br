@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.advanced_smtp_options_model import AdvancedSmtpOptionsModel
-    from ..models.general_options_email_settings_model import GeneralOptionsEmailSettingsModel
+    from ..models.general_options_email_settings_model import (
+        GeneralOptionsEmailSettingsModel,
+    )
 
 
 T = TypeVar("T", bound="GeneralOptionsSMTPServerSettingsModel")
@@ -73,9 +75,11 @@ class GeneralOptionsSMTPServerSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.advanced_smtp_options_model import AdvancedSmtpOptionsModel
-        from ..models.general_options_email_settings_model import GeneralOptionsEmailSettingsModel
+        from ..models.general_options_email_settings_model import (
+            GeneralOptionsEmailSettingsModel,
+        )
 
         d = dict(src_dict)
         notifications_enabled = d.pop("notificationsEnabled")
@@ -101,7 +105,9 @@ class GeneralOptionsSMTPServerSettingsModel:
         if isinstance(_advanced_smtp_options, Unset):
             advanced_smtp_options = UNSET
         else:
-            advanced_smtp_options = AdvancedSmtpOptionsModel.from_dict(_advanced_smtp_options)
+            advanced_smtp_options = AdvancedSmtpOptionsModel.from_dict(
+                _advanced_smtp_options
+            )
 
         general_options_smtp_server_settings_model = cls(
             notifications_enabled=notifications_enabled,

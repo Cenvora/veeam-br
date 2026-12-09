@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAwsRepositoryStorageClass(str, Enum):
+class EAwsRepositoryStorageClass(StrEnum):
     INFREQUENTACCESS = "InfrequentAccess"
     S3 = "S3"
     S3GLACIER = "S3Glacier"

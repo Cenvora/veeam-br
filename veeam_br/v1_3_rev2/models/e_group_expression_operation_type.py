@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EGroupExpressionOperationType(str, Enum):
+class EGroupExpressionOperationType(StrEnum):
     AND = "And"
     NOT = "Not"
     OR = "Or"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,11 +13,21 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.cdp_policy_schedule_model import CdpPolicyScheduleModel
     from ..models.replica_job_re_ip_rules_model import ReplicaJobReIpRulesModel
-    from ..models.universal_cdp_guest_processing_model import UniversalCdpGuestProcessingModel
-    from ..models.universal_cdp_network_mapping_rule_model import UniversalCdpNetworkMappingRuleModel
-    from ..models.universal_cdp_policy_destination_model import UniversalCdpPolicyDestinationModel
-    from ..models.universal_cdp_policy_machines_model import UniversalCdpPolicyMachinesModel
-    from ..models.v_sphere_cdp_policy_settings_model import VSphereCdpPolicySettingsModel
+    from ..models.universal_cdp_guest_processing_model import (
+        UniversalCdpGuestProcessingModel,
+    )
+    from ..models.universal_cdp_network_mapping_rule_model import (
+        UniversalCdpNetworkMappingRuleModel,
+    )
+    from ..models.universal_cdp_policy_destination_model import (
+        UniversalCdpPolicyDestinationModel,
+    )
+    from ..models.universal_cdp_policy_machines_model import (
+        UniversalCdpPolicyMachinesModel,
+    )
+    from ..models.v_sphere_cdp_policy_settings_model import (
+        VSphereCdpPolicySettingsModel,
+    )
     from ..models.v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 
 
@@ -137,14 +147,24 @@ class UniversalCdpPolicyModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cdp_policy_schedule_model import CdpPolicyScheduleModel
         from ..models.replica_job_re_ip_rules_model import ReplicaJobReIpRulesModel
-        from ..models.universal_cdp_guest_processing_model import UniversalCdpGuestProcessingModel
-        from ..models.universal_cdp_network_mapping_rule_model import UniversalCdpNetworkMappingRuleModel
-        from ..models.universal_cdp_policy_destination_model import UniversalCdpPolicyDestinationModel
-        from ..models.universal_cdp_policy_machines_model import UniversalCdpPolicyMachinesModel
-        from ..models.v_sphere_cdp_policy_settings_model import VSphereCdpPolicySettingsModel
+        from ..models.universal_cdp_guest_processing_model import (
+            UniversalCdpGuestProcessingModel,
+        )
+        from ..models.universal_cdp_network_mapping_rule_model import (
+            UniversalCdpNetworkMappingRuleModel,
+        )
+        from ..models.universal_cdp_policy_destination_model import (
+            UniversalCdpPolicyDestinationModel,
+        )
+        from ..models.universal_cdp_policy_machines_model import (
+            UniversalCdpPolicyMachinesModel,
+        )
+        from ..models.v_sphere_cdp_policy_settings_model import (
+            VSphereCdpPolicySettingsModel,
+        )
         from ..models.v_sphere_replica_seeding_model import VSphereReplicaSeedingModel
 
         d = dict(src_dict)
@@ -167,7 +187,9 @@ class UniversalCdpPolicyModel:
         if _network_mapping is not UNSET:
             network_mapping = []
             for network_mapping_item_data in _network_mapping:
-                network_mapping_item = UniversalCdpNetworkMappingRuleModel.from_dict(network_mapping_item_data)
+                network_mapping_item = UniversalCdpNetworkMappingRuleModel.from_dict(
+                    network_mapping_item_data
+                )
 
                 network_mapping.append(network_mapping_item)
 
@@ -204,7 +226,9 @@ class UniversalCdpPolicyModel:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = UniversalCdpGuestProcessingModel.from_dict(_guest_processing)
+            guest_processing = UniversalCdpGuestProcessingModel.from_dict(
+                _guest_processing
+            )
 
         universal_cdp_policy_model = cls(
             id=id,

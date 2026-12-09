@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Error | InventoryBrowserResult | None:
     if response.status_code == 200:
         response_200 = InventoryBrowserResult.from_dict(response.json())
@@ -63,7 +63,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Error | InventoryBrowserResult]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -79,11 +79,11 @@ def sync_detailed(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.2-rev1",
 ) -> Response[Error | InventoryBrowserResult]:
-    r"""Get All Servers
+    """Get All Servers
 
      The HTTP POST request to the `/api/v1/inventory` path allows you to get an array of all servers and
-    hosts added to the backup infrastructure.<div class=\"tip\"><strong>TIP</strong> <br>To filter
-    servers by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
+    hosts added to the backup infrastructure.<div class="tip"><strong>TIP</strong> <br>To filter servers
+    by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
     *CloudDirectorServer*. For details, see request samples.</div><p>**Available to**&#58; Veeam Backup
     Administrator.</p>
 
@@ -93,7 +93,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | InventoryBrowserResult]
@@ -117,11 +117,11 @@ def sync(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.2-rev1",
 ) -> Error | InventoryBrowserResult | None:
-    r"""Get All Servers
+    """Get All Servers
 
      The HTTP POST request to the `/api/v1/inventory` path allows you to get an array of all servers and
-    hosts added to the backup infrastructure.<div class=\"tip\"><strong>TIP</strong> <br>To filter
-    servers by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
+    hosts added to the backup infrastructure.<div class="tip"><strong>TIP</strong> <br>To filter servers
+    by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
     *CloudDirectorServer*. For details, see request samples.</div><p>**Available to**&#58; Veeam Backup
     Administrator.</p>
 
@@ -131,7 +131,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | InventoryBrowserResult
@@ -150,11 +150,11 @@ async def asyncio_detailed(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.2-rev1",
 ) -> Response[Error | InventoryBrowserResult]:
-    r"""Get All Servers
+    """Get All Servers
 
      The HTTP POST request to the `/api/v1/inventory` path allows you to get an array of all servers and
-    hosts added to the backup infrastructure.<div class=\"tip\"><strong>TIP</strong> <br>To filter
-    servers by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
+    hosts added to the backup infrastructure.<div class="tip"><strong>TIP</strong> <br>To filter servers
+    by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
     *CloudDirectorServer*. For details, see request samples.</div><p>**Available to**&#58; Veeam Backup
     Administrator.</p>
 
@@ -164,7 +164,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | InventoryBrowserResult]
@@ -186,11 +186,11 @@ async def asyncio(
     body: InventoryBrowserFilters | Unset = UNSET,
     x_api_version: str = "1.2-rev1",
 ) -> Error | InventoryBrowserResult | None:
-    r"""Get All Servers
+    """Get All Servers
 
      The HTTP POST request to the `/api/v1/inventory` path allows you to get an array of all servers and
-    hosts added to the backup infrastructure.<div class=\"tip\"><strong>TIP</strong> <br>To filter
-    servers by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
+    hosts added to the backup infrastructure.<div class="tip"><strong>TIP</strong> <br>To filter servers
+    by type, use the following possible values&#58; *VCenterServer*, *Folder*, *Host*,
     *CloudDirectorServer*. For details, see request samples.</div><p>**Available to**&#58; Veeam Backup
     Administrator.</p>
 
@@ -200,7 +200,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | InventoryBrowserResult

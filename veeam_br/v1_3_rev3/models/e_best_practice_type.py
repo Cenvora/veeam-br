@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBestPracticeType(str, Enum):
+class EBestPracticeType(StrEnum):
     BACKUPSERVERHIGHAVAILABILITYENABLED = "BackupServerHighAvailabilityEnabled"
     BACKUPSERVERINPRODUCTIONDOMAIN = "BackupServerInProductionDomain"
     BACKUPSERVERUPTODATE = "BackupServerUpToDate"

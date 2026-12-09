@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ESapHanaLogBackupMode(str, Enum):
+class ESapHanaLogBackupMode(StrEnum):
     SAPHANAMANAGED = "SapHanaManaged"
     VEEAMMANAGED = "VeeamManaged"
 

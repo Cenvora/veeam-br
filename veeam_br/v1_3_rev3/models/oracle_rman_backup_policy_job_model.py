@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,10 +11,16 @@ from ..models.e_job_type import EJobType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.application_backup_policy_databases_model import ApplicationBackupPolicyDatabasesModel
+    from ..models.application_backup_policy_databases_model import (
+        ApplicationBackupPolicyDatabasesModel,
+    )
     from ..models.backup_schedule_model import BackupScheduleModel
-    from ..models.oracle_rman_backup_policy_storage_model import OracleRmanBackupPolicyStorageModel
-    from ..models.oracle_rman_processing_options_model import OracleRmanProcessingOptionsModel
+    from ..models.oracle_rman_backup_policy_storage_model import (
+        OracleRmanBackupPolicyStorageModel,
+    )
+    from ..models.oracle_rman_processing_options_model import (
+        OracleRmanProcessingOptionsModel,
+    )
 
 
 T = TypeVar("T", bound="OracleRmanBackupPolicyJobModel")
@@ -97,11 +103,17 @@ class OracleRmanBackupPolicyJobModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.application_backup_policy_databases_model import ApplicationBackupPolicyDatabasesModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.application_backup_policy_databases_model import (
+            ApplicationBackupPolicyDatabasesModel,
+        )
         from ..models.backup_schedule_model import BackupScheduleModel
-        from ..models.oracle_rman_backup_policy_storage_model import OracleRmanBackupPolicyStorageModel
-        from ..models.oracle_rman_processing_options_model import OracleRmanProcessingOptionsModel
+        from ..models.oracle_rman_backup_policy_storage_model import (
+            OracleRmanBackupPolicyStorageModel,
+        )
+        from ..models.oracle_rman_processing_options_model import (
+            OracleRmanProcessingOptionsModel,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -130,7 +142,9 @@ class OracleRmanBackupPolicyJobModel:
         if _database_processing is not UNSET:
             database_processing = []
             for database_processing_item_data in _database_processing:
-                database_processing_item = OracleRmanProcessingOptionsModel.from_dict(database_processing_item_data)
+                database_processing_item = OracleRmanProcessingOptionsModel.from_dict(
+                    database_processing_item_data
+                )
 
                 database_processing.append(database_processing_item)
 

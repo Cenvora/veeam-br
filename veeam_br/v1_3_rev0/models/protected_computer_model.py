@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -59,7 +59,7 @@ class ProtectedComputerModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.protected_computer_group_model import ProtectedComputerGroupModel
 
         d = dict(src_dict)
@@ -72,7 +72,9 @@ class ProtectedComputerModel:
         protection_groups = []
         _protection_groups = d.pop("protectionGroups")
         for protection_groups_item_data in _protection_groups:
-            protection_groups_item = ProtectedComputerGroupModel.from_dict(protection_groups_item_data)
+            protection_groups_item = ProtectedComputerGroupModel.from_dict(
+                protection_groups_item_data
+            )
 
             protection_groups.append(protection_groups_item)
 

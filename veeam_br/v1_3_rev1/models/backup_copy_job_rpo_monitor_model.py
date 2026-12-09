@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -50,7 +50,7 @@ class BackupCopyJobRPOMonitorModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_rpo_monitor_model import BackupRPOMonitorModel
         from ..models.log_backup_rpo_monitor_model import LogBackupRPOMonitorModel
 
@@ -60,14 +60,18 @@ class BackupCopyJobRPOMonitorModel:
         if isinstance(_new_backup_threshold, Unset):
             new_backup_threshold = UNSET
         else:
-            new_backup_threshold = BackupRPOMonitorModel.from_dict(_new_backup_threshold)
+            new_backup_threshold = BackupRPOMonitorModel.from_dict(
+                _new_backup_threshold
+            )
 
         _new_log_backup_threshold = d.pop("newLogBackupThreshold", UNSET)
         new_log_backup_threshold: LogBackupRPOMonitorModel | Unset
         if isinstance(_new_log_backup_threshold, Unset):
             new_log_backup_threshold = UNSET
         else:
-            new_log_backup_threshold = LogBackupRPOMonitorModel.from_dict(_new_log_backup_threshold)
+            new_log_backup_threshold = LogBackupRPOMonitorModel.from_dict(
+                _new_log_backup_threshold
+            )
 
         backup_copy_job_rpo_monitor_model = cls(
             new_backup_threshold=new_backup_threshold,

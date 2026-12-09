@@ -2,22 +2,33 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_active_directory_forest_connection_status import EActiveDirectoryForestConnectionStatus
+from ..models.e_active_directory_forest_connection_status import (
+    EActiveDirectoryForestConnectionStatus,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.active_directory_forest_catch_all_jobs_model import ActiveDirectoryForestCatchAllJobsModel
-    from ..models.active_directory_forest_domain_model import ActiveDirectoryForestDomainModel
-    from ..models.active_directory_forest_schedule_spec import ActiveDirectoryForestScheduleSpec
-    from ..models.active_directory_forest_sla_monitoring_spec import ActiveDirectoryForestSlaMonitoringSpec
-    from ..models.active_directory_forest_sla_requirements_spec import ActiveDirectoryForestSlaRequirementsSpec
+    from ..models.active_directory_forest_catch_all_jobs_model import (
+        ActiveDirectoryForestCatchAllJobsModel,
+    )
+    from ..models.active_directory_forest_domain_model import (
+        ActiveDirectoryForestDomainModel,
+    )
+    from ..models.active_directory_forest_schedule_spec import (
+        ActiveDirectoryForestScheduleSpec,
+    )
+    from ..models.active_directory_forest_sla_monitoring_spec import (
+        ActiveDirectoryForestSlaMonitoringSpec,
+    )
+    from ..models.active_directory_forest_sla_requirements_spec import (
+        ActiveDirectoryForestSlaRequirementsSpec,
+    )
 
 
 T = TypeVar("T", bound="ActiveDirectoryForestModel")
@@ -217,12 +228,22 @@ class ActiveDirectoryForestModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.active_directory_forest_catch_all_jobs_model import ActiveDirectoryForestCatchAllJobsModel
-        from ..models.active_directory_forest_domain_model import ActiveDirectoryForestDomainModel
-        from ..models.active_directory_forest_schedule_spec import ActiveDirectoryForestScheduleSpec
-        from ..models.active_directory_forest_sla_monitoring_spec import ActiveDirectoryForestSlaMonitoringSpec
-        from ..models.active_directory_forest_sla_requirements_spec import ActiveDirectoryForestSlaRequirementsSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.active_directory_forest_catch_all_jobs_model import (
+            ActiveDirectoryForestCatchAllJobsModel,
+        )
+        from ..models.active_directory_forest_domain_model import (
+            ActiveDirectoryForestDomainModel,
+        )
+        from ..models.active_directory_forest_schedule_spec import (
+            ActiveDirectoryForestScheduleSpec,
+        )
+        from ..models.active_directory_forest_sla_monitoring_spec import (
+            ActiveDirectoryForestSlaMonitoringSpec,
+        )
+        from ..models.active_directory_forest_sla_requirements_spec import (
+            ActiveDirectoryForestSlaRequirementsSpec,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -233,7 +254,9 @@ class ActiveDirectoryForestModel:
 
         credentials_id = UUID(d.pop("credentialsId"))
 
-        connection_status = EActiveDirectoryForestConnectionStatus(d.pop("connectionStatus"))
+        connection_status = EActiveDirectoryForestConnectionStatus(
+            d.pop("connectionStatus")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -242,7 +265,7 @@ class ActiveDirectoryForestModel:
         if isinstance(_last_rescan_time, Unset):
             last_rescan_time = UNSET
         else:
-            last_rescan_time = isoparse(_last_rescan_time)
+            last_rescan_time = datetime.datetime.fromisoformat(_last_rescan_time)
 
         _last_session_id = d.pop("lastSessionId", UNSET)
         last_session_id: UUID | Unset
@@ -256,42 +279,50 @@ class ActiveDirectoryForestModel:
         if isinstance(_last_session_time, Unset):
             last_session_time = UNSET
         else:
-            last_session_time = isoparse(_last_session_time)
+            last_session_time = datetime.datetime.fromisoformat(_last_session_time)
 
         _last_connection_check_time = d.pop("lastConnectionCheckTime", UNSET)
         last_connection_check_time: datetime.datetime | Unset
         if isinstance(_last_connection_check_time, Unset):
             last_connection_check_time = UNSET
         else:
-            last_connection_check_time = isoparse(_last_connection_check_time)
+            last_connection_check_time = datetime.datetime.fromisoformat(
+                _last_connection_check_time
+            )
 
         _next_rescan_time = d.pop("nextRescanTime", UNSET)
         next_rescan_time: datetime.datetime | Unset
         if isinstance(_next_rescan_time, Unset):
             next_rescan_time = UNSET
         else:
-            next_rescan_time = isoparse(_next_rescan_time)
+            next_rescan_time = datetime.datetime.fromisoformat(_next_rescan_time)
 
         _catch_all_jobs = d.pop("catchAllJobs", UNSET)
         catch_all_jobs: ActiveDirectoryForestCatchAllJobsModel | Unset
         if isinstance(_catch_all_jobs, Unset):
             catch_all_jobs = UNSET
         else:
-            catch_all_jobs = ActiveDirectoryForestCatchAllJobsModel.from_dict(_catch_all_jobs)
+            catch_all_jobs = ActiveDirectoryForestCatchAllJobsModel.from_dict(
+                _catch_all_jobs
+            )
 
         _sla_monitoring = d.pop("slaMonitoring", UNSET)
         sla_monitoring: ActiveDirectoryForestSlaMonitoringSpec | Unset
         if isinstance(_sla_monitoring, Unset):
             sla_monitoring = UNSET
         else:
-            sla_monitoring = ActiveDirectoryForestSlaMonitoringSpec.from_dict(_sla_monitoring)
+            sla_monitoring = ActiveDirectoryForestSlaMonitoringSpec.from_dict(
+                _sla_monitoring
+            )
 
         _sla_requirements = d.pop("slaRequirements", UNSET)
         sla_requirements: ActiveDirectoryForestSlaRequirementsSpec | Unset
         if isinstance(_sla_requirements, Unset):
             sla_requirements = UNSET
         else:
-            sla_requirements = ActiveDirectoryForestSlaRequirementsSpec.from_dict(_sla_requirements)
+            sla_requirements = ActiveDirectoryForestSlaRequirementsSpec.from_dict(
+                _sla_requirements
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: ActiveDirectoryForestScheduleSpec | Unset
@@ -305,7 +336,9 @@ class ActiveDirectoryForestModel:
         if _domains is not UNSET:
             domains = []
             for domains_item_data in _domains:
-                domains_item = ActiveDirectoryForestDomainModel.from_dict(domains_item_data)
+                domains_item = ActiveDirectoryForestDomainModel.from_dict(
+                    domains_item_data
+                )
 
                 domains.append(domains_item)
 

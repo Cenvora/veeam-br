@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_cloud_credentials_type import ECloudCredentialsType
 
@@ -55,7 +54,7 @@ class AzureStorageEntraIdCloudDeviceCodeModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         type_ = ECloudCredentialsType(d.pop("type"))
 
@@ -63,7 +62,7 @@ class AzureStorageEntraIdCloudDeviceCodeModel:
 
         verification_code = d.pop("verificationCode")
 
-        expiration_time = isoparse(d.pop("expirationTime"))
+        expiration_time = datetime.datetime.fromisoformat(d.pop("expirationTime"))
 
         azure_storage_entra_id_cloud_device_code_model = cls(
             type_=type_,

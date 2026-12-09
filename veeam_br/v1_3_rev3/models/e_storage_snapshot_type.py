@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageSnapshotType(str, Enum):
+class EStorageSnapshotType(StrEnum):
     ARCHIVED = "Archived"
     REGULAR = "Regular"
     UNARCHIVED = "Unarchived"

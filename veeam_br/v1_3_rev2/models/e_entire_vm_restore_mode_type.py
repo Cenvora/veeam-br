@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntireVMRestoreModeType(str, Enum):
+class EEntireVMRestoreModeType(StrEnum):
     CUSTOMIZED = "Customized"
     ORIGINALLOCATION = "OriginalLocation"
 

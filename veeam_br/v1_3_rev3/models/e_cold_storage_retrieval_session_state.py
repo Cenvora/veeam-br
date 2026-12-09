@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EColdStorageRetrievalSessionState(str, Enum):
+class EColdStorageRetrievalSessionState(StrEnum):
     CLEANEDUP = "CleanedUp"
     FAILED = "Failed"
     INITIALIZED = "Initialized"

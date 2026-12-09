@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EWindowsHostComponentType(str, Enum):
+class EWindowsHostComponentType(StrEnum):
     AGENTCONFIGURESERVICE = "AgentConfigureService"
     CDP = "Cdp"
     CLOUDGATE = "CloudGate"

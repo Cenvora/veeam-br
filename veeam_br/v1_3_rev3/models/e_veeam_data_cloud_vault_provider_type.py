@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVeeamDataCloudVaultProviderType(str, Enum):
+class EVeeamDataCloudVaultProviderType(StrEnum):
     AWS = "AWS"
     AZURE = "Azure"
 

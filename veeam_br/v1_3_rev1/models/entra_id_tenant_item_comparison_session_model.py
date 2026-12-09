@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.entra_id_tenant_item_comparison_session_model_status import EntraIdTenantItemComparisonSessionModelStatus
+from ..models.entra_id_tenant_item_comparison_session_model_status import (
+    EntraIdTenantItemComparisonSessionModelStatus,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.entra_id_tenant_item_comparison_model import EntraIdTenantItemComparisonModel
+    from ..models.entra_id_tenant_item_comparison_model import (
+        EntraIdTenantItemComparisonModel,
+    )
 
 
 T = TypeVar("T", bound="EntraIdTenantItemComparisonSessionModel")
@@ -55,8 +59,10 @@ class EntraIdTenantItemComparisonSessionModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.entra_id_tenant_item_comparison_model import EntraIdTenantItemComparisonModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.entra_id_tenant_item_comparison_model import (
+            EntraIdTenantItemComparisonModel,
+        )
 
         d = dict(src_dict)
         status = EntraIdTenantItemComparisonSessionModelStatus(d.pop("status"))

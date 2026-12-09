@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVirtualInventoryPlatformType(str, Enum):
+class EVirtualInventoryPlatformType(StrEnum):
     CLOUDDIRECTOR = "CloudDirector"
     HYPERV = "HyperV"
     NUTANIX = "Nutanix"

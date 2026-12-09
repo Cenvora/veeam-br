@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EMountServerType(str, Enum):
+class EMountServerType(StrEnum):
     LINUX = "linux"
     WINDOWS = "windows"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiscoveredComputerState(str, Enum):
+class EDiscoveredComputerState(StrEnum):
     OFFLINE = "Offline"
     ONLINE = "Online"
     UNKNOWN = "Unknown"

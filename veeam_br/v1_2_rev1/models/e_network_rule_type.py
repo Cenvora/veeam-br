@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ENetworkRuleType(str, Enum):
+class ENetworkRuleType(StrEnum):
     IPV4 = "IPv4"
     IPV6 = "IPv6"
 

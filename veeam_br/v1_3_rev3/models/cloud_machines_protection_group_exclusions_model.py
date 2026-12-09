@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cloud_machines_protection_group_objects_model import CloudMachinesProtectionGroupObjectsModel
+    from ..models.cloud_machines_protection_group_objects_model import (
+        CloudMachinesProtectionGroupObjectsModel,
+    )
 
 
 T = TypeVar("T", bound="CloudMachinesProtectionGroupExclusionsModel")
@@ -49,8 +51,10 @@ class CloudMachinesProtectionGroupExclusionsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cloud_machines_protection_group_objects_model import CloudMachinesProtectionGroupObjectsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cloud_machines_protection_group_objects_model import (
+            CloudMachinesProtectionGroupObjectsModel,
+        )
 
         d = dict(src_dict)
         exclude_selected_objects = d.pop("excludeSelectedObjects", UNSET)
@@ -60,7 +64,11 @@ class CloudMachinesProtectionGroupExclusionsModel:
         if _excluded_objects is not UNSET:
             excluded_objects = []
             for excluded_objects_item_data in _excluded_objects:
-                excluded_objects_item = CloudMachinesProtectionGroupObjectsModel.from_dict(excluded_objects_item_data)
+                excluded_objects_item = (
+                    CloudMachinesProtectionGroupObjectsModel.from_dict(
+                        excluded_objects_item_data
+                    )
+                )
 
                 excluded_objects.append(excluded_objects_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn(str, Enum):
+class EInstantUnstructuredDataRecoveryMountsFiltersOrderColumn(StrEnum):
     NAME = "Name"
     STATE = "State"
 

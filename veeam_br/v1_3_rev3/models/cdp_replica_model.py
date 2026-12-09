@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_cdp_failover_restriction_type import ECdpFailoverRestrictionType
 from ..models.e_cdp_replica_type import ECdpReplicaType
@@ -151,7 +150,7 @@ class CdpReplicaModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.inventory_object_model import InventoryObjectModel
 
         d = dict(src_dict)
@@ -163,7 +162,7 @@ class CdpReplicaModel:
 
         platform_name = EPlatformType(d.pop("platformName"))
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         state = EReplicaState(d.pop("state"))
 
@@ -194,14 +193,18 @@ class CdpReplicaModel:
         if isinstance(_last_point_creation_time, Unset):
             last_point_creation_time = UNSET
         else:
-            last_point_creation_time = isoparse(_last_point_creation_time)
+            last_point_creation_time = datetime.datetime.fromisoformat(
+                _last_point_creation_time
+            )
 
         _failover_restriction_type = d.pop("failoverRestrictionType", UNSET)
         failover_restriction_type: ECdpFailoverRestrictionType | Unset
         if isinstance(_failover_restriction_type, Unset):
             failover_restriction_type = UNSET
         else:
-            failover_restriction_type = ECdpFailoverRestrictionType(_failover_restriction_type)
+            failover_restriction_type = ECdpFailoverRestrictionType(
+                _failover_restriction_type
+            )
 
         _original_location = d.pop("originalLocation", UNSET)
         original_location: InventoryObjectModel | Unset

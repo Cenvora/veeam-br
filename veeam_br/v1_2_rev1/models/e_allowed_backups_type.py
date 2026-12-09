@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAllowedBackupsType(str, Enum):
+class EAllowedBackupsType(StrEnum):
     ALL = "All"
     FULLSONLY = "FullsOnly"
     INCREMENTSONLY = "IncrementsOnly"

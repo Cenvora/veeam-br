@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVeeamZipDestinationType(str, Enum):
+class EVeeamZipDestinationType(StrEnum):
     FOLDER = "Folder"
     REPOSITORY = "Repository"
 

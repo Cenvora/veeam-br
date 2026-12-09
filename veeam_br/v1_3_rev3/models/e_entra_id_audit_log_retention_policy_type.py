@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIDAuditLogRetentionPolicyType(str, Enum):
+class EEntraIDAuditLogRetentionPolicyType(StrEnum):
     DAYS = "Days"
     MONTHS = "Months"
     YEARS = "Years"

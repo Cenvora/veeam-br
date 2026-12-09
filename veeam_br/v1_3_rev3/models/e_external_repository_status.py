@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EExternalRepositoryStatus(str, Enum):
+class EExternalRepositoryStatus(StrEnum):
     HEALTHY = "Healthy"
     OUTOFDATE = "OutOfDate"
     UNAVAILABLE = "Unavailable"

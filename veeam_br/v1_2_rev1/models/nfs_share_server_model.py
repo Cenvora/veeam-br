@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_unstructured_data_server_type import EUnstructuredDataServerType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.nfs_share_server_advanced_settings_model import NFSShareServerAdvancedSettingsModel
+    from ..models.nfs_share_server_advanced_settings_model import (
+        NFSShareServerAdvancedSettingsModel,
+    )
     from ..models.nfs_share_server_processing_model import NFSShareServerProcessingModel
 
 
@@ -74,9 +76,13 @@ class NFSShareServerModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.nfs_share_server_advanced_settings_model import NFSShareServerAdvancedSettingsModel
-        from ..models.nfs_share_server_processing_model import NFSShareServerProcessingModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.nfs_share_server_advanced_settings_model import (
+            NFSShareServerAdvancedSettingsModel,
+        )
+        from ..models.nfs_share_server_processing_model import (
+            NFSShareServerProcessingModel,
+        )
 
         d = dict(src_dict)
         type_ = EUnstructuredDataServerType(d.pop("type"))
@@ -99,7 +105,9 @@ class NFSShareServerModel:
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = NFSShareServerAdvancedSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = NFSShareServerAdvancedSettingsModel.from_dict(
+                _advanced_settings
+            )
 
         nfs_share_server_model = cls(
             type_=type_,

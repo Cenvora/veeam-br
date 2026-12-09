@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIDTenantsFiltersOrderColumn(str, Enum):
+class EEntraIDTenantsFiltersOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     NAME = "Name"
 

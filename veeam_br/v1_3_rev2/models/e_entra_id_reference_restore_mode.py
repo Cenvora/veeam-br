@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdReferenceRestoreMode(str, Enum):
+class EEntraIdReferenceRestoreMode(StrEnum):
     MERGE = "Merge"
     OVERWRITE = "Overwrite"
 

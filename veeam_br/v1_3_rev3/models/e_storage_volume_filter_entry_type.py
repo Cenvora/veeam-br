@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EStorageVolumeFilterEntryType(str, Enum):
+class EStorageVolumeFilterEntryType(StrEnum):
     VOLUME = "Volume"
     WILDCARD = "Wildcard"
 

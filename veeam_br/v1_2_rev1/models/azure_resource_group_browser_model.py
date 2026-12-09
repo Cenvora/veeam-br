@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.azure_virtual_network_browser_model import AzureVirtualNetworkBrowserModel
+    from ..models.azure_virtual_network_browser_model import (
+        AzureVirtualNetworkBrowserModel,
+    )
 
 
 T = TypeVar("T", bound="AzureResourceGroupBrowserModel")
@@ -46,8 +48,10 @@ class AzureResourceGroupBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_virtual_network_browser_model import AzureVirtualNetworkBrowserModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_virtual_network_browser_model import (
+            AzureVirtualNetworkBrowserModel,
+        )
 
         d = dict(src_dict)
         resource_group = d.pop("resourceGroup")
@@ -55,7 +59,9 @@ class AzureResourceGroupBrowserModel:
         virtual_networks = []
         _virtual_networks = d.pop("virtualNetworks")
         for virtual_networks_item_data in _virtual_networks:
-            virtual_networks_item = AzureVirtualNetworkBrowserModel.from_dict(virtual_networks_item_data)
+            virtual_networks_item = AzureVirtualNetworkBrowserModel.from_dict(
+                virtual_networks_item_data
+            )
 
             virtual_networks.append(virtual_networks_item)
 

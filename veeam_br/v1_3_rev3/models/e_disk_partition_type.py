@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiskPartitionType(str, Enum):
+class EDiskPartitionType(StrEnum):
     BACKEFI = "BackEFI"
     BACKEXTVOLUME = "BackExtVolume"
     BACKMRP = "BackMrp"

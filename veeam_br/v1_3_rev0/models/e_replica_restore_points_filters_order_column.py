@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EReplicaRestorePointsFiltersOrderColumn(str, Enum):
+class EReplicaRestorePointsFiltersOrderColumn(StrEnum):
     CREATIONTIME = "CreationTime"
     NAME = "Name"
     PLATFORMID = "PlatformId"

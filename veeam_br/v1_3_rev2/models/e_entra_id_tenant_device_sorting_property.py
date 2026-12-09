@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantDeviceSortingProperty(str, Enum):
+class EEntraIdTenantDeviceSortingProperty(StrEnum):
     ACCOUNTENABLED = "AccountEnabled"
     DEVICEVERSION = "DeviceVersion"
     DISPLAYNAME = "DisplayName"

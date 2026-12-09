@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantItemType(str, Enum):
+class EEntraIdTenantItemType(StrEnum):
     ADMINUNIT = "AdminUnit"
     APPLICATION = "Application"
     CONDITIONALACCESSPOLICY = "ConditionalAccessPolicy"

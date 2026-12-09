@@ -2,18 +2,23 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.e_unstructured_data_flr_restore_mode import EUnstructuredDataFLRRestoreMode
-from ..models.e_unstructured_data_flr_restore_type import EUnstructuredDataFLRRestoreType
+from ..models.e_unstructured_data_flr_restore_mode import (
+    EUnstructuredDataFLRRestoreMode,
+)
+from ..models.e_unstructured_data_flr_restore_type import (
+    EUnstructuredDataFLRRestoreType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.unstructured_data_cold_storage_retrieval_settings import UnstructuredDataColdStorageRetrievalSettings
+    from ..models.unstructured_data_cold_storage_retrieval_settings import (
+        UnstructuredDataColdStorageRetrievalSettings,
+    )
 
 
 T = TypeVar("T", bound="UnstructuredDataFLRItemRestoreSpec")
@@ -48,7 +53,9 @@ class UnstructuredDataFLRItemRestoreSpec:
     restore_mode: EUnstructuredDataFLRRestoreMode | Unset = UNSET
     to_date_time: datetime.datetime | Unset = UNSET
     restore_permissions: bool | Unset = UNSET
-    cold_storage_retrieval_settings: UnstructuredDataColdStorageRetrievalSettings | Unset = UNSET
+    cold_storage_retrieval_settings: (
+        UnstructuredDataColdStorageRetrievalSettings | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,7 +77,9 @@ class UnstructuredDataFLRItemRestoreSpec:
 
         cold_storage_retrieval_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cold_storage_retrieval_settings, Unset):
-            cold_storage_retrieval_settings = self.cold_storage_retrieval_settings.to_dict()
+            cold_storage_retrieval_settings = (
+                self.cold_storage_retrieval_settings.to_dict()
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -94,7 +103,7 @@ class UnstructuredDataFLRItemRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.unstructured_data_cold_storage_retrieval_settings import (
             UnstructuredDataColdStorageRetrievalSettings,
         )
@@ -118,17 +127,21 @@ class UnstructuredDataFLRItemRestoreSpec:
         if isinstance(_to_date_time, Unset):
             to_date_time = UNSET
         else:
-            to_date_time = isoparse(_to_date_time)
+            to_date_time = datetime.datetime.fromisoformat(_to_date_time)
 
         restore_permissions = d.pop("restorePermissions", UNSET)
 
         _cold_storage_retrieval_settings = d.pop("coldStorageRetrievalSettings", UNSET)
-        cold_storage_retrieval_settings: UnstructuredDataColdStorageRetrievalSettings | Unset
+        cold_storage_retrieval_settings: (
+            UnstructuredDataColdStorageRetrievalSettings | Unset
+        )
         if isinstance(_cold_storage_retrieval_settings, Unset):
             cold_storage_retrieval_settings = UNSET
         else:
-            cold_storage_retrieval_settings = UnstructuredDataColdStorageRetrievalSettings.from_dict(
-                _cold_storage_retrieval_settings
+            cold_storage_retrieval_settings = (
+                UnstructuredDataColdStorageRetrievalSettings.from_dict(
+                    _cold_storage_retrieval_settings
+                )
             )
 
         unstructured_data_flr_item_restore_spec = cls(

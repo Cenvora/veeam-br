@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOSBitness(str, Enum):
+class EOSBitness(StrEnum):
     UNKNOWN = "Unknown"
     X64 = "x64"
     X86 = "x86"

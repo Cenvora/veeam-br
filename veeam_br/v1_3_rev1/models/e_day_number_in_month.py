@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDayNumberInMonth(str, Enum):
+class EDayNumberInMonth(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

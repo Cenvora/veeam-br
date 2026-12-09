@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupCacheSelectionType(str, Enum):
+class EBackupCacheSelectionType(StrEnum):
     AUTOMATIC = "Automatic"
     MANUAL = "Manual"
 

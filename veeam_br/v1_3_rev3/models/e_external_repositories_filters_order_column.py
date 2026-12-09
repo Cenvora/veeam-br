@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EExternalRepositoriesFiltersOrderColumn(str, Enum):
+class EExternalRepositoriesFiltersOrderColumn(StrEnum):
     NAME = "Name"
     PATH = "Path"
     TYPE = "Type"

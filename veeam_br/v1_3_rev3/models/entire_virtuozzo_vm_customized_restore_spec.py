@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,7 +13,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.virtuozzo_disk_restore_spec import VirtuozzoDiskRestoreSpec
     from ..models.virtuozzo_object_model import VirtuozzoObjectModel
-    from ..models.virtuozzo_restore_target_network_spec import VirtuozzoRestoreTargetNetworkSpec
+    from ..models.virtuozzo_restore_target_network_spec import (
+        VirtuozzoRestoreTargetNetworkSpec,
+    )
 
 
 T = TypeVar("T", bound="EntireVirtuozzoVMCustomizedRestoreSpec")
@@ -145,10 +147,12 @@ class EntireVirtuozzoVMCustomizedRestoreSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.virtuozzo_disk_restore_spec import VirtuozzoDiskRestoreSpec
         from ..models.virtuozzo_object_model import VirtuozzoObjectModel
-        from ..models.virtuozzo_restore_target_network_spec import VirtuozzoRestoreTargetNetworkSpec
+        from ..models.virtuozzo_restore_target_network_spec import (
+            VirtuozzoRestoreTargetNetworkSpec,
+        )
 
         d = dict(src_dict)
         restore_point_id = UUID(d.pop("restorePointId"))
@@ -164,7 +168,9 @@ class EntireVirtuozzoVMCustomizedRestoreSpec:
         disk_settings = []
         _disk_settings = d.pop("diskSettings")
         for disk_settings_item_data in _disk_settings:
-            disk_settings_item = VirtuozzoDiskRestoreSpec.from_dict(disk_settings_item_data)
+            disk_settings_item = VirtuozzoDiskRestoreSpec.from_dict(
+                disk_settings_item_data
+            )
 
             disk_settings.append(disk_settings_item)
 

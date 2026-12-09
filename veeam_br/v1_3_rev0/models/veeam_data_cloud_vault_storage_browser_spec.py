@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_cloud_service_type import ECloudServiceType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.veeam_data_cloud_vault_storage_browser_filters import VeeamDataCloudVaultStorageBrowserFilters
+    from ..models.veeam_data_cloud_vault_storage_browser_filters import (
+        VeeamDataCloudVaultStorageBrowserFilters,
+    )
 
 
 T = TypeVar("T", bound="VeeamDataCloudVaultStorageBrowserSpec")
@@ -67,8 +69,10 @@ class VeeamDataCloudVaultStorageBrowserSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.veeam_data_cloud_vault_storage_browser_filters import VeeamDataCloudVaultStorageBrowserFilters
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.veeam_data_cloud_vault_storage_browser_filters import (
+            VeeamDataCloudVaultStorageBrowserFilters,
+        )
 
         d = dict(src_dict)
         credentials_id = UUID(d.pop("credentialsId"))

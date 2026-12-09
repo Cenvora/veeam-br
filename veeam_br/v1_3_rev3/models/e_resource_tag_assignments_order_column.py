@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EResourceTagAssignmentsOrderColumn(str, Enum):
+class EResourceTagAssignmentsOrderColumn(StrEnum):
     ENTITYNAME = "EntityName"
     ENTITYTYPE = "EntityType"
 

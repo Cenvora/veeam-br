@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAclRights(str, Enum):
+class EAclRights(StrEnum):
     FULL = "full"
     RESTORE = "restore"
     WRITE = "write"

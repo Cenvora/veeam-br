@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.external_repository_browser_folder_model import ExternalRepositoryBrowserFolderModel
+    from ..models.external_repository_browser_folder_model import (
+        ExternalRepositoryBrowserFolderModel,
+    )
 
 
 T = TypeVar("T", bound="ExternalRepositoryBrowserModel")
@@ -43,14 +45,18 @@ class ExternalRepositoryBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.external_repository_browser_folder_model import ExternalRepositoryBrowserFolderModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.external_repository_browser_folder_model import (
+            ExternalRepositoryBrowserFolderModel,
+        )
 
         d = dict(src_dict)
         folders = []
         _folders = d.pop("folders")
         for folders_item_data in _folders:
-            folders_item = ExternalRepositoryBrowserFolderModel.from_dict(folders_item_data)
+            folders_item = ExternalRepositoryBrowserFolderModel.from_dict(
+                folders_item_data
+            )
 
             folders.append(folders_item)
 

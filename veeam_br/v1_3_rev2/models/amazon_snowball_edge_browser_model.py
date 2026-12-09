@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_cloud_service_type import ECloudServiceType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.amazon_snowball_edge_region_browser_model import AmazonSnowballEdgeRegionBrowserModel
+    from ..models.amazon_snowball_edge_region_browser_model import (
+        AmazonSnowballEdgeRegionBrowserModel,
+    )
 
 
 T = TypeVar("T", bound="AmazonSnowballEdgeBrowserModel")
@@ -72,8 +74,10 @@ class AmazonSnowballEdgeBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.amazon_snowball_edge_region_browser_model import AmazonSnowballEdgeRegionBrowserModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.amazon_snowball_edge_region_browser_model import (
+            AmazonSnowballEdgeRegionBrowserModel,
+        )
 
         d = dict(src_dict)
         credentials_id = UUID(d.pop("credentialsId"))
@@ -94,7 +98,9 @@ class AmazonSnowballEdgeBrowserModel:
         if _regions is not UNSET:
             regions = []
             for regions_item_data in _regions:
-                regions_item = AmazonSnowballEdgeRegionBrowserModel.from_dict(regions_item_data)
+                regions_item = AmazonSnowballEdgeRegionBrowserModel.from_dict(
+                    regions_item_data
+                )
 
                 regions.append(regions_item)
 

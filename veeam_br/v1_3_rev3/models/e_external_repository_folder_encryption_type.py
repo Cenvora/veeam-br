@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EExternalRepositoryFolderEncryptionType(str, Enum):
+class EExternalRepositoryFolderEncryptionType(StrEnum):
     DISABLED = "Disabled"
     KEYVAULT = "KeyVault"
     KMS = "Kms"

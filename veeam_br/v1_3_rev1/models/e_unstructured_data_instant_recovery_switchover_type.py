@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUnstructuredDataInstantRecoverySwitchoverType(str, Enum):
+class EUnstructuredDataInstantRecoverySwitchoverType(StrEnum):
     AUTO = "Auto"
     MANUAL = "Manual"
     SCHEDULED = "Scheduled"

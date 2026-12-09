@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHypeVProxyType(str, Enum):
+class EHypeVProxyType(StrEnum):
     OFFHOST = "offHost"
     ONHOST = "onHost"
 

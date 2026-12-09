@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -46,7 +46,7 @@ class RedHatOpenStackRestoreTargetNetworkSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.red_hat_open_stack_restore_target_network_mapping_model import (
             RedHatOpenStackRestoreTargetNetworkMappingModel,
         )
@@ -55,7 +55,9 @@ class RedHatOpenStackRestoreTargetNetworkSpec:
         mappings = []
         _mappings = d.pop("mappings")
         for mappings_item_data in _mappings:
-            mappings_item = RedHatOpenStackRestoreTargetNetworkMappingModel.from_dict(mappings_item_data)
+            mappings_item = RedHatOpenStackRestoreTargetNetworkMappingModel.from_dict(
+                mappings_item_data
+            )
 
             mappings.append(mappings_item)
 

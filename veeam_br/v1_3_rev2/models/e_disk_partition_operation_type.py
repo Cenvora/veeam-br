@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EDiskPartitionOperationType(str, Enum):
+class EDiskPartitionOperationType(StrEnum):
     REMOVE = "Remove"
     RESIZE = "Resize"
     RESTORE = "Restore"

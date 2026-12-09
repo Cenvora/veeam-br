@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ETaskState(str, Enum):
+class ETaskState(StrEnum):
     STARTING = "Starting"
     STOPPED = "Stopped"
     STOPPING = "Stopping"

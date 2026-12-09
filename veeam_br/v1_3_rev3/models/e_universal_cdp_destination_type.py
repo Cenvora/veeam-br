@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EUniversalCdpDestinationType(str, Enum):
+class EUniversalCdpDestinationType(StrEnum):
     VSPHERE = "VSphere"
 
     def __str__(self) -> str:

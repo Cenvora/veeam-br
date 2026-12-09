@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_unstructured_data_inventory_browse_item_type import EUnstructuredDataInventoryBrowseItemType
+from ..models.e_unstructured_data_inventory_browse_item_type import (
+    EUnstructuredDataInventoryBrowseItemType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -14,7 +16,9 @@ if TYPE_CHECKING:
     from ..models.unstructured_data_inventory_browse_filtration_model import (
         UnstructuredDataInventoryBrowseFiltrationModel,
     )
-    from ..models.unstructured_data_inventory_browse_order_spec import UnstructuredDataInventoryBrowseOrderSpec
+    from ..models.unstructured_data_inventory_browse_order_spec import (
+        UnstructuredDataInventoryBrowseOrderSpec,
+    )
 
 
 T = TypeVar("T", bound="UnstructuredDataInventoryBrowseFolderSpec")
@@ -77,12 +81,14 @@ class UnstructuredDataInventoryBrowseFolderSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pagination_spec import PaginationSpec
         from ..models.unstructured_data_inventory_browse_filtration_model import (
             UnstructuredDataInventoryBrowseFiltrationModel,
         )
-        from ..models.unstructured_data_inventory_browse_order_spec import UnstructuredDataInventoryBrowseOrderSpec
+        from ..models.unstructured_data_inventory_browse_order_spec import (
+            UnstructuredDataInventoryBrowseOrderSpec,
+        )
 
         d = dict(src_dict)
         path = d.pop("path")

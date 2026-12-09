@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.datastores_latency_settings_model import DatastoresLatencySettingsModel
+    from ..models.datastores_latency_settings_model import (
+        DatastoresLatencySettingsModel,
+    )
 
 
 T = TypeVar("T", bound="StorageLatencyControlOptions")
@@ -60,8 +62,10 @@ class StorageLatencyControlOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.datastores_latency_settings_model import DatastoresLatencySettingsModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.datastores_latency_settings_model import (
+            DatastoresLatencySettingsModel,
+        )
 
         d = dict(src_dict)
         latency_limit_ms = d.pop("latencyLimitMs")
@@ -73,7 +77,9 @@ class StorageLatencyControlOptions:
         if _advanced_options is not UNSET:
             advanced_options = []
             for advanced_options_item_data in _advanced_options:
-                advanced_options_item = DatastoresLatencySettingsModel.from_dict(advanced_options_item_data)
+                advanced_options_item = DatastoresLatencySettingsModel.from_dict(
+                    advanced_options_item_data
+                )
 
                 advanced_options.append(advanced_options_item)
 

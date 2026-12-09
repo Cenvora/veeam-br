@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_dcc_event import EDccEvent
 from ..models.e_dcc_event_type import EDccEventType
@@ -120,7 +119,7 @@ class DccEventsFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 
@@ -167,14 +166,18 @@ class DccEventsFilters:
         if isinstance(_event_after_time_utc_filter, Unset):
             event_after_time_utc_filter = UNSET
         else:
-            event_after_time_utc_filter = isoparse(_event_after_time_utc_filter)
+            event_after_time_utc_filter = datetime.datetime.fromisoformat(
+                _event_after_time_utc_filter
+            )
 
         _event_before_time_utc_filter = d.pop("eventBeforeTimeUtcFilter", UNSET)
         event_before_time_utc_filter: datetime.datetime | Unset
         if isinstance(_event_before_time_utc_filter, Unset):
             event_before_time_utc_filter = UNSET
         else:
-            event_before_time_utc_filter = isoparse(_event_before_time_utc_filter)
+            event_before_time_utc_filter = datetime.datetime.fromisoformat(
+                _event_before_time_utc_filter
+            )
 
         details_filter = d.pop("detailsFilter", UNSET)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.deployment_consumption_tenant_response import DeploymentConsumptionTenantResponse
+    from ..models.deployment_consumption_tenant_response import (
+        DeploymentConsumptionTenantResponse,
+    )
     from ..models.entra_id_plugin_settings import EntraIDPluginSettings
     from ..models.entra_id_resource import EntraIdResource
     from ..models.issue import Issue
@@ -71,8 +73,10 @@ class DeploymentConsumptionResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.deployment_consumption_tenant_response import DeploymentConsumptionTenantResponse
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.deployment_consumption_tenant_response import (
+            DeploymentConsumptionTenantResponse,
+        )
         from ..models.entra_id_plugin_settings import EntraIDPluginSettings
         from ..models.entra_id_resource import EntraIdResource
         from ..models.issue import Issue
@@ -83,7 +87,9 @@ class DeploymentConsumptionResponse:
         tenants = []
         _tenants = d.pop("tenants")
         for tenants_item_data in _tenants:
-            tenants_item = DeploymentConsumptionTenantResponse.from_dict(tenants_item_data)
+            tenants_item = DeploymentConsumptionTenantResponse.from_dict(
+                tenants_item_data
+            )
 
             tenants.append(tenants_item)
 
@@ -91,7 +97,9 @@ class DeploymentConsumptionResponse:
 
         issue = Issue.from_dict(d.pop("issue"))
 
-        entra_id_plugin_settings = EntraIDPluginSettings.from_dict(d.pop("entraIdPluginSettings"))
+        entra_id_plugin_settings = EntraIDPluginSettings.from_dict(
+            d.pop("entraIdPluginSettings")
+        )
 
         template_id = d.pop("templateId", UNSET)
 

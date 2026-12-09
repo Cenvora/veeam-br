@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EFlrBrowseOrderType(str, Enum):
+class EFlrBrowseOrderType(StrEnum):
     CREATIONDATE = "CreationDate"
     ITEMSTATE = "ItemState"
     MODIFIEDDATE = "ModifiedDate"

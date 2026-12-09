@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.azure_storage_account_instance_size_model import AzureStorageAccountInstanceSizeModel
+    from ..models.azure_storage_account_instance_size_model import (
+        AzureStorageAccountInstanceSizeModel,
+    )
 
 
 T = TypeVar("T", bound="AzureStorageAccountBrowserModel")
@@ -49,8 +51,10 @@ class AzureStorageAccountBrowserModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.azure_storage_account_instance_size_model import AzureStorageAccountInstanceSizeModel
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.azure_storage_account_instance_size_model import (
+            AzureStorageAccountInstanceSizeModel,
+        )
 
         d = dict(src_dict)
         storage_account_name = d.pop("storageAccountName", UNSET)
@@ -60,7 +64,9 @@ class AzureStorageAccountBrowserModel:
         if _instance_sizes is not UNSET:
             instance_sizes = []
             for instance_sizes_item_data in _instance_sizes:
-                instance_sizes_item = AzureStorageAccountInstanceSizeModel.from_dict(instance_sizes_item_data)
+                instance_sizes_item = AzureStorageAccountInstanceSizeModel.from_dict(
+                    instance_sizes_item_data
+                )
 
                 instance_sizes.append(instance_sizes_item)
 

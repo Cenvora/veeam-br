@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVmwareDisksTypeToProcess(str, Enum):
+class EVmwareDisksTypeToProcess(StrEnum):
     ALLDISKS = "AllDisks"
     SELECTEDDISKS = "SelectedDisks"
     SYSTEMONLY = "SystemOnly"

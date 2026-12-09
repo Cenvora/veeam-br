@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.e_instant_vm_recovery_mode_type import EInstantVMRecoveryModeType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.instant_vi_vm_customized_recovery_datastore_spec import InstantViVMCustomizedRecoveryDatastoreSpec
+    from ..models.instant_vi_vm_customized_recovery_datastore_spec import (
+        InstantViVMCustomizedRecoveryDatastoreSpec,
+    )
     from ..models.instant_vi_vm_other_platform_recovery_destination_spec import (
         InstantViVMOtherPlatformRecoveryDestinationSpec,
     )
@@ -115,8 +117,10 @@ class InstantViVMOtherPlatformRecoverySpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.instant_vi_vm_customized_recovery_datastore_spec import InstantViVMCustomizedRecoveryDatastoreSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.instant_vi_vm_customized_recovery_datastore_spec import (
+            InstantViVMCustomizedRecoveryDatastoreSpec,
+        )
         from ..models.instant_vi_vm_other_platform_recovery_destination_spec import (
             InstantViVMOtherPlatformRecoveryDestinationSpec,
         )
@@ -129,9 +133,13 @@ class InstantViVMOtherPlatformRecoverySpec:
 
         secure_restore = SecureRestoreSpec.from_dict(d.pop("secureRestore"))
 
-        destination = InstantViVMOtherPlatformRecoveryDestinationSpec.from_dict(d.pop("destination"))
+        destination = InstantViVMOtherPlatformRecoveryDestinationSpec.from_dict(
+            d.pop("destination")
+        )
 
-        datastore = InstantViVMCustomizedRecoveryDatastoreSpec.from_dict(d.pop("datastore"))
+        datastore = InstantViVMCustomizedRecoveryDatastoreSpec.from_dict(
+            d.pop("datastore")
+        )
 
         nics_enabled = d.pop("nicsEnabled", UNSET)
 

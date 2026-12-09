@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ENutanixInventoryType(str, Enum):
+class ENutanixInventoryType(StrEnum):
     CATEGORY = "Category"
     CLUSTER = "Cluster"
     PRISMCENTRAL = "PrismCentral"

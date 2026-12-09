@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -38,7 +38,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> EncryptionPasswordVerifyResult | Error | None:
     if response.status_code == 200:
         response_200 = EncryptionPasswordVerifyResult.from_dict(response.json())
@@ -77,7 +77,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[EncryptionPasswordVerifyResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -94,11 +94,11 @@ def sync_detailed(
     body: EncryptionPasswordVerifySpec,
     x_api_version: str = "1.3-rev0",
 ) -> Response[EncryptionPasswordVerifyResult | Error]:
-    r"""Verify Encryption Password
+    """Verify Encryption Password
 
      The HTTP POST request to the `/api/v1/encryptionPasswords/{id}/verify` path allows you to verify an
     encryption password that has the specified `id`.<p> **Available to**&#58; Veeam Backup
-    Administrator, Veeam Security Administrator.</p>\"
+    Administrator, Veeam Security Administrator.</p>"
 
     Args:
         id (UUID):
@@ -107,7 +107,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EncryptionPasswordVerifyResult | Error]
@@ -133,11 +133,11 @@ def sync(
     body: EncryptionPasswordVerifySpec,
     x_api_version: str = "1.3-rev0",
 ) -> EncryptionPasswordVerifyResult | Error | None:
-    r"""Verify Encryption Password
+    """Verify Encryption Password
 
      The HTTP POST request to the `/api/v1/encryptionPasswords/{id}/verify` path allows you to verify an
     encryption password that has the specified `id`.<p> **Available to**&#58; Veeam Backup
-    Administrator, Veeam Security Administrator.</p>\"
+    Administrator, Veeam Security Administrator.</p>"
 
     Args:
         id (UUID):
@@ -146,7 +146,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EncryptionPasswordVerifyResult | Error
@@ -167,11 +167,11 @@ async def asyncio_detailed(
     body: EncryptionPasswordVerifySpec,
     x_api_version: str = "1.3-rev0",
 ) -> Response[EncryptionPasswordVerifyResult | Error]:
-    r"""Verify Encryption Password
+    """Verify Encryption Password
 
      The HTTP POST request to the `/api/v1/encryptionPasswords/{id}/verify` path allows you to verify an
     encryption password that has the specified `id`.<p> **Available to**&#58; Veeam Backup
-    Administrator, Veeam Security Administrator.</p>\"
+    Administrator, Veeam Security Administrator.</p>"
 
     Args:
         id (UUID):
@@ -180,7 +180,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[EncryptionPasswordVerifyResult | Error]
@@ -204,11 +204,11 @@ async def asyncio(
     body: EncryptionPasswordVerifySpec,
     x_api_version: str = "1.3-rev0",
 ) -> EncryptionPasswordVerifyResult | Error | None:
-    r"""Verify Encryption Password
+    """Verify Encryption Password
 
      The HTTP POST request to the `/api/v1/encryptionPasswords/{id}/verify` path allows you to verify an
     encryption password that has the specified `id`.<p> **Available to**&#58; Veeam Backup
-    Administrator, Veeam Security Administrator.</p>\"
+    Administrator, Veeam Security Administrator.</p>"
 
     Args:
         id (UUID):
@@ -217,7 +217,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         EncryptionPasswordVerifyResult | Error

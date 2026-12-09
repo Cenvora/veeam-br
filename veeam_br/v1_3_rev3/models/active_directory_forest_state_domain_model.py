@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_active_directory_forest_domain_compliance_status import EActiveDirectoryForestDomainComplianceStatus
+from ..models.e_active_directory_forest_domain_compliance_status import (
+    EActiveDirectoryForestDomainComplianceStatus,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -52,7 +54,9 @@ class ActiveDirectoryForestStateDomainModel:
     dns_root: str
     status: EActiveDirectoryForestDomainComplianceStatus
     child_domains: list[ActiveDirectoryForestStateDomainModel]
-    domain_controllers: list[ActiveDirectoryForestStateDomainControllerModel] | Unset = UNSET
+    domain_controllers: (
+        list[ActiveDirectoryForestStateDomainControllerModel] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -87,7 +91,7 @@ class ActiveDirectoryForestStateDomainModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_directory_forest_state_domain_controller_model import (
             ActiveDirectoryForestStateDomainControllerModel,
         )
@@ -100,17 +104,23 @@ class ActiveDirectoryForestStateDomainModel:
         child_domains = []
         _child_domains = d.pop("childDomains")
         for child_domains_item_data in _child_domains:
-            child_domains_item = ActiveDirectoryForestStateDomainModel.from_dict(child_domains_item_data)
+            child_domains_item = ActiveDirectoryForestStateDomainModel.from_dict(
+                child_domains_item_data
+            )
 
             child_domains.append(child_domains_item)
 
         _domain_controllers = d.pop("domainControllers", UNSET)
-        domain_controllers: list[ActiveDirectoryForestStateDomainControllerModel] | Unset = UNSET
+        domain_controllers: (
+            list[ActiveDirectoryForestStateDomainControllerModel] | Unset
+        ) = UNSET
         if _domain_controllers is not UNSET:
             domain_controllers = []
             for domain_controllers_item_data in _domain_controllers:
-                domain_controllers_item = ActiveDirectoryForestStateDomainControllerModel.from_dict(
-                    domain_controllers_item_data
+                domain_controllers_item = (
+                    ActiveDirectoryForestStateDomainControllerModel.from_dict(
+                        domain_controllers_item_data
+                    )
                 )
 
                 domain_controllers.append(domain_controllers_item)

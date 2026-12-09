@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,8 +10,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.amazon_s3ia_storage_model import AmazonS3IAStorageModel
-    from ..models.object_storage_consumption_limit_model import ObjectStorageConsumptionLimitModel
-    from ..models.object_storage_immutability_model import ObjectStorageImmutabilityModel
+    from ..models.object_storage_consumption_limit_model import (
+        ObjectStorageConsumptionLimitModel,
+    )
+    from ..models.object_storage_immutability_model import (
+        ObjectStorageImmutabilityModel,
+    )
 
 
 T = TypeVar("T", bound="ElevenElevenS3StorageBucketModel")
@@ -77,10 +81,14 @@ class ElevenElevenS3StorageBucketModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.amazon_s3ia_storage_model import AmazonS3IAStorageModel
-        from ..models.object_storage_consumption_limit_model import ObjectStorageConsumptionLimitModel
-        from ..models.object_storage_immutability_model import ObjectStorageImmutabilityModel
+        from ..models.object_storage_consumption_limit_model import (
+            ObjectStorageConsumptionLimitModel,
+        )
+        from ..models.object_storage_immutability_model import (
+            ObjectStorageImmutabilityModel,
+        )
 
         d = dict(src_dict)
         region_id = d.pop("regionId")
@@ -94,7 +102,9 @@ class ElevenElevenS3StorageBucketModel:
         if isinstance(_storage_consumption_limit, Unset):
             storage_consumption_limit = UNSET
         else:
-            storage_consumption_limit = ObjectStorageConsumptionLimitModel.from_dict(_storage_consumption_limit)
+            storage_consumption_limit = ObjectStorageConsumptionLimitModel.from_dict(
+                _storage_consumption_limit
+            )
 
         _immutability = d.pop("immutability", UNSET)
         immutability: ObjectStorageImmutabilityModel | Unset
@@ -108,7 +118,9 @@ class ElevenElevenS3StorageBucketModel:
         if isinstance(_infrequent_access_storage, Unset):
             infrequent_access_storage = UNSET
         else:
-            infrequent_access_storage = AmazonS3IAStorageModel.from_dict(_infrequent_access_storage)
+            infrequent_access_storage = AmazonS3IAStorageModel.from_dict(
+                _infrequent_access_storage
+            )
 
         eleven_eleven_s3_storage_bucket_model = cls(
             region_id=region_id,

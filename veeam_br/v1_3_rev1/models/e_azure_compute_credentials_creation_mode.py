@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureComputeCredentialsCreationMode(str, Enum):
+class EAzureComputeCredentialsCreationMode(StrEnum):
     EXISTINGACCOUNT = "ExistingAccount"
     NEWACCOUNT = "NewAccount"
 

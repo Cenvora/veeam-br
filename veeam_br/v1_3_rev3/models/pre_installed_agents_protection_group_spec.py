@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -35,7 +35,9 @@ class PreInstalledAgentsProtectionGroupSpec:
     description: str
     type_: EProtectionGroupType
     tag: str | Unset = UNSET
-    advanced_settings: PreInstalledAgentsAdvancedProtectionGroupSettingsModel | Unset = UNSET
+    advanced_settings: (
+        PreInstalledAgentsAdvancedProtectionGroupSettingsModel | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -68,7 +70,7 @@ class PreInstalledAgentsProtectionGroupSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pre_installed_agents_advanced_protection_group_settings_model import (
             PreInstalledAgentsAdvancedProtectionGroupSettingsModel,
         )
@@ -83,11 +85,17 @@ class PreInstalledAgentsProtectionGroupSpec:
         tag = d.pop("tag", UNSET)
 
         _advanced_settings = d.pop("advancedSettings", UNSET)
-        advanced_settings: PreInstalledAgentsAdvancedProtectionGroupSettingsModel | Unset
+        advanced_settings: (
+            PreInstalledAgentsAdvancedProtectionGroupSettingsModel | Unset
+        )
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
-            advanced_settings = PreInstalledAgentsAdvancedProtectionGroupSettingsModel.from_dict(_advanced_settings)
+            advanced_settings = (
+                PreInstalledAgentsAdvancedProtectionGroupSettingsModel.from_dict(
+                    _advanced_settings
+                )
+            )
 
         pre_installed_agents_protection_group_spec = cls(
             name=name,

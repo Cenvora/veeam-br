@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEncryptionPasswordsFiltersOrderColumn(str, Enum):
+class EEncryptionPasswordsFiltersOrderColumn(StrEnum):
     HINT = "Hint"
     MODIFICATIONTIME = "ModificationTime"
 

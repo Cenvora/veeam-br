@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOracleRmanArchivedLogsAction(str, Enum):
+class EOracleRmanArchivedLogsAction(StrEnum):
     DELETE = "Delete"
     KEEP = "Keep"
 

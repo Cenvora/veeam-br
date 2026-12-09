@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EHelperApplianceTemplatesFiltersOrderColumn(str, Enum):
+class EHelperApplianceTemplatesFiltersOrderColumn(StrEnum):
     LOCATION = "Location"
     RESOURCEGROUP = "ResourceGroup"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..models.e_best_practice_group import EBestPracticeGroup
 from ..models.e_best_practice_status import EBestPracticeStatus
 from ..models.e_best_practice_type import EBestPracticeType
-from ..models.e_best_practices_filters_order_column import EBestPracticesFiltersOrderColumn
+from ..models.e_best_practices_filters_order_column import (
+    EBestPracticesFiltersOrderColumn,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BestPracticesFilters")
@@ -100,7 +102,7 @@ class BestPracticesFilters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         skip = d.pop("skip", UNSET)
 

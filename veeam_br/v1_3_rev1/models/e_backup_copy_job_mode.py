@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EBackupCopyJobMode(str, Enum):
+class EBackupCopyJobMode(StrEnum):
     IMMEDIATE = "Immediate"
     PERIODIC = "Periodic"
 

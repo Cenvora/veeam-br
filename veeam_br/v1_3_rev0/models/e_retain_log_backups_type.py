@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ERetainLogBackupsType(str, Enum):
+class ERetainLogBackupsType(StrEnum):
     KEEPONLYDAYS = "KeepOnlyDays"
     UNTILBACKUPDELETED = "untilBackupDeleted"
 

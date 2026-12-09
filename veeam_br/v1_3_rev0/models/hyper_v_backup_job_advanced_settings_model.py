@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,8 +11,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.active_full_settings_model import ActiveFullSettingsModel
-    from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-    from ..models.backup_job_advanced_settings_hyper_v_model import BackupJobAdvancedSettingsHyperVModel
+    from ..models.backup_health_check_settings_models import (
+        BackupHealthCheckSettingsModels,
+    )
+    from ..models.backup_job_advanced_settings_hyper_v_model import (
+        BackupJobAdvancedSettingsHyperVModel,
+    )
     from ..models.backup_storage_setting_model import BackupStorageSettingModel
     from ..models.full_backup_maintenance_model import FullBackupMaintenanceModel
     from ..models.job_scripts_settings_model import JobScriptsSettingsModel
@@ -114,10 +118,14 @@ class HyperVBackupJobAdvancedSettingsModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_full_settings_model import ActiveFullSettingsModel
-        from ..models.backup_health_check_settings_models import BackupHealthCheckSettingsModels
-        from ..models.backup_job_advanced_settings_hyper_v_model import BackupJobAdvancedSettingsHyperVModel
+        from ..models.backup_health_check_settings_models import (
+            BackupHealthCheckSettingsModels,
+        )
+        from ..models.backup_job_advanced_settings_hyper_v_model import (
+            BackupJobAdvancedSettingsHyperVModel,
+        )
         from ..models.backup_storage_setting_model import BackupStorageSettingModel
         from ..models.full_backup_maintenance_model import FullBackupMaintenanceModel
         from ..models.job_scripts_settings_model import JobScriptsSettingsModel
@@ -153,7 +161,9 @@ class HyperVBackupJobAdvancedSettingsModel:
         if isinstance(_full_backup_maintenance, Unset):
             full_backup_maintenance = UNSET
         else:
-            full_backup_maintenance = FullBackupMaintenanceModel.from_dict(_full_backup_maintenance)
+            full_backup_maintenance = FullBackupMaintenanceModel.from_dict(
+                _full_backup_maintenance
+            )
 
         _storage_data = d.pop("storageData", UNSET)
         storage_data: BackupStorageSettingModel | Unset

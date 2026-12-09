@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -52,8 +52,10 @@ class HvRestoreTargetDatastoresSpec:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.hv_restore_target_datastore_spec import HvRestoreTargetDatastoreSpec
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.hv_restore_target_datastore_spec import (
+            HvRestoreTargetDatastoreSpec,
+        )
 
         d = dict(src_dict)
         configuration_files_path = d.pop("configurationFilesPath", UNSET)
@@ -63,7 +65,9 @@ class HvRestoreTargetDatastoresSpec:
         if _disk_mappings is not UNSET:
             disk_mappings = []
             for disk_mappings_item_data in _disk_mappings:
-                disk_mappings_item = HvRestoreTargetDatastoreSpec.from_dict(disk_mappings_item_data)
+                disk_mappings_item = HvRestoreTargetDatastoreSpec.from_dict(
+                    disk_mappings_item_data
+                )
 
                 disk_mappings.append(disk_mappings_item)
 

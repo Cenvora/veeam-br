@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EOptionalComponentType(str, Enum):
+class EOptionalComponentType(StrEnum):
     CATALYSTSDK = "CatalystSdk"
     CIFSGATEWAY = "CifsGateway"
     DDBOOSTSDK = "DDBoostSdk"

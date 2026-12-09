@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EEntraIdTenantGroupSortingProperty(str, Enum):
+class EEntraIdTenantGroupSortingProperty(StrEnum):
     ARCHIVED = "archived"
     DESCRIPTION = "description"
     DISPLAYNAME = "displayName"

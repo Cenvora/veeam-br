@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.e_software_appliance_event_severity import ESoftwareApplianceEventSeverity
 from ..types import UNSET, Unset
@@ -89,7 +88,7 @@ class SoftwareApplianceEventModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -107,7 +106,7 @@ class SoftwareApplianceEventModel:
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         created_by = d.pop("createdBy", UNSET)
 
@@ -116,7 +115,7 @@ class SoftwareApplianceEventModel:
         if isinstance(_received_time, Unset):
             received_time = UNSET
         else:
-            received_time = isoparse(_received_time)
+            received_time = datetime.datetime.fromisoformat(_received_time)
 
         _severity = d.pop("severity", UNSET)
         severity: ESoftwareApplianceEventSeverity | Unset
