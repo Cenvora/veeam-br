@@ -57,7 +57,7 @@ def test_dotted_path_resolves_operation():
 def test_unknown_operation_raises():
     vc = make_client()
     with pytest.raises(ModuleNotFoundError):
-        vc.api("repositories").no_such_operation
+        _ = vc.api("repositories").no_such_operation
 
 
 @pytest.mark.parametrize(

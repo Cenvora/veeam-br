@@ -11,13 +11,13 @@ referenced parent schemas when present. The modified content is written to the
 specified output file and the input file is not modified.
 """
 
-import sys
 import json
+import sys
 from pathlib import Path
 
 try:
     import yaml
-except Exception:
+except ImportError:
     yaml = None
 
 
@@ -45,7 +45,7 @@ def dump_file(data, path: Path):
 
 def find_schemas_used_in_allof(schemas):
     schemas_in_allof = set()
-    for name, schema in (schemas or {}).items():
+    for schema in (schemas or {}).values():
         if isinstance(schema, dict) and "allOf" in schema:
             for item in schema["allOf"]:
                 if isinstance(item, dict) and "$ref" in item:
