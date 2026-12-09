@@ -13,8 +13,15 @@ def repo_root() -> Path:
 
 
 @pytest.fixture(scope="session")
-def rev2_schema() -> dict:
-    """The fixed OpenAPI schema the 1.3-rev2 SDK was generated from."""
-    path = SCHEMA_DIR / "vbr_rest_1.3-rev2_fixed.json"
-    with path.open(encoding="utf-8") as fh:
-        return json.load(fh)
+def load_schema():
+    """Load the fixed OpenAPI schema a version's SDK was generated from."""
+    cache: dict[str, dict] = {}
+
+    def load(version: str) -> dict:
+        if version not in cache:
+            path = SCHEMA_DIR / f"vbr_rest_{version}_fixed.json"
+            with path.open(encoding="utf-8") as fh:
+                cache[version] = json.load(fh)
+        return cache[version]
+
+    return load

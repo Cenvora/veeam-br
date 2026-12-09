@@ -3,4 +3,5 @@ VERSION_TO_PACKAGE = {
     "1.3-rev0": "veeam_br.v1_3_rev0",
     "1.3-rev1": "veeam_br.v1_3_rev1",
     "1.3-rev2": "veeam_br.v1_3_rev2",
+    "1.3-rev3": "veeam_br.v1_3_rev3",
 }

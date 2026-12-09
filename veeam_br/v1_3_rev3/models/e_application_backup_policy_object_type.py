@@ -1,0 +1,17 @@
+from enum import Enum
+
+
+class EApplicationBackupPolicyObjectType(str, Enum):
+    CLUSTER = "Cluster"
+    COMPUTERLINUX = "ComputerLinux"
+    COMPUTERWINDOWS = "ComputerWindows"
+    ORACLEDATABASE = "OracleDatabase"
+    ORACLEHOME = "OracleHome"
+    PROTECTIONGROUP = "ProtectionGroup"
+    SAPDATABASE = "SapDatabase"
+    SAPSYSTEM = "SapSystem"
+    SQLDATABASE = "SqlDatabase"
+    SQLINSTANCE = "SqlInstance"
+
+    def __str__(self) -> str:
+        return str(self.value)

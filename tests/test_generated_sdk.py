@@ -53,21 +53,13 @@ def test_repositories_namespace_resolves(version, package):
     assert callable(mod.asyncio)
 
 
-def test_rev2_operation_modules_match_schema(rev2_schema):
-    """Every tagged operation in the schema has a generated module, except the
-    binary-response endpoints openapi-python-client cannot model."""
-    package = VERSION_TO_PACKAGE["1.3-rev2"]
-
-    # Responses use content types (efi.iso / zip / x-tar) the generator omits.
-    known_omissions = {
-        ("backupObjects", "createRecoveryMedia"),
-        ("recoveryMedia", "downloadRecoveryMedia"),
-        ("agents", "generateProtectionGroupPackages"),
-        ("agents", "createDiscoveredComputerRecoveryMedia"),
-    }
+@pytest.mark.parametrize("version", ["1.3-rev2", "1.3-rev3"])
+def test_operation_modules_match_schema(version, load_schema):
+    """Every tagged operation in the schema has a generated module."""
+    package = VERSION_TO_PACKAGE[version]
 
     missing = []
-    for path, methods in rev2_schema["paths"].items():
+    for path, methods in load_schema(version)["paths"].items():
         for method, operation in methods.items():
             if method not in {"get", "post", "put", "patch", "delete"}:
                 continue
@@ -75,10 +67,7 @@ def test_rev2_operation_modules_match_schema(rev2_schema):
             operation_id = operation.get("operationId")
             if not tags or not operation_id:
                 continue
-            tag = tags[0]
-            if (tag, operation_id) in known_omissions:
-                continue
-            module = f"{package}.api.{_snake(tag)}.{_snake(operation_id)}"
+            module = f"{package}.api.{_snake(tags[0])}.{_snake(operation_id)}"
             if not _importable(module):
                 missing.append(f"{method.upper()} {path} -> {module}")
 
