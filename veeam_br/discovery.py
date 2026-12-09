@@ -94,7 +94,7 @@ async def _serves(client, base_url: str, version: str, timeout: float):
                 return version
             _LOGGER.debug("%s returned HTTP %s", url, response.status_code)
             return None
-    except Exception as err:
+    except httpx2.HTTPError as err:
         _LOGGER.debug("%s did not answer: %s", url, err)
         return None
 
@@ -198,7 +198,9 @@ async def detect_rest_api(
         if owns_client:
             await client.aclose()
 
-    answered = {(port, version) for (port, version), result in zip(attempts, results) if isinstance(result, str)}
+    answered = {
+        (port, version) for (port, version), result in zip(attempts, results, strict=True) if isinstance(result, str)
+    }
     if not answered:
         _LOGGER.debug("Nothing answered on %s across ports %s", host, list(ports))
         return None

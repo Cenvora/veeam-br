@@ -15,10 +15,6 @@ from .exceptions import VeeamAuthenticationError, VeeamSessionError
 # indefinitely.
 DEFAULT_TIMEOUT = 30.0
 
-# Failures to reach the server at all. These say nothing about the credentials, so they
-# must not trigger a password fallback or be reported as an authentication error.
-# asyncio.TimeoutError is only an alias of TimeoutError from 3.11.
-_TRANSPORT_ERRORS = (httpx2.HTTPError, OSError, TimeoutError, asyncio.TimeoutError)
 
 # ----------------------------
 # helpers
@@ -195,20 +191,14 @@ class VeeamClient:
         errors propagate unchanged.
         """
         async with self._auth_guard():
-            Client = getattr(importlib.import_module(f"{self.package}.client"), "Client")
-            AuthenticatedClient = getattr(importlib.import_module(f"{self.package}.client"), "AuthenticatedClient")
+            Client = importlib.import_module(f"{self.package}.client").Client
+            AuthenticatedClient = importlib.import_module(f"{self.package}.client").AuthenticatedClient
 
             login_mod = importlib.import_module(f"{self.package}.api.login.create_token")
-            create_token = getattr(login_mod, "asyncio")
+            create_token = login_mod.asyncio
 
-            TokenLoginSpec = getattr(
-                importlib.import_module(f"{self.package}.models.token_login_spec"),
-                "TokenLoginSpec",
-            )
-            ELoginGrantType = getattr(
-                importlib.import_module(f"{self.package}.models.e_login_grant_type"),
-                "ELoginGrantType",
-            )
+            TokenLoginSpec = importlib.import_module(f"{self.package}.models.token_login_spec").TokenLoginSpec
+            ELoginGrantType = importlib.import_module(f"{self.package}.models.e_login_grant_type").ELoginGrantType
 
             # unauthenticated client; replacing it closes whatever it supersedes
             await self._replace_client(
@@ -297,40 +287,33 @@ class VeeamClient:
             return
 
         login_mod = importlib.import_module(f"{self.package}.api.login.create_token")
-        create_token = getattr(login_mod, "asyncio")
+        create_token = login_mod.asyncio
 
-        TokenLoginSpec = getattr(
-            importlib.import_module(f"{self.package}.models.token_login_spec"),
-            "TokenLoginSpec",
-        )
-        ELoginGrantType = getattr(
-            importlib.import_module(f"{self.package}.models.e_login_grant_type"),
-            "ELoginGrantType",
-        )
+        TokenLoginSpec = importlib.import_module(f"{self.package}.models.token_login_spec").TokenLoginSpec
+        ELoginGrantType = importlib.import_module(f"{self.package}.models.e_login_grant_type").ELoginGrantType
 
-        AuthenticatedClient = getattr(importlib.import_module(f"{self.package}.client"), "AuthenticatedClient")
+        AuthenticatedClient = importlib.import_module(f"{self.package}.client").AuthenticatedClient
 
         # Try the refresh grant first, then fall back to the password grant. A refresh
         # token expires or is revoked server-side, and the server reports that by
         # *returning* an Error rather than raising — so a non-token result has to fall
         # back just like an exception does, or every later call uses a stale token.
         #
-        # Transport errors are the exception: the server was not reached, so the refresh
-        # token may still be good, and a password login would only fail the same way.
-        token = None
+        # A response the generated parser cannot read (VBR sends a rejected token back
+        # with an empty body) falls back too. Transport errors are not caught: the server
+        # was not reached, so the refresh token may still be good, and a password login
+        # would only fail the same way. Anything else is a bug and surfaces as one.
+        body = TokenLoginSpec(
+            grant_type=ELoginGrantType.REFRESH_TOKEN,
+            refresh_token=self._refresh_token,
+        )
         try:
-            body = TokenLoginSpec(
-                grant_type=ELoginGrantType.REFRESH_TOKEN,
-                refresh_token=self._refresh_token,
-            )
             token = await create_token(
                 client=self._client,
                 body=body,
                 x_api_version=self.api_version,
             )
-        except _TRANSPORT_ERRORS:
-            raise
-        except Exception:
+        except (ValueError, KeyError, TypeError):
             token = None
 
         if not _is_token(token):
@@ -379,7 +362,7 @@ class VeeamClient:
             kwargs["x_api_version"] = self.api_version
 
         try:
-            return await fn(client=self._client, *args, **kwargs)
+            return await fn(*args, client=self._client, **kwargs)
         except JSONDecodeError as err:
             # VBR answers a rejected token with an empty body, which the generated parser
             # reports as "Expecting value: line 1 column 1 (char 0)" — the same error from
