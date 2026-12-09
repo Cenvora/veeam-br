@@ -27,5 +27,6 @@ def test_schemas_are_present(version, package, repo_root):
         assert path.is_file(), f"missing {path.name}"
 
 
-def test_rev2_is_supported():
-    assert "1.3-rev2" in VERSION_TO_PACKAGE
+@pytest.mark.parametrize("version", ["1.3-rev2", "1.3-rev3"])
+def test_version_is_supported(version):
+    assert version in VERSION_TO_PACKAGE

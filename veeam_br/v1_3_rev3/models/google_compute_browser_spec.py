@@ -1,0 +1,98 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..models.e_cloud_service_type import ECloudServiceType
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.google_compute_browser_filters import GoogleComputeBrowserFilters
+
+
+T = TypeVar("T", bound="GoogleComputeBrowserSpec")
+
+
+@_attrs_define
+class GoogleComputeBrowserSpec:
+    """Google Compute Engine settings.
+
+    Attributes:
+        credentials_id (UUID): ID of the object storage account (for browsing either storage or compute infrastructure).
+            To get the ID, run the [Get All Cloud Credentials](Credentials#operation/GetAllCloudCreds) request.
+        service_type (ECloudServiceType): Type of cloud service.
+        filters (GoogleComputeBrowserFilters | Unset): Google Compute Engine hierarchy filters. Using the filters
+            reduces not only the number of records in the response body but also the response time.
+    """
+
+    credentials_id: UUID
+    service_type: ECloudServiceType
+    filters: GoogleComputeBrowserFilters | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        credentials_id = str(self.credentials_id)
+
+        service_type = self.service_type.value
+
+        filters: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.filters, Unset):
+            filters = self.filters.to_dict()
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "credentialsId": credentials_id,
+                "serviceType": service_type,
+            }
+        )
+        if filters is not UNSET:
+            field_dict["filters"] = filters
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.google_compute_browser_filters import GoogleComputeBrowserFilters
+
+        d = dict(src_dict)
+        credentials_id = UUID(d.pop("credentialsId"))
+
+        service_type = ECloudServiceType(d.pop("serviceType"))
+
+        _filters = d.pop("filters", UNSET)
+        filters: GoogleComputeBrowserFilters | Unset
+        if isinstance(_filters, Unset):
+            filters = UNSET
+        else:
+            filters = GoogleComputeBrowserFilters.from_dict(_filters)
+
+        google_compute_browser_spec = cls(
+            credentials_id=credentials_id,
+            service_type=service_type,
+            filters=filters,
+        )
+
+        google_compute_browser_spec.additional_properties = d
+        return google_compute_browser_spec
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

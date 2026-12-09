@@ -28,6 +28,11 @@ This project is an independent, open source Python client for the Veeam Backup &
   </thead>
   <tbody>
     <tr>
+      <td>13.2</td>
+      <td>1.3-rev3</td>
+      <td style="text-align:center;">&#9989;</td>
+    </tr>
+    <tr>
       <td>13.1.0.411</td>
       <td>1.3-rev2</td>
       <td style="text-align:center;">&#9989;</td>
