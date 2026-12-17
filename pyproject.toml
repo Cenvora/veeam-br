@@ -1,0 +1,35 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "veeam-br"
+description = "Async Python SDK for the Veeam Backup & Replication REST API (Rust core)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dynamic = ["version"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Cenvora/veeam-br"
+
+[tool.maturin]
+manifest-path = "crates/veeam-br-py/Cargo.toml"
+python-source = "python"
+module-name = "veeam_br._core"
+features = ["pyo3/extension-module"]
+include = [{ path = "python/veeam_br/py.typed", format = ["sdist", "wheel"] }]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/veeam-br-core", "crates/veeam-br-py", "crates/veeam-br-ffi"]
+
+[workspace.package]
+version = "1.0.0-alpha.1"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/Cenvora/veeam-br"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+opt-level = "s"
