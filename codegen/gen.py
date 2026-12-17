@@ -1,6 +1,6 @@
 """Generate every language's API surface from specs/vbr_rest_*.json.
 
-Adding a Veeam release is: drop its (fixed) spec into specs/, run this script, commit.
+Adding a Veeam release is: drop its spec (as downloaded from the server) into specs/, run this script, commit.
 
 The specs are merged into ONE operation table instead of one client per version:
 VBR's REST API is close to additive between revisions, so each operation (and each
