@@ -47,7 +47,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install ruff ty
+      - run: pip install ruff ty pytest  # ty resolves the test imports
       - run: ruff format --check .
       - run: ruff check .
       # Settings in pyproject.toml; covers the hand-written code and the generated stubs.
