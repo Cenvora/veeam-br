@@ -16,7 +16,7 @@ One Rust core with Python and Go wrappers for the Veeam Backup & Replication RES
 This project is an independent, open source client for the Veeam Backup & Replication <a href="https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/SectionAbout">REST API</a>. It is not affiliated with, endorsed by, or sponsored by Veeam Software.
 <!-- Summary -->
 
-> **Pre-release (1.0.0-alpha.1).** This repository replaces [veeam-br-python](https://github.com/Cenvora/veeam-br-python) and the separate Go SDK. The PyPI package keeps the name `veeam-br`, and the 0.x releases stay on the old code. [DESIGN.md](DESIGN.md) explains why, and what changes in 1.0.
+> **1.0.** This repository replaces [veeam-br-python](https://github.com/Cenvora/veeam-br-python) and the separate Go SDK. The PyPI package keeps the name `veeam-br`; pin `veeam-br<1` to stay on the 0.x code. [DESIGN.md](DESIGN.md) explains why, and what changes in 1.0.
 
 ## Why one core
 
@@ -63,7 +63,7 @@ To do it locally instead, put the spec in `specs/`, run `python codegen/gen.py` 
 
 ### From PyPI
 ```sh
-pip install --pre veeam-br    # 1.0 pre-releases; plain `pip install veeam-br` still gets 0.x
+pip install veeam-br
 ```
 
 ### Go

@@ -48,12 +48,7 @@ go/vbr                      Client over purego; operations.go (generated Op* con
 
 - Binary and multipart operations (file downloads and uploads) return `Unsupported`.
 - A Go `context` is checked before a call but does not cancel a request already in flight.
-- Go users need the native library. Options:
-  - a release download (simplest), or
-  - a `go:embed` of each platform's library, extracted on first use (zero setup, a bigger module).
-
-  To decide before 1.0.
-- `maturin` couldn't build a wheel on the prototype machine (its cargo metadata step fails to start cargo). The extension was built with `cargo build` and tested from the source tree. Wheels should be built in CI (`maturin-action`), which the release workflow needs anyway.
+- Go users need the native library, which each GitHub release attaches per platform. A `go:embed` of every platform's library (zero setup, a bigger module) is still an option for later.
 - Token refresh is implemented but only exercised by the mock tests, not by a real VBR server yet.
 
 ## Migration (breaking: 1.0)
