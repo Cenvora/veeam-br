@@ -155,7 +155,7 @@ Generated stubs type every method, argument and result. Responses and request bo
 from veeam_br import models
 
 jobs: list[models.JobModel] = await vbr.get_all_jobs_all(type_filter="Backup")
-spec = models.JobStartSpec(performActiveFull=False)   # a plain dict at runtime
+spec = models.JobStartSpec(performActiveFull=False)  # a plain dict at runtime
 ```
 
 Keys keep the server's camelCase (`job["lastRun"]`), and dates, UUIDs and enums stay strings, exactly as they arrive. You can also call any operation by name: `await vbr.call("GetAllJobs", {"typeFilter": "Backup"})`.
