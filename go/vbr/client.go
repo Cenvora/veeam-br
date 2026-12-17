@@ -43,7 +43,8 @@ type Config struct {
 }
 
 // Error is any failure reported by the core. Kind is one of api, auth,
-// not_in_version, unsupported, argument, transport or other.
+// session (rejected even after a fresh login), not_in_version, unsupported,
+// argument, transport or other.
 type Error struct {
 	Kind    string `json:"kind"`
 	Message string `json:"message"`
@@ -54,15 +55,17 @@ type Error struct {
 func (e *Error) Error() string { return e.Message }
 
 var lib struct {
-	once     sync.Once
-	err      error
-	free     func(*byte)
-	info     func() *byte
-	connect  func(string) *byte
-	call     func(uint64, string, string, string) *byte
-	callAll  func(uint64, string, string) *byte
-	logout   func(uint64) *byte
-	closeCli func(uint64)
+	once       sync.Once
+	err        error
+	free       func(*byte)
+	info       func() *byte
+	connect    func(string) *byte
+	call       func(uint64, string, string, string) *byte
+	callAll    func(uint64, string, string) *byte
+	logout     func(uint64) *byte
+	closeCli   func(uint64)
+	detectVer  func(string, string) *byte
+	detectREST func(string, string, string) *byte
 }
 
 func load() error {
@@ -92,6 +95,8 @@ func load() error {
 		purego.RegisterLibFunc(&lib.callAll, h, "vbr_call_all")
 		purego.RegisterLibFunc(&lib.logout, h, "vbr_logout")
 		purego.RegisterLibFunc(&lib.closeCli, h, "vbr_close")
+		purego.RegisterLibFunc(&lib.detectVer, h, "vbr_detect_api_version")
+		purego.RegisterLibFunc(&lib.detectREST, h, "vbr_detect_rest_api")
 	})
 	return lib.err
 }
@@ -171,7 +176,7 @@ func Connect(ctx context.Context, cfg Config) (*Client, error) {
 		"username":     cfg.Username,
 		"password":     cfg.Password,
 		"verify_tls":   !cfg.InsecureSkipVerify,
-		"timeout_secs": max(1, int(timeout.Seconds())),
+		"timeout_secs": timeout.Seconds(),
 	}
 	if cfg.APIVersion != "" {
 		conf["api_version"] = cfg.APIVersion

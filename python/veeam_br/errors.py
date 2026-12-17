@@ -23,10 +23,18 @@ class TransportError(VeeamError):
     """The server could not be reached, or its API version could not be detected."""
 
 
-class AuthError(VeeamError):
+class AuthError(VeeamError, PermissionError):
     """Login or token refresh was rejected."""
 
     def __init__(self, message: str, status: int) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+class SessionError(VeeamError, PermissionError):
+    """The server rejected a request even after a fresh login (session revoked)."""
+
+    def __init__(self, message: str, status: int = 401) -> None:
         super().__init__(message)
         self.status = status
 

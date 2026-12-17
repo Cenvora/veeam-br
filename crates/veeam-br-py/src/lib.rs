@@ -24,6 +24,7 @@ fn to_py(err: core::Error) -> PyErr {
                 core::Error::Auth { status, .. } => {
                     errors.getattr("AuthError")?.call1((msg, *status))?
                 }
+                core::Error::Session { .. } => errors.getattr("SessionError")?.call1((msg, 401))?,
                 core::Error::NotInVersion { .. } => {
                     errors.getattr("NotInVersionError")?.call1((msg,))?
                 }
@@ -63,7 +64,7 @@ struct Client {
 #[pymethods]
 impl Client {
     #[staticmethod]
-    #[pyo3(signature = (base_url, username, password, *, api_version=None, verify_tls=true, ca_pem=None, timeout=30))]
+    #[pyo3(signature = (base_url, username, password, *, api_version=None, verify_tls=true, ca_pem=None, timeout=30.0))]
     #[allow(clippy::too_many_arguments)]
     fn connect<'py>(
         py: Python<'py>,
@@ -73,7 +74,7 @@ impl Client {
         api_version: Option<String>,
         verify_tls: bool,
         ca_pem: Option<String>,
-        timeout: u64,
+        timeout: f64,
     ) -> PyResult<Bound<'py, PyAny>> {
         let config = core::Config {
             base_url,
@@ -186,11 +187,63 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
     Ok(list)
 }
 
+fn probe_options(verify_tls: bool, ca_pem: Option<String>, timeout: f64) -> core::ProbeOptions {
+    core::ProbeOptions {
+        verify_tls,
+        ca_pem,
+        timeout_secs: timeout,
+    }
+}
+
+/// `await detect_api_version(base_url)`: the newest API version the server
+/// serves, or `None` when nothing answers.
+#[pyfunction]
+#[pyo3(signature = (base_url, *, verify_tls=true, ca_pem=None, timeout=8.0))]
+fn detect_api_version(
+    py: Python<'_>,
+    base_url: String,
+    verify_tls: bool,
+    ca_pem: Option<String>,
+    timeout: f64,
+) -> PyResult<Bound<'_, PyAny>> {
+    let opts = probe_options(verify_tls, ca_pem, timeout);
+    pyo3_async_runtimes::tokio::future_into_py(py, async move {
+        let found = core::detect_api_version(&base_url, &opts)
+            .await
+            .map_err(to_py)?;
+        Ok(found.map(|v| v.to_string()))
+    })
+}
+
+/// `await detect_rest_api(host)`: `(port, api_version)` for the first port in
+/// `ports` that serves the REST API, or `None`.
+#[pyfunction]
+#[pyo3(signature = (host, *, ports=None, verify_tls=true, ca_pem=None, timeout=8.0))]
+fn detect_rest_api(
+    py: Python<'_>,
+    host: String,
+    ports: Option<Vec<u16>>,
+    verify_tls: bool,
+    ca_pem: Option<String>,
+    timeout: f64,
+) -> PyResult<Bound<'_, PyAny>> {
+    let opts = probe_options(verify_tls, ca_pem, timeout);
+    let ports = ports.unwrap_or_default();
+    pyo3_async_runtimes::tokio::future_into_py(py, async move {
+        let found = core::detect_rest_api(&host, &ports, &opts)
+            .await
+            .map_err(to_py)?;
+        Ok(found.map(|ep| (ep.port, ep.api_version.to_string())))
+    })
+}
+
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Client>()?;
     m.add_function(wrap_pyfunction!(known_versions, m)?)?;
     m.add_function(wrap_pyfunction!(operations, m)?)?;
+    m.add_function(wrap_pyfunction!(detect_api_version, m)?)?;
+    m.add_function(wrap_pyfunction!(detect_rest_api, m)?)?;
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     Ok(())
 }

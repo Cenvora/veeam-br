@@ -255,8 +255,15 @@ def gen_go(ops: dict[str, Op], versions: list) -> str:
         "// Operation ids accepted by Client.Call.",
         "const (",
     ]
-    for op in sorted(ops.values(), key=lambda o: o.op_id):
-        out.append(f"\t{go_name(op.op_id)} = {json.dumps(op.op_id)} // {op.method} {op.path} (API {version_str(op.since)}+)")
+    rows = [
+        (go_name(op.op_id), json.dumps(op.op_id), f"{op.method} {op.path} (API {version_str(op.since)}+)")
+        for op in sorted(ops.values(), key=lambda o: o.op_id)
+    ]
+    # Pad the columns the way gofmt aligns them, so the file needs no formatting pass.
+    name_w = max(len(n) for n, _, _ in rows)
+    value_w = max(len(v) for _, v, _ in rows)
+    for name, value, comment in rows:
+        out.append(f"\t{name:<{name_w}} = {value:<{value_w}} // {comment}")
     out += [")", ""]
     return "\n".join(out)
 

@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 import veeam_br
-from veeam_br import ApiError, ArgumentError, NotInVersionError, VeeamClient
+from veeam_br import ApiError, ArgumentError, NotInVersionError, SessionError, VeeamClient
 
 JOBS = [{"id": f"j{i}", "name": f"job {i}"} for i in range(5)]
 
@@ -46,7 +46,11 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(url.query).items()}
         self.log.append(("GET", self.path, dict(self.headers)))
-        if url.path == "/api/v1/jobs":
+        if url.path in ("/swagger/v1.2-rev1/swagger.json", "/swagger/v1.3-rev1/swagger.json"):
+            self._send(200, {})
+        elif url.path == "/api/v1/jobs/revoked":
+            self._send(401, {"errorCode": "Unauthorized", "message": "session revoked"})
+        elif url.path == "/api/v1/jobs":
             skip, limit = int(q.get("skip", 0)), int(q.get("limit", 200))
             page = JOBS[skip : skip + min(limit, 2)]  # server caps pages at 2
             self._send(200, {"data": page, "pagination": {"total": len(JOBS), "count": len(page), "skip": skip, "limit": limit}})
@@ -136,3 +140,33 @@ async def test_context_manager_logs_out(server):
     async with await connect(server) as vbr:
         await vbr.get_job("j0")
     assert ("POST", "/api/oauth2/logout") == Handler.log[-1][:2]
+
+
+async def test_detect_api_version(server):
+    assert await veeam_br.detect_api_version(server) == "1.3-rev1"
+    # Nothing listening: None, not an error.
+    assert await veeam_br.detect_api_version("http://127.0.0.1:9", timeout=2) is None
+    with pytest.raises(ArgumentError):
+        await veeam_br.detect_api_version("ftp://vbr")
+
+
+async def test_detect_rest_api_none_and_endpoint_shape():
+    assert await veeam_br.detect_rest_api("127.0.0.1", ports=[9], timeout=2) is None
+    ep = veeam_br.RestApiEndpoint(443, "1.3-rev3")
+    assert ep.base_url_suffix == ":443" and ep.port == 443
+    with pytest.raises(ArgumentError):
+        await veeam_br.detect_rest_api("vbr/x")
+
+
+async def test_connect_detects_version(server):
+    async with await VeeamClient.connect(server, "svc", "pw", timeout=5.5) as vbr:
+        assert vbr.api_version == "1.3-rev1"
+
+
+async def test_second_401_is_session_error(server):
+    vbr = await connect(server)
+    with pytest.raises(SessionError) as exc:
+        await vbr.get_job("revoked")
+    assert isinstance(exc.value, PermissionError)
+    assert exc.value.status == 401
+    assert issubclass(veeam_br.AuthError, PermissionError)

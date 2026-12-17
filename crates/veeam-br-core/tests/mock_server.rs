@@ -2,7 +2,7 @@
 //!
 //! Assumption: `Config::base_url` is a `String` (no `Default` impl, so it is built by hand).
 
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 use veeam_br_core::{Client, Config, Error};
 use wiremock::matchers::{body_string_contains, header, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -15,7 +15,7 @@ fn cfg(uri: &str, version: Option<&str>) -> Config {
         api_version: version.map(str::to_string),
         verify_tls: false,
         ca_pem: None,
-        timeout_secs: 30,
+        timeout_secs: 30.0,
     }
 }
 
@@ -116,7 +116,11 @@ async fn snake_case_names_work() {
         .await
         .unwrap();
     let res = client
-        .call("get_all_jobs", &params(&[("name_filter", json!("x"))]), None)
+        .call(
+            "get_all_jobs",
+            &params(&[("name_filter", json!("x"))]),
+            None,
+        )
         .await
         .unwrap();
     assert!(res.to_string().contains("job-1"), "unexpected body: {res}");
@@ -204,7 +208,11 @@ async fn api_error_parsed() {
         .unwrap_err();
 
     match err {
-        Error::Api { status, code, message } => {
+        Error::Api {
+            status,
+            code,
+            message,
+        } => {
             assert_eq!(code, "NotFound");
             assert_eq!(status, 404);
             assert_eq!(message, "gone");
@@ -323,6 +331,34 @@ async fn retry_on_401_refreshes() {
 }
 
 #[tokio::test]
+async fn second_401_is_session_error() {
+    let server = MockServer::start().await;
+    mount_token(&server, "t1").await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/jobs/j1"))
+        .respond_with(ResponseTemplate::new(401).set_body_json(json!({
+            "errorCode": "Unauthorized",
+            "message": "session revoked"
+        })))
+        .expect(2)
+        .mount(&server)
+        .await;
+
+    let client = Client::connect(cfg(&server.uri(), Some("1.3-rev3")))
+        .await
+        .unwrap();
+    let err = client
+        .call("GetJob", &params(&[("id", json!("j1"))]), None)
+        .await
+        .unwrap_err();
+    assert!(
+        matches!(&err, Error::Session { message } if message == "session revoked"),
+        "got {err:?}"
+    );
+    assert_eq!(err.status(), Some(401));
+}
+
+#[tokio::test]
 async fn bad_password_is_auth_error() {
     let server = MockServer::start().await;
 
@@ -339,7 +375,10 @@ async fn bad_password_is_auth_error() {
     let err = Client::connect(cfg(&server.uri(), Some("1.3-rev3")))
         .await
         .unwrap_err();
-    assert!(matches!(err, Error::Auth { status: 400, .. }), "got {err:?}");
+    assert!(
+        matches!(err, Error::Auth { status: 400, .. }),
+        "got {err:?}"
+    );
 }
 
 #[tokio::test]

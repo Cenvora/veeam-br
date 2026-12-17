@@ -6,6 +6,7 @@
 //! [`Client::call`], which takes and returns JSON.
 
 mod client;
+mod discovery;
 mod error;
 #[rustfmt::skip]
 mod generated;
@@ -13,6 +14,9 @@ mod operation;
 mod version;
 
 pub use client::{Client, Config};
+pub use discovery::{
+    DEFAULT_PORTS, ProbeOptions, RestApiEndpoint, detect_api_version, detect_rest_api,
+};
 pub use error::Error;
 pub use generated::KNOWN_VERSIONS;
 pub use operation::{BodyKind, Operation, Param, ParamLocation, ResponseKind};

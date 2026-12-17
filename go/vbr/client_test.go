@@ -45,7 +45,16 @@ func newMock(t *testing.T) *mock {
 		end := min(skip+2, len(jobs)) // server caps pages at 2
 		send(w, 200, map[string]any{"data": jobs[skip:end], "pagination": map[string]int{"total": len(jobs), "count": end - skip, "skip": skip}})
 	})
+	for _, v := range []string{"1.2-rev1", "1.3-rev1"} {
+		mux.HandleFunc("GET /swagger/v"+v+"/swagger.json", func(w http.ResponseWriter, r *http.Request) {
+			send(w, 200, map[string]any{})
+		})
+	}
 	mux.HandleFunc("GET /api/v1/jobs/{id}", func(w http.ResponseWriter, r *http.Request) {
+		if r.PathValue("id") == "revoked" {
+			send(w, 401, map[string]string{"errorCode": "Unauthorized", "message": "session revoked"})
+			return
+		}
 		if r.Header.Get("x-api-version") == "" || r.Header.Get("Authorization") != "Bearer t1" {
 			send(w, 400, map[string]string{"errorCode": "BadRequest", "message": "missing headers"})
 			return

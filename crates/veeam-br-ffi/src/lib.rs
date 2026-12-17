@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use serde_json::{Map, Value, json};
 use tokio::runtime::Runtime;
-use veeam_br_core::{Client, Config, Error};
+use veeam_br_core::{Client, Config, Error, ProbeOptions};
 
 fn runtime() -> &'static Runtime {
     static RT: OnceLock<Runtime> = OnceLock::new();
@@ -44,6 +44,7 @@ fn error_json(err: &Error) -> Value {
     let kind = match err {
         Error::Api { .. } => "api",
         Error::Auth { .. } => "auth",
+        Error::Session { .. } => "session",
         Error::NotInVersion { .. } => "not_in_version",
         Error::Unsupported(_) => "unsupported",
         Error::Config(_)
@@ -240,4 +241,75 @@ pub extern "C" fn vbr_close(handle: u64) {
         .lock()
         .unwrap_or_else(|p| p.into_inner())
         .remove(&handle);
+}
+
+fn parse_probe(text: Option<&str>) -> Result<ProbeOptions, Value> {
+    match parse_json(text, "options")? {
+        None | Some(Value::Null) => Ok(ProbeOptions::default()),
+        Some(v) => serde_json::from_value(v)
+            .map_err(|e| argument_error(format!("invalid probe options: {e}"))),
+    }
+}
+
+/// Finds the newest API version `base_url` serves. `opts_json` holds the core
+/// `ProbeOptions` fields (`verify_tls`, `ca_pem`, `timeout_secs`) or is null.
+/// Returns `{"ok": "1.3-rev1"}`, or `{"ok": null}` when nothing answers.
+///
+/// # Safety
+/// Each pointer must be null or a valid NUL-terminated string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn vbr_detect_api_version(
+    base_url: *const c_char,
+    opts_json: *const c_char,
+) -> *mut c_char {
+    respond(|| {
+        // SAFETY: forwarded from the caller.
+        let (base_url, opts) = unsafe {
+            (
+                arg(base_url, "base_url")?.unwrap_or(""),
+                parse_probe(arg(opts_json, "options")?)?,
+            )
+        };
+        let found = runtime()
+            .block_on(veeam_br_core::detect_api_version(base_url, &opts))
+            .map_err(|e| error_json(&e))?;
+        Ok(found.map_or(Value::Null, |v| json!(v.to_string())))
+    })
+}
+
+/// Finds which port on `host` serves the REST API, preferring earlier ports in
+/// `ports_json` (a JSON array; null or `[]` means 443 then 9419). Returns
+/// `{"ok": {"port": 443, "api_version": "..."}}`, or `{"ok": null}`.
+///
+/// # Safety
+/// Each pointer must be null or a valid NUL-terminated string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn vbr_detect_rest_api(
+    host: *const c_char,
+    ports_json: *const c_char,
+    opts_json: *const c_char,
+) -> *mut c_char {
+    respond(|| {
+        // SAFETY: forwarded from the caller.
+        let (host, ports, opts) = unsafe {
+            (
+                arg(host, "host")?.unwrap_or(""),
+                parse_json(arg(ports_json, "ports")?, "ports")?,
+                parse_probe(arg(opts_json, "options")?)?,
+            )
+        };
+        let ports: Vec<u16> = match ports {
+            None | Some(Value::Null) => Vec::new(),
+            Some(v) => serde_json::from_value(v).map_err(|e| {
+                argument_error(format!("ports must be an array of port numbers: {e}"))
+            })?,
+        };
+        let found = runtime()
+            .block_on(veeam_br_core::detect_rest_api(host, &ports, &opts))
+            .map_err(|e| error_json(&e))?;
+        Ok(found.map_or(
+            Value::Null,
+            |ep| json!({ "port": ep.port, "api_version": ep.api_version.to_string() }),
+        ))
+    })
 }

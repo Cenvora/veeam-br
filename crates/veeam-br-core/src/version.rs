@@ -18,7 +18,9 @@ impl ApiVersion {
 
     /// The newest version this build knows.
     pub fn latest() -> Self {
-        *crate::generated::KNOWN_VERSIONS.last().expect("at least one spec")
+        *crate::generated::KNOWN_VERSIONS
+            .last()
+            .expect("at least one spec")
     }
 }
 
@@ -32,7 +34,11 @@ impl FromStr for ApiVersion {
     type Err = Error;
 
     fn from_str(s: &str) -> Result<Self, Error> {
-        let bad = || Error::Config(format!("not an API version: {s:?} (expected e.g. 1.3-rev1)"));
+        let bad = || {
+            Error::Config(format!(
+                "not an API version: {s:?} (expected e.g. 1.3-rev1)"
+            ))
+        };
         let s = s.trim().trim_start_matches('v');
         let (head, rev) = s.split_once("-rev").ok_or_else(bad)?;
         let (major, minor) = head.split_once('.').ok_or_else(bad)?;

@@ -19,21 +19,28 @@ from .errors import (
     ArgumentError,
     AuthError,
     NotInVersionError,
+    SessionError,
     TransportError,
     UnsupportedError,
     VeeamError,
 )
+from .discovery import DEFAULT_PORTS, RestApiEndpoint, detect_api_version, detect_rest_api
 
 __all__ = [
+    "DEFAULT_PORTS",
     "KNOWN_VERSIONS",
     "ApiError",
     "ArgumentError",
     "AuthError",
     "NotInVersionError",
+    "RestApiEndpoint",
+    "SessionError",
     "TransportError",
     "UnsupportedError",
     "VeeamClient",
     "VeeamError",
+    "detect_api_version",
+    "detect_rest_api",
 ]
 __version__: str = _core.__version__
 
@@ -79,7 +86,7 @@ class VeeamClient(_Base):
         api_version: str | None = None,
         verify_tls: bool = True,
         ca_pem: str | None = None,
-        timeout: int = 30,
+        timeout: float = 30.0,
     ) -> VeeamClient:
         """Log in. Without ``api_version`` the newest version both sides speak is used."""
         core = await _core.Client.connect(

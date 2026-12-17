@@ -1,13 +1,13 @@
 use std::fmt;
 use std::time::{Duration, Instant};
 
-use futures::future::join_all;
 use reqwest::{Method, StatusCode};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 use tokio::sync::Mutex;
 use url::Url;
 
+use crate::discovery::{build_http, parse_base, served_versions};
 use crate::generated::KNOWN_VERSIONS;
 use crate::operation::{BodyKind, Operation, ParamLocation, ResponseKind};
 use crate::{ApiVersion, Error, Result};
@@ -16,13 +16,12 @@ use crate::{ApiVersion, Error, Result};
 const EXPIRY_MARGIN: Duration = Duration::from_secs(60);
 /// Page size for [`Client::call_all`] when the caller sets none (the spec's default).
 const DEFAULT_PAGE: u64 = 200;
-const DETECT_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// How to reach and log in to one VBR server.
 #[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
-    /// e.g. `https://vbr.example.com:9419`
+    /// e.g. `https://vbr.example.com:443`
     pub base_url: String,
     pub username: String,
     pub password: String,
@@ -35,15 +34,16 @@ pub struct Config {
     /// Extra PEM CA certificate(s) to trust, e.g. the VBR server's own.
     #[serde(default)]
     pub ca_pem: Option<String>,
+    /// Per-request timeout in seconds.
     #[serde(default = "default_timeout")]
-    pub timeout_secs: u64,
+    pub timeout_secs: f64,
 }
 
 fn yes() -> bool {
     true
 }
-fn default_timeout() -> u64 {
-    30
+fn default_timeout() -> f64 {
+    30.0
 }
 
 impl fmt::Debug for Config {
@@ -98,12 +98,12 @@ impl fmt::Debug for Client {
 impl Client {
     /// Build the HTTP client, settle the API version and log in.
     pub async fn connect(config: Config) -> Result<Self> {
-        let base = Url::parse(config.base_url.trim_end_matches('/'))
-            .map_err(|e| Error::Config(format!("base_url: {e}")))?;
-        if !matches!(base.scheme(), "https" | "http") {
-            return Err(Error::Config("base_url must be http(s)".into()));
-        }
-        let http = build_http(&config)?;
+        let base = parse_base(&config.base_url)?;
+        let http = build_http(
+            config.verify_tls,
+            config.ca_pem.as_deref(),
+            config.timeout_secs,
+        )?;
         let version = match config.api_version.as_deref() {
             Some(v) => v.parse()?,
             None => detect_version(&http, &base).await?,
@@ -140,7 +140,16 @@ impl Client {
             // The token was revoked or the server restarted: refresh once and retry.
             self.expire(&token).await;
             let token = self.access_token().await?;
-            self.send(&req, &token).await?
+            let resp = self.send(&req, &token).await?;
+            if resp.status() == StatusCode::UNAUTHORIZED {
+                // A token minted a moment ago was refused: not a credentials problem.
+                let message = match api_error(resp).await {
+                    Error::Api { message, .. } => message,
+                    other => other.to_string(),
+                };
+                return Err(Error::Session { message });
+            }
+            resp
         } else {
             resp
         };
@@ -425,62 +434,24 @@ struct Prepared {
     body: Option<Value>,
 }
 
-fn build_http(config: &Config) -> Result<reqwest::Client> {
-    // ring keeps the build free of cmake/nasm (aws-lc) on every platform we ship.
-    // Its provider lacks post-quantum key exchange, which VBR servers do not offer.
-    #[allow(deprecated)]
-    let _ = rustls::crypto::ring::default_provider().install_default();
-    let mut builder = reqwest::Client::builder()
-        .timeout(Duration::from_secs(config.timeout_secs))
-        .user_agent(concat!("veeam-br-core/", env!("CARGO_PKG_VERSION")))
-        .tls_danger_accept_invalid_certs(!config.verify_tls);
-    if let Some(pem) = &config.ca_pem {
-        for cert in reqwest::Certificate::from_pem_bundle(pem.as_bytes())
-            .map_err(|e| Error::Config(format!("ca_pem: {e}")))?
-        {
-            builder = builder.add_root_certificate(cert);
-        }
-    }
-    builder
-        .build()
-        .map_err(|e| Error::Config(format!("http client: {e}")))
-}
-
 /// The newest version this build knows that the server also serves. VBR has no
 /// version endpoint, but it publishes one Swagger document per version it speaks.
 async fn detect_version(http: &reqwest::Client, base: &Url) -> Result<ApiVersion> {
-    let probes = KNOWN_VERSIONS.iter().map(|v| async move {
-        let mut url = base.clone();
-        url.set_path(&format!(
-            "{}/swagger/v{}/swagger.json",
-            base.path().trim_end_matches('/'),
-            v
-        ));
-        match http.get(url).timeout(DETECT_TIMEOUT).send().await {
-            Ok(r) if r.status().is_success() => Ok(Some(*v)),
-            Ok(_) => Ok(None),
-            Err(e) => Err(e),
-        }
-    });
-    let results = join_all(probes).await;
-    if let Some(v) = results
-        .iter()
-        .filter_map(|r| r.as_ref().ok().copied().flatten())
-        .max()
-    {
+    let (served, error) = served_versions(http, base).await;
+    if let Some(v) = served.into_iter().max() {
         return Ok(v);
     }
-    match results.into_iter().find_map(Result::err) {
-        Some(e) => Err(Error::VersionDetection(e.to_string())),
-        None => Err(Error::VersionDetection(format!(
+    Err(Error::VersionDetection(match error {
+        Some(e) => e.to_string(),
+        None => format!(
             "server serves none of {}; set api_version explicitly",
             KNOWN_VERSIONS
                 .iter()
                 .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(", ")
-        ))),
-    }
+        ),
+    }))
 }
 
 async fn read_response(op: &Operation, resp: reqwest::Response) -> Result<Value> {
