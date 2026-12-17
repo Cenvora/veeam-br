@@ -89,18 +89,20 @@ maturin develop            # builds the Rust core and installs the Python packag
 import asyncio
 from veeam_br import VeeamClient
 
+
 async def main():
     vbr = await VeeamClient.connect(
         "https://vbr.example.com:443",
         "administrator",
         "SuperSecretPassword",
-        verify_tls=False,          # VBR ships a self-signed certificate
+        verify_tls=False,  # VBR ships a self-signed certificate
     )
-    print(vbr.api_version)        # negotiated, e.g. "1.3-rev3"
+    print(vbr.api_version)  # negotiated, e.g. "1.3-rev3"
 
     # use the client...
 
     await vbr.logout()
+
 
 asyncio.run(main())
 ```
@@ -132,7 +134,7 @@ If you don't know the port either, `detect_rest_api` finds both at once. VBR 13.
 ```python
 endpoint = await detect_rest_api("vbr.example.com", verify_tls=False)
 if endpoint:
-    print(endpoint.port, endpoint.api_version)      # e.g. 443 1.3-rev2
+    print(endpoint.port, endpoint.api_version)  # e.g. 443 1.3-rev2
     base_url = f"https://vbr.example.com{endpoint.base_url_suffix}"
 ```
 
@@ -147,7 +149,16 @@ job = await vbr.get_job("6f2c7b1e-...")
 await vbr.start_job("6f2c7b1e-...", body={"performActiveFull": False})
 ```
 
-A generated stub types the method names and arguments, so editors can complete them. You can also call any operation by name: `await vbr.call("GetAllJobs", {"typeFilter": "Backup"})`.
+Generated stubs type every method, argument and result. Responses and request bodies are `TypedDict`s from `veeam_br.models`, and enums are string `Literal`s. A type checker such as [ty](https://github.com/astral-sh/ty) or pyright then catches a misspelt key, a wrong enum value or a bad body before the call is made. At runtime they are still plain dicts, so the typing costs nothing:
+
+```python
+from veeam_br import models
+
+jobs: list[models.JobModel] = await vbr.get_all_jobs_all(type_filter="Backup")
+spec = models.JobStartSpec(performActiveFull=False)   # a plain dict at runtime
+```
+
+Keys keep the server's camelCase (`job["lastRun"]`), and dates, UUIDs and enums stay strings, exactly as they arrive. You can also call any operation by name: `await vbr.call("GetAllJobs", {"typeFilter": "Backup"})`.
 
 #### Pagination
 Every paginated operation has an `_all` twin that follows the pages for you:
@@ -204,6 +215,7 @@ Errors are `*vbr.Error` values. Each has a `Kind`: `api`, `auth`, `session`, `no
 cargo test --workspace                       # Rust core, with a mock VBR server
 cargo build --release -p veeam-br-ffi
 maturin develop && pytest python/tests       # Python
+ruff format --check . && ruff check . && ty check   # Python lint and types
 cd go && VEEAM_BR_LIB=../target/release/libveeam_br.so go test ./...   # Go
 ```
 

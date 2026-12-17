@@ -47,7 +47,5 @@ async def detect_rest_api(
     timeout: float = 8.0,
 ) -> RestApiEndpoint | None:
     """Probe ``ports`` on ``host`` at once; the earliest port that answers wins."""
-    found = await _core.detect_rest_api(
-        host, ports=list(ports), verify_tls=verify_tls, ca_pem=ca_pem, timeout=timeout
-    )
+    found = await _core.detect_rest_api(host, ports=list(ports), verify_tls=verify_tls, ca_pem=ca_pem, timeout=timeout)
     return RestApiEndpoint(*found) if found else None

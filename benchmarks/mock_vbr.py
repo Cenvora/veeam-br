@@ -48,7 +48,7 @@ TOKEN = json.dumps(
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
-    def log_message(self, *a):  # quiet
+    def log_message(self, format, *args):  # noqa: A002  # quiet
         pass
 
     def _send(self, code, body=b"", ctype="application/json"):

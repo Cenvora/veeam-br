@@ -24,14 +24,14 @@ crates/veeam-br-core        Rust client: Config, Client::{connect, call, call_al
   src/generated.rs          operation table (method, path, params, first/last API version)
 crates/veeam-br-py          PyO3 module veeam_br._core (abi3-py310, async through pyo3-async-runtimes)
 crates/veeam-br-ffi         cdylib "veeam_br": a C ABI that passes JSON envelopes, used by Go
-python/veeam_br             VeeamClient (dynamic snake_case methods) and _api.pyi (generated types)
+python/veeam_br             VeeamClient (dynamic snake_case methods), _api.pyi and models.pyi (generated types)
 go/vbr                      Client over purego; operations.go (generated Op* constants)
 ```
 
 ## Key decisions
 
 - **One merged operation table, not one client per version.** Each operation records the API versions that have it, and each query parameter records the version that added it. When a call names an operation or parameter the connected server doesn't support, it fails with `NotInVersion` before any request is sent.
-- **Generic JSON calls instead of generated models.** A call is `call(operation, params, body)` and returns the server's JSON. This is what keeps the package small and the 13.3 work to one file. Types come from the generated stub (Python) and constants (Go). Typed models could be generated later as an optional layer, without touching the core.
+- **Generic JSON calls instead of generated models.** A call is `call(operation, params, body)` and returns the server's JSON. This is what keeps the package small and the 13.3 work to one file. Types come from generated stubs (Python: `_api.pyi` plus `models.pyi`, a `TypedDict` for every schema, merged across all spec versions) and constants (Go). The TypedDicts exist only for type checkers; `models.py` maps each name to `dict` or `str` at runtime, so importing them costs nothing.
 - **Version negotiation.** If `api_version` isn't set, the client probes the server's swagger endpoints and picks the newest version that both sides know.
 - **Errors.** Five categories, identical in all three languages:
   - `Api` (with status and Veeam `errorCode`)
@@ -58,7 +58,8 @@ go/vbr                      Client over purego; operations.go (generated Op* con
 
 ## Migration (breaking: 1.0)
 
-- Responses are dicts and lists, not attrs model objects. Code like `job.name` becomes `job["name"]`.
+- Responses are dicts and lists, not attrs model objects. Code like `job.name` becomes `job["name"]`. The stubs type them as `TypedDict`s (`veeam_br.models`), so a type checker still knows every key; dates, UUIDs and enums stay strings.
+- Errors are raised (`ApiError`, `AuthError`, ...) instead of being returned as an error model, and there is no `UNSET`: a missing optional key is simply absent.
 - Method names follow the spec's operationId in snake_case. The old `api.jobs.get_all_jobs.asyncio(client=...)` call becomes `await vbr.get_all_jobs(...)`.
 - The Home Assistant integrations must pin `veeam-br>=1.0,<2` and update their coordinator code in the same release.
 

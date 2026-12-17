@@ -37,6 +37,22 @@ jobs:
             exit 1
           fi
 
+  python-lint:
+    name: Python (ruff, ty)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install ruff ty
+      - run: ruff format --check .
+      - run: ruff check .
+      # Settings in pyproject.toml; covers the hand-written code and the generated stubs.
+      - run: ty check
+
   rust:
     name: Rust (fmt, clippy, test)
     runs-on: ubuntu-latest

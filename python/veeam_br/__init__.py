@@ -6,7 +6,9 @@ Every operation in the VBR OpenAPI specs is a method named in snake_case::
         jobs = await vbr.get_all_jobs_all(type_filter="Backup")
         job = await vbr.get_job(jobs[0]["id"])
 
-Responses are plain dicts and lists, exactly as the server sends them.
+Responses are plain dicts and lists, exactly as the server sends them. The
+stubs type them as TypedDicts from ``veeam_br.models``, so a type checker knows
+every key; errors are raised as the exceptions in ``veeam_br.errors``.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from . import _core
+from .discovery import DEFAULT_PORTS, RestApiEndpoint, detect_api_version, detect_rest_api
 from .errors import (
     ApiError,
     ArgumentError,
@@ -24,7 +27,6 @@ from .errors import (
     UnsupportedError,
     VeeamError,
 )
-from .discovery import DEFAULT_PORTS, RestApiEndpoint, detect_api_version, detect_rest_api
 
 __all__ = [
     "DEFAULT_PORTS",
@@ -48,6 +50,8 @@ KNOWN_VERSIONS: list[str] = _core.known_versions()
 _OPS: dict[str, dict[str, Any]] = {op["snake"]: op for op in _core.operations()}
 
 if TYPE_CHECKING:
+    from typing_extensions import Self
+
     from ._api import Api as _Base
 else:
     _Base = object
@@ -58,7 +62,7 @@ def _wire_kwargs(op: dict[str, Any], args: tuple, kwargs: dict[str, Any]) -> tup
     positional = op["positional"]
     if len(args) > len(positional):
         raise ArgumentError(f"{op['snake']}() takes {len(positional)} positional arguments")
-    named = dict(zip(positional, args))
+    named = dict(zip(positional, args, strict=False))
     for key, value in kwargs.items():
         if key in named:
             raise ArgumentError(f"{op['snake']}() got multiple values for {key!r}")
@@ -66,7 +70,7 @@ def _wire_kwargs(op: dict[str, Any], args: tuple, kwargs: dict[str, Any]) -> tup
     body = named.pop("body", None)
     # Parameters that clash with Python keywords (id, type, from, body...) carry a
     # trailing underscore in the stub; the wire name has none.
-    params = {k[:-1] if k.endswith("_") else k: v for k, v in named.items() if v is not None}
+    params = {k.removesuffix("_"): v for k, v in named.items() if v is not None}
     return params, body
 
 
@@ -115,25 +119,27 @@ class VeeamClient(_Base):
     async def logout(self) -> None:
         await self._core.logout()
 
-    async def __aenter__(self) -> VeeamClient:
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, *exc: object) -> None:
         await self.logout()
 
     def __getattr__(self, name: str) -> Any:
-        op = _OPS.get(name)
-        if op is not None:
+        core = self._core
+        if (op := _OPS.get(name)) is not None:
+            one: dict[str, Any] = op
 
             async def method(*args: Any, **kwargs: Any) -> Any:
-                params, body = _wire_kwargs(op, args, kwargs)
-                return await self._core.call(op["id"], params, body)
+                params, body = _wire_kwargs(one, args, kwargs)
+                return await core.call(one["id"], params, body)
 
         elif name.endswith("_all") and (op := _OPS.get(name[:-4])) is not None and op["paginated"]:
+            paged: dict[str, Any] = op
 
             async def method(*args: Any, **kwargs: Any) -> Any:
-                params, _ = _wire_kwargs(op, args, kwargs)
-                return await self._core.call_all(op["id"], params)
+                params, _ = _wire_kwargs(paged, args, kwargs)
+                return await core.call_all(paged["id"], params)
 
         else:
             raise AttributeError(f"{type(self).__name__!r} has no operation {name!r}")

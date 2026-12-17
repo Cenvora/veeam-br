@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, ClassVar
 from urllib.parse import parse_qs, urlparse
 
 import pytest
-
 import veeam_br
 from veeam_br import ApiError, ArgumentError, NotInVersionError, SessionError, VeeamClient
 
@@ -16,9 +16,9 @@ JOBS = [{"id": f"j{i}", "name": f"job {i}"} for i in range(5)]
 
 
 class Handler(BaseHTTPRequestHandler):
-    log: list[tuple[str, str, dict]] = []
+    log: ClassVar[list[tuple[str, str, dict]]] = []
 
-    def log_message(self, *args: object) -> None:  # keep pytest output quiet
+    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002  # keep pytest output quiet
         pass
 
     def _send(self, status: int, body: object | None = None) -> None:
@@ -53,7 +53,10 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/api/v1/jobs":
             skip, limit = int(q.get("skip", 0)), int(q.get("limit", 200))
             page = JOBS[skip : skip + min(limit, 2)]  # server caps pages at 2
-            self._send(200, {"data": page, "pagination": {"total": len(JOBS), "count": len(page), "skip": skip, "limit": limit}})
+            self._send(
+                200,
+                {"data": page, "pagination": {"total": len(JOBS), "count": len(page), "skip": skip, "limit": limit}},
+            )
         elif url.path.startswith("/api/v1/jobs/"):
             job_id = url.path.rsplit("/", 1)[1]
             job = next((j for j in JOBS if j["id"] == job_id), None)
@@ -129,9 +132,9 @@ async def test_param_newer_than_server_version(server):
 async def test_argument_errors(server):
     vbr = await connect(server)
     with pytest.raises(ArgumentError):
-        await vbr.get_job()
+        await vbr.get_job()  # ty: ignore[missing-argument]
     with pytest.raises(ArgumentError):
-        await vbr.get_job("a", "b")
+        await vbr.get_job("a", "b")  # ty: ignore[too-many-positional-arguments]
     with pytest.raises(AttributeError):
         vbr.not_an_operation  # noqa: B018
 
@@ -139,7 +142,7 @@ async def test_argument_errors(server):
 async def test_context_manager_logs_out(server):
     async with await connect(server) as vbr:
         await vbr.get_job("j0")
-    assert ("POST", "/api/oauth2/logout") == Handler.log[-1][:2]
+    assert Handler.log[-1][:2] == ("POST", "/api/oauth2/logout")
 
 
 async def test_detect_api_version(server):

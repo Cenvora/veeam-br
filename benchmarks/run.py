@@ -71,7 +71,7 @@ try:
     env_old = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
     env_new = dict(env_old, PYTHONPATH=NEW_PATH)
     res = {"old": {"startup": [], "full": []}, "new": {"startup": [], "full": []}}
-    for i in range(RUNS):
+    for _ in range(RUNS):
         for sdk, py, env in (("old", OLD_PY, env_old), ("new", NEW_PY, env_new)):
             res[sdk]["startup"].append(run(py, env, sdk, base, "startup"))
             res[sdk]["full"].append(run(py, env, sdk, base, "full"))
@@ -89,16 +89,30 @@ rows = [
     ("Install size, package + deps (MB)", old_size, new_size, "{:.1f}"),
     ("Installed files", old_files, new_files, "{:,.0f}"),
     ("Import time (ms)", med("old", "startup", "import_s") * 1e3, med("new", "startup", "import_s") * 1e3, "{:.0f}"),
-    ("Process start to first result (ms)", med("old", "startup", "time_to_first_result_s") * 1e3,
-     med("new", "startup", "time_to_first_result_s") * 1e3, "{:.0f}"),
+    (
+        "Process start to first result (ms)",
+        med("old", "startup", "time_to_first_result_s") * 1e3,
+        med("new", "startup", "time_to_first_result_s") * 1e3,
+        "{:.0f}",
+    ),
     ("RSS after import (MB)", med("old", "startup", "rss_import_mb"), med("new", "startup", "rss_import_mb"), "{:.1f}"),
-    ("RSS after first call (MB)", med("old", "startup", "rss_first_call_mb"), med("new", "startup", "rss_first_call_mb"), "{:.1f}"),
+    (
+        "RSS after first call (MB)",
+        med("old", "startup", "rss_first_call_mb"),
+        med("new", "startup", "rss_first_call_mb"),
+        "{:.1f}",
+    ),
     ("RSS after 400 calls (MB)", med("old", "full", "rss_end_mb"), med("new", "full", "rss_end_mb"), "{:.1f}"),
     ("Peak memory (MB)", med("old", "full", "peak_mb"), med("new", "full", "peak_mb"), "{:.1f}"),
     ("Latency p50, 200 job states (ms)", med("old", "full", "seq_p50_ms"), med("new", "full", "seq_p50_ms"), "{:.2f}"),
     ("Latency p95 (ms)", med("old", "full", "seq_p95_ms"), med("new", "full", "seq_p95_ms"), "{:.2f}"),
     ("Sequential calls/s", med("old", "full", "seq_calls_per_s"), med("new", "full", "seq_calls_per_s"), "{:.0f}"),
-    ("Concurrent calls/s (20 tasks)", med("old", "full", "conc_calls_per_s"), med("new", "full", "conc_calls_per_s"), "{:.0f}"),
+    (
+        "Concurrent calls/s (20 tasks)",
+        med("old", "full", "conc_calls_per_s"),
+        med("new", "full", "conc_calls_per_s"),
+        "{:.0f}",
+    ),
     ("CPU per call (ms)", med("old", "full", "cpu_ms_per_call"), med("new", "full", "cpu_ms_per_call"), "{:.2f}"),
 ]
 print(f"Median of {RUNS} fresh-process runs each; old dependency closure = {old_dists} distributions.\n")
