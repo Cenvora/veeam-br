@@ -399,3 +399,98 @@ async fn logout_posts() {
         .unwrap();
     client.logout().await.unwrap();
 }
+
+fn token_body(access: &str, refresh: &str) -> Value {
+    json!({ "access_token": access, "refresh_token": refresh, "expires_in": 3600 })
+}
+
+/// A refresh token VBR no longer knows (after a restart, say) falls back to the password,
+/// and is not offered again.
+#[tokio::test]
+async fn refused_refresh_falls_back_to_the_password() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .and(body_string_contains("grant_type=password"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t1", "r1")))
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .and(body_string_contains("grant_type=refresh_token"))
+        .respond_with(ResponseTemplate::new(400).set_body_json(json!({
+            "error": "invalid_grant", "error_description": "unknown refresh token"
+        })))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .and(body_string_contains("grant_type=password"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t2", "r2")))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/jobs/j1"))
+        .and(header("authorization", "Bearer t1"))
+        .respond_with(ResponseTemplate::new(401))
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/jobs/j1"))
+        .and(header("authorization", "Bearer t2"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({ "id": "j1" })))
+        .expect(2)
+        .mount(&server)
+        .await;
+
+    let client = Client::connect(cfg(&server.uri(), Some("1.3-rev3")))
+        .await
+        .unwrap();
+    for _ in 0..2 {
+        let job = client
+            .call("GetJob", &params(&[("id", json!("j1"))]), None)
+            .await
+            .unwrap();
+        assert_eq!(job["id"], json!("j1"));
+    }
+}
+
+/// A failed login is not retried by every queued call, and a server error at login is
+/// not reported as bad credentials.
+#[tokio::test]
+async fn failed_login_pauses_further_token_posts() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t1", "r1")))
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .respond_with(ResponseTemplate::new(503))
+        // The refresh grant only: a server error neither falls back to the password
+        // nor lets the next four calls post again inside the cooldown.
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/jobs/j1"))
+        .respond_with(ResponseTemplate::new(401))
+        .mount(&server)
+        .await;
+
+    let client = Client::connect(cfg(&server.uri(), Some("1.3-rev3")))
+        .await
+        .unwrap();
+    for _ in 0..5 {
+        let err = client
+            .call("GetJob", &params(&[("id", json!("j1"))]), None)
+            .await
+            .unwrap_err();
+        assert!(!matches!(err, Error::Auth { .. }), "{err}");
+    }
+}

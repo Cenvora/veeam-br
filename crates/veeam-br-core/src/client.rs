@@ -14,6 +14,12 @@ use crate::{ApiVersion, Error, Result};
 
 /// Refresh the access token this long before VBR says it expires.
 const EXPIRY_MARGIN: Duration = Duration::from_secs(60);
+/// After a failed token grant, wait this long before posting to the token endpoint again,
+/// unless the server's `Retry-After` asks for longer, so a wrong password or a restarting
+/// server is not hammered by every queued call at once.
+const GRANT_COOLDOWN: Duration = Duration::from_secs(2);
+/// The longest `Retry-After` honoured, so a bad header cannot stall the client for ever.
+const MAX_RETRY_AFTER: Duration = Duration::from_secs(300);
 /// Page size for [`Client::call_all`] when the caller sets none (the spec's default).
 const DEFAULT_PAGE: u64 = 200;
 
@@ -64,6 +70,13 @@ struct Token {
     expires_at: Instant,
 }
 
+#[derive(Default)]
+struct TokenSlot {
+    token: Option<Token>,
+    /// No token posts before this instant (set after a failed grant).
+    cooldown_until: Option<Instant>,
+}
+
 #[derive(Deserialize)]
 struct TokenResponse {
     access_token: String,
@@ -83,7 +96,7 @@ pub struct Client {
     version: ApiVersion,
     username: String,
     password: String,
-    token: Mutex<Option<Token>>,
+    token: Mutex<TokenSlot>,
 }
 
 impl fmt::Debug for Client {
@@ -114,7 +127,7 @@ impl Client {
             version,
             username: config.username,
             password: config.password,
-            token: Mutex::new(None),
+            token: Mutex::new(TokenSlot::default()),
         };
         client.access_token().await?;
         Ok(client)
@@ -201,7 +214,7 @@ impl Client {
 
     /// Revoke the session on the server. The client is unusable afterwards.
     pub async fn logout(&self) -> Result<()> {
-        let token = self.token.lock().await.take();
+        let token = self.token.lock().await.token.take();
         if let Some(token) = token {
             let url = self.url("/api/oauth2/logout")?;
             let resp = self
@@ -355,70 +368,114 @@ impl Client {
     /// A valid access token, logging in or refreshing first if needed.
     async fn access_token(&self) -> Result<String> {
         let mut slot = self.token.lock().await;
-        if let Some(t) = slot.as_ref()
+        if let Some(t) = slot.token.as_ref()
             && Instant::now() + EXPIRY_MARGIN < t.expires_at
         {
             return Ok(t.access.clone());
         }
-        let refreshed = match slot.as_ref().and_then(|t| t.refresh.clone()) {
-            Some(refresh) => match self
-                .grant(&[("grant_type", "refresh_token"), ("refresh_token", &refresh)])
+        if let Some(until) = slot.cooldown_until
+            && Instant::now() < until
+        {
+            return Err(Error::Api {
+                status: 429,
+                code: String::new(),
+                message: "waiting before logging in again after a failed login".into(),
+            });
+        }
+        match self.fresh_token(slot.token.as_ref()).await {
+            Ok(token) => {
+                let access = token.access.clone();
+                slot.token = Some(token);
+                slot.cooldown_until = None;
+                Ok(access)
+            }
+            Err((err, retry_after)) => {
+                // A refused refresh token is never offered again; one that only met a
+                // network error, a server error or a "slow down" is still good.
+                let refused = matches!(err, Error::Auth { .. });
+                if refused && let Some(t) = slot.token.as_mut() {
+                    t.refresh = None;
+                }
+                slot.cooldown_until = Some(
+                    Instant::now() + retry_after.unwrap_or(GRANT_COOLDOWN).max(GRANT_COOLDOWN),
+                );
+                Err(err)
+            }
+        }
+    }
+
+    /// Refresh `current`'s token, or log in with the password when there is no refresh
+    /// token or the server refused it. Anything else (network down, server error, "slow
+    /// down") is returned as is, since re-sending the password would not help.
+    async fn fresh_token(
+        &self,
+        current: Option<&Token>,
+    ) -> std::result::Result<Token, (Error, Option<Duration>)> {
+        if let Some(refresh) = current.and_then(|t| t.refresh.as_deref()) {
+            match self
+                .grant(&[("grant_type", "refresh_token"), ("refresh_token", refresh)])
                 .await
             {
-                Ok(t) => Some(t),
-                // A rejected refresh token falls back to the password; anything else
-                // (network down) is the caller's error, not a reason to re-send the password.
-                Err(Error::Auth { .. }) => None,
-                Err(e) => return Err(e),
-            },
-            None => None,
-        };
-        let token = match refreshed {
-            Some(t) => t,
-            None => {
-                self.grant(&[
-                    ("grant_type", "password"),
-                    ("username", &self.username),
-                    ("password", &self.password),
-                ])
-                .await?
+                Ok(t) => return Ok(t),
+                Err((Error::Auth { .. }, _)) => {}
+                Err(other) => return Err(other),
             }
-        };
-        let access = token.access.clone();
-        *slot = Some(token);
-        Ok(access)
+        }
+        self.grant(&[
+            ("grant_type", "password"),
+            ("username", &self.username),
+            ("password", &self.password),
+        ])
+        .await
     }
 
     /// Mark `used` expired so the next caller refreshes, unless someone already has.
     async fn expire(&self, used: &str) {
         let mut slot = self.token.lock().await;
-        if let Some(t) = slot.as_mut()
+        if let Some(t) = slot.token.as_mut()
             && t.access == used
         {
             t.expires_at = Instant::now();
         }
     }
 
-    async fn grant(&self, form: &[(&str, &str)]) -> Result<Token> {
+    async fn grant(
+        &self,
+        form: &[(&str, &str)],
+    ) -> std::result::Result<Token, (Error, Option<Duration>)> {
         let resp = self
             .http
-            .post(self.url("/api/oauth2/token")?)
+            .post(self.url("/api/oauth2/token").map_err(|e| (e, None))?)
             .header("x-api-version", self.version.to_string())
             .form(form)
             .send()
-            .await?;
+            .await
+            .map_err(|e| (Error::from(e), None))?;
         let status = resp.status();
+        let retry_after = resp
+            .headers()
+            .get(reqwest::header::RETRY_AFTER)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.trim().parse::<u64>().ok())
+            .map(|secs| Duration::from_secs(secs).min(MAX_RETRY_AFTER));
+        // An overloaded or restarting server says nothing about the credentials.
+        if status.is_server_error() || status == StatusCode::TOO_MANY_REQUESTS {
+            return Err((api_error(resp).await, retry_after));
+        }
         if !status.is_success() {
             let message = match api_error(resp).await {
                 Error::Api { message, .. } => message,
                 other => other.to_string(),
             };
-            return Err(Error::Auth {
-                status: status.as_u16(),
-                message,
-            });
+            return Err((
+                Error::Auth {
+                    status: status.as_u16(),
+                    message,
+                },
+                retry_after,
+            ));
         }
-        let t: TokenResponse = resp.json().await?;
+        let t: TokenResponse = resp.json().await.map_err(|e| (Error::from(e), None))?;
         Ok(Token {
             access: t.access_token,
             refresh: t.refresh_token,
