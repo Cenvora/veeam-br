@@ -174,6 +174,9 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
         d.set_item("snake", op.snake)?;
         d.set_item("method", op.method)?;
         d.set_item("path", op.path)?;
+        // Kept for callers that read the range themselves; supports() is the check to use.
+        d.set_item("since", op.since.to_string())?;
+        d.set_item("until", op.until.to_string())?;
         d.set_item("paginated", op.is_paginated())?;
         // The order the generated stub takes positional arguments in.
         let mut positional: Vec<&str> = op
