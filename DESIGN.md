@@ -56,4 +56,3 @@ go/vbr                      Client over purego; operations.go (generated Op* con
 - Responses are Pydantic models with the 0.x names, so `job.name`, `models.JobModel` and `EJobType.VSPHEREBACKUP` keep working. The 0.x import paths (`veeam_br.v1_3_rev1.models`, `...api.jobs`, `types.UNSET`) resolve to the same classes. `UNSET` is now `None`.
 - Errors are raised (`ApiError`, `AuthError`, ...) instead of being returned as an error model. `VeeamAuthenticationError` and `VeeamSessionError` still resolve.
 - Methods are named after the spec's operationId in snake_case: `await vbr.get_all_jobs(...)`. The 0.x `get_all_jobs.asyncio(client=...)` modules still work through `vbr.call(...)`.
-- 1.0.0 to 1.0.3 returned plain dicts. They are yanked on PyPI and retracted for Go; move straight to 1.1.

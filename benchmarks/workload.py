@@ -45,11 +45,12 @@ async def make():
             return len(r.data)
 
         return vc, states
-    vc = await VeeamClient.connect(BASE, "u", "p", api_version=VER, verify_tls=False)
+    vc = VeeamClient(BASE, "u", "p", api_version=VER, verify_ssl=False)
+    await vc.connect()
 
     async def states():
         r = await vc.get_all_jobs_states(limit=200)
-        return len(r["data"])
+        return len(r.data)
 
     return vc, states
 

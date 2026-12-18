@@ -65,7 +65,6 @@ __version__: str = _core.__version__
 
 KNOWN_VERSIONS: list[str] = _core.known_versions()
 _OPS: dict[str, dict[str, Any]] = {op["snake"]: op for op in _core.operations()}
-_BY_ID: dict[str, dict[str, Any]] = {op["id"]: op for op in _OPS.values()}
 DEFAULT_TIMEOUT = 30.0
 
 _compat.install(KNOWN_VERSIONS)
@@ -367,7 +366,7 @@ class VeeamClient(_Base):
         return ApiNamespace(self, name)
 
     async def call(self, fn: Any, *args: Any, **kwargs: Any) -> Any:
-        """Call an operation: a function from ``api()``, a snake_case name or an operationId.
+        """Call an operation: a function from ``api()`` or a snake_case name.
 
         The 0.x ``client`` and ``x_api_version`` keywords are accepted and ignored.
         """
@@ -375,7 +374,7 @@ class VeeamClient(_Base):
         fn = getattr(fn, "_veeam_op", fn)  # an op module's asyncio, from the 0.x import paths
         if callable(fn):
             return await fn(*args, **kwargs)
-        op = _OPS.get(fn) or _BY_ID.get(fn)
+        op = _OPS.get(fn)
         if op is None:
             raise ArgumentError(f"unknown operation {fn!r}")
         params, body = _wire_kwargs(op, args, kwargs)

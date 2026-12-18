@@ -253,9 +253,9 @@ def gen_rust(ops: dict[str, Op], versions: list) -> str:
 
 # --------------------------------------------------------------------------- Python models
 #
-# Responses stay plain dicts at runtime (nothing is parsed, so an unexpected null from
-# the server cannot break a call). The shapes are described for type checkers and IDEs
-# as TypedDicts in models.pyi; models.py hands back dict/str for every name at runtime.
+# Responses are Pydantic models built at import from the packed specs in _model_specs.py
+# (lenient: unknown enum values and unexpected nulls do not fail a call); models.pyi
+# describes the same classes for type checkers and IDEs.
 
 
 def merge_schemas(spec_files: list[Path]) -> dict[str, dict]:

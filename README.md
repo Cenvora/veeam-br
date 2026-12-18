@@ -16,15 +16,15 @@ One Rust core with Python and Go wrappers for the Veeam Backup & Replication RES
 This project is an independent, open source client for the Veeam Backup & Replication <a href="https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/SectionAbout">REST API</a>. It is not affiliated with, endorsed by, or sponsored by Veeam Software.
 <!-- Summary -->
 
-> **1.1.** This repository replaces [veeam-br-python](https://github.com/Cenvora/veeam-br-python) and the separate Go SDK. The PyPI package keeps the name `veeam-br`, and 1.1 keeps the 0.x models and imports. Releases 1.0.0 to 1.0.3, which returned plain dicts, are withdrawn. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
+> **1.1.** This repository replaces [veeam-br-python](https://github.com/Cenvora/veeam-br-python) and the separate Go SDK. The PyPI package keeps the name `veeam-br`, and 1.1 keeps the 0.x models and imports. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
 
 ## Why one core
 
 The HTTP client, login, token refresh, version negotiation and pagination are written once, in Rust. Each language wrapper is a thin layer over that core, so a new Veeam release means one change in one repository instead of one per language.
 
-| | veeam-br 0.7 (Python) | veeam-br 1.0 |
+| | veeam-br 0.7 (Python) | veeam-br 1.1 |
 | --- | --- | --- |
-| Wheel | 44.7 MB, 10,545 files | about 1.5 MB, 5 files |
+| Wheel | 44.7 MB, 10,545 files | about 1.9 MB, 20 files |
 | API versions | one generated package per version | one operation table for all versions |
 | Languages | Python | Python, Go, Rust |
 
