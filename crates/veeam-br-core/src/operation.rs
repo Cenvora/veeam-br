@@ -92,3 +92,47 @@ impl Param {
         self.since <= v && (self.until >= v || self.until == ApiVersion::latest())
     }
 }
+
+/// Whether `api_version` has `operation` (operationId or snake_case name) and, if
+/// given, its `parameter`: a parameter's wire or snake_case name, or `"body"` for
+/// the request body. A version newer than any this build knows keeps what the
+/// newest spec had. An unparsable version or unknown name is `false`.
+pub fn supports(api_version: &str, operation: &str, parameter: Option<&str>) -> bool {
+    let (Ok(v), Some(op)) = (
+        api_version.parse::<ApiVersion>(),
+        Operation::find(operation),
+    ) else {
+        return false;
+    };
+    if !op.available_in(v) {
+        return false;
+    }
+    match parameter {
+        None => true,
+        Some("body") => op.body != BodyKind::None,
+        Some(name) => op.param(name).is_some_and(|p| p.available_in(v)),
+    }
+}
+
+#[cfg(test)]
+mod supports_tests {
+    use super::*;
+
+    #[test]
+    fn every_operation_is_supported_from_its_first_version() {
+        for op in Operation::all() {
+            let since = op.since.to_string();
+            assert!(supports(&since, op.id, None), "{}", op.id);
+            assert!(supports(&since, op.snake, None), "{}", op.snake);
+        }
+    }
+
+    #[test]
+    fn unknown_names_and_bad_versions_are_unsupported() {
+        let latest = ApiVersion::latest().to_string();
+        let op = &Operation::all()[0];
+        assert!(!supports(&latest, "no_such_operation", None));
+        assert!(!supports("not a version", op.id, None));
+        assert!(!supports(&latest, op.id, Some("no_such_parameter")));
+    }
+}

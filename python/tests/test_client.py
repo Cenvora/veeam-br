@@ -173,3 +173,15 @@ async def test_second_401_is_session_error(server):
     assert isinstance(exc.value, PermissionError)
     assert exc.value.status == 401
     assert issubclass(veeam_br.AuthError, PermissionError)
+
+
+def test_supports_tracks_operation_and_parameter_versions():
+    assert veeam_br.supports("1.3-rev2", "apply_backup_layout", "disk_management_session_id")
+    assert not veeam_br.supports("1.3-rev1", "apply_backup_layout", "disk_management_session_id")
+    assert not veeam_br.supports("1.3-rev1", "no_such_operation")
+    assert not veeam_br.supports("not a version", "apply_backup_layout")
+
+
+def test_supports_keeps_newest_operations_on_newer_servers():
+    assert veeam_br.supports("1.3-rev9", "apply_backup_layout", "disk_management_session_id")
+    assert not veeam_br.supports("1.3-rev9", "browse_entra_id_tenant_restore_sessions")

@@ -176,3 +176,20 @@ func TestConcurrentAndLogout(t *testing.T) {
 		t.Fatalf("call after logout: %v", err)
 	}
 }
+
+func TestSupports(t *testing.T) {
+	for _, c := range []struct {
+		version, op, param string
+		want               bool
+	}{
+		{"1.3-rev2", "apply_backup_layout", "disk_management_session_id", true},
+		{"1.3-rev1", "apply_backup_layout", "disk_management_session_id", false},
+		{"1.3-rev9", "apply_backup_layout", "", true},
+		{"1.3-rev9", "browse_entra_id_tenant_restore_sessions", "", false},
+	} {
+		got, err := vbr.Supports(c.version, c.op, c.param)
+		if err != nil || got != c.want {
+			t.Errorf("Supports(%q, %q, %q) = %v, %v; want %v", c.version, c.op, c.param, got, err, c.want)
+		}
+	}
+}

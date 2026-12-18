@@ -43,11 +43,24 @@ __all__ = [
     "VeeamError",
     "detect_api_version",
     "detect_rest_api",
+    "supports",
 ]
 __version__: str = _core.__version__
 
 KNOWN_VERSIONS: list[str] = _core.known_versions()
 _OPS: dict[str, dict[str, Any]] = {op["snake"]: op for op in _core.operations()}
+
+
+def supports(api_version: str, operation: str, parameter: str | None = None) -> bool:
+    """Whether ``api_version`` has ``operation`` and, if given, its ``parameter``.
+
+    Names are snake_case or the operationId; ``parameter`` is a parameter's
+    snake_case name or ``"body"`` for the request body. A version newer than any
+    this build knows keeps what the newest one had. Useful to check a feature
+    before calling it: ``supports("1.3-rev1", "apply_backup_layout", "disk_management_session_id")`` is False.
+    """
+    return _core.supports(api_version, operation, parameter and parameter.removesuffix("_"))
+
 
 if TYPE_CHECKING:
     from typing_extensions import Self

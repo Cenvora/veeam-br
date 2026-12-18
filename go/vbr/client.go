@@ -66,6 +66,7 @@ var lib struct {
 	closeCli   func(uint64)
 	detectVer  func(string, string) *byte
 	detectREST func(string, string, string) *byte
+	supports   func(string, string, string) *byte
 }
 
 func load() error {
@@ -97,6 +98,7 @@ func load() error {
 		purego.RegisterLibFunc(&lib.closeCli, h, "vbr_close")
 		purego.RegisterLibFunc(&lib.detectVer, h, "vbr_detect_api_version")
 		purego.RegisterLibFunc(&lib.detectREST, h, "vbr_detect_rest_api")
+		purego.RegisterLibFunc(&lib.supports, h, "vbr_supports")
 	})
 	return lib.err
 }
@@ -148,6 +150,18 @@ func Version() (core string, apiVersions []string, err error) {
 	}
 	err = take(lib.info(), &info)
 	return info.Version, info.APIVersions, err
+}
+
+// Supports reports whether apiVersion has operation (operationId or snake_case
+// name) and, when parameter is not "", that parameter ("body" for the request
+// body). A version newer than any this build knows keeps what the newest had.
+func Supports(apiVersion, operation, parameter string) (bool, error) {
+	if err := load(); err != nil {
+		return false, err
+	}
+	var ok bool
+	err := take(lib.supports(apiVersion, operation, parameter), &ok)
+	return ok, err
 }
 
 // Client is one logged-in session. It is safe for concurrent use.

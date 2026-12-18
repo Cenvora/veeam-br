@@ -143,6 +143,35 @@ pub extern "C" fn vbr_info() -> *mut c_char {
     })
 }
 
+/// `{"ok": true|false}`: whether `api_version` has `operation` and, when
+/// `parameter` is neither null nor empty, that parameter (`"body"` for the
+/// request body). See `veeam_br_core::supports`.
+///
+/// # Safety
+/// Each argument must be null or a valid NUL-terminated string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn vbr_supports(
+    api_version: *const c_char,
+    operation: *const c_char,
+    parameter: *const c_char,
+) -> *mut c_char {
+    respond(|| {
+        // SAFETY: forwarded from the caller.
+        let (version, op, param) = unsafe {
+            (
+                arg(api_version, "api_version")?,
+                arg(operation, "operation")?,
+                arg(parameter, "parameter")?,
+            )
+        };
+        Ok(json!(veeam_br_core::supports(
+            version.unwrap_or(""),
+            op.unwrap_or(""),
+            param.filter(|s| !s.is_empty()),
+        )))
+    })
+}
+
 /// Logs in. `config_json` holds the core `Config` fields (`base_url`,
 /// `username`, `password`, optional `api_version`, `verify_tls`, `ca_pem`,
 /// `timeout_secs`). Returns `{"ok": {"handle": N, "api_version": "..."}}`.

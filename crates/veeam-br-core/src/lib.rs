@@ -19,7 +19,7 @@ pub use discovery::{
 };
 pub use error::Error;
 pub use generated::KNOWN_VERSIONS;
-pub use operation::{BodyKind, Operation, Param, ParamLocation, ResponseKind};
+pub use operation::{BodyKind, Operation, Param, ParamLocation, ResponseKind, supports};
 pub use serde_json::{Map, Value};
 pub use version::ApiVersion;
 
