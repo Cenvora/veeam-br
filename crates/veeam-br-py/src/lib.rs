@@ -9,6 +9,11 @@ use pythonize::{depythonize, pythonize};
 use serde_json::{Map, Value};
 use veeam_br_core::{self as core, Operation};
 
+/// Serialize a response for `call_json`; bytes are built while attached to Python.
+fn to_bytes(raw: &[u8]) -> PyResult<Py<PyAny>> {
+    Python::attach(|py| Ok(pyo3::types::PyBytes::new(py, raw).into_any().unbind()))
+}
+
 /// Turn a core error into the matching `veeam_br.errors` exception.
 fn to_py(err: core::Error) -> PyErr {
     Python::attach(|py| {
@@ -135,6 +140,44 @@ impl Client {
         })
     }
 
+    /// Like `call`, but the response is returned as JSON bytes (`b"null"` when empty),
+    /// so the Python side can validate it straight into a model.
+    #[pyo3(signature = (op, params=None, body=None))]
+    fn call_json<'py>(
+        &self,
+        py: Python<'py>,
+        op: String,
+        params: Option<&Bound<'py, PyDict>>,
+        body: Option<&Bound<'py, PyAny>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let params = params_map(params)?;
+        let body: Option<Value> = body.map(|b| depythonize(b)).transpose()?;
+        let inner = self.inner.clone();
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let raw = inner
+                .call_raw(&op, &params, body.as_ref())
+                .await
+                .map_err(to_py)?;
+            to_bytes(&raw)
+        })
+    }
+
+    /// Like `call_all`, but the concatenated items come back as one JSON array in bytes.
+    #[pyo3(signature = (op, params=None))]
+    fn call_all_json<'py>(
+        &self,
+        py: Python<'py>,
+        op: String,
+        params: Option<&Bound<'py, PyDict>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let params = params_map(params)?;
+        let inner = self.inner.clone();
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let raw = inner.call_all_raw(&op, &params).await.map_err(to_py)?;
+            to_bytes(&raw)
+        })
+    }
+
     fn logout<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
         let inner = self.inner.clone();
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
@@ -196,26 +239,33 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
     Ok(list)
 }
 
-fn probe_options(verify_tls: bool, ca_pem: Option<String>, timeout: f64) -> core::ProbeOptions {
+fn probe_options(
+    verify_tls: bool,
+    ca_pem: Option<String>,
+    timeout: f64,
+    versions: Option<Vec<String>>,
+) -> core::ProbeOptions {
     core::ProbeOptions {
         verify_tls,
         ca_pem,
         timeout_secs: timeout,
+        versions,
     }
 }
 
 /// `await detect_api_version(base_url)`: the newest API version the server
 /// serves, or `None` when nothing answers.
 #[pyfunction]
-#[pyo3(signature = (base_url, *, verify_tls=true, ca_pem=None, timeout=8.0))]
+#[pyo3(signature = (base_url, *, verify_tls=true, ca_pem=None, timeout=8.0, versions=None))]
 fn detect_api_version(
     py: Python<'_>,
     base_url: String,
     verify_tls: bool,
     ca_pem: Option<String>,
     timeout: f64,
+    versions: Option<Vec<String>>,
 ) -> PyResult<Bound<'_, PyAny>> {
-    let opts = probe_options(verify_tls, ca_pem, timeout);
+    let opts = probe_options(verify_tls, ca_pem, timeout, versions);
     pyo3_async_runtimes::tokio::future_into_py(py, async move {
         let found = core::detect_api_version(&base_url, &opts)
             .await
@@ -227,7 +277,7 @@ fn detect_api_version(
 /// `await detect_rest_api(host)`: `(port, api_version)` for the first port in
 /// `ports` that serves the REST API, or `None`.
 #[pyfunction]
-#[pyo3(signature = (host, *, ports=None, verify_tls=true, ca_pem=None, timeout=8.0))]
+#[pyo3(signature = (host, *, ports=None, verify_tls=true, ca_pem=None, timeout=8.0, versions=None))]
 fn detect_rest_api(
     py: Python<'_>,
     host: String,
@@ -235,8 +285,9 @@ fn detect_rest_api(
     verify_tls: bool,
     ca_pem: Option<String>,
     timeout: f64,
+    versions: Option<Vec<String>>,
 ) -> PyResult<Bound<'_, PyAny>> {
-    let opts = probe_options(verify_tls, ca_pem, timeout);
+    let opts = probe_options(verify_tls, ca_pem, timeout, versions);
     let ports = ports.unwrap_or_default();
     pyo3_async_runtimes::tokio::future_into_py(py, async move {
         let found = core::detect_rest_api(&host, &ports, &opts)

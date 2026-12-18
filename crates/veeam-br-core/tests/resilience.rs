@@ -40,6 +40,7 @@ fn probe(timeout_secs: f64) -> ProbeOptions {
         verify_tls: false,
         ca_pem: None,
         timeout_secs,
+        versions: None,
     }
 }
 

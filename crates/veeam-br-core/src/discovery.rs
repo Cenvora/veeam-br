@@ -33,6 +33,23 @@ pub struct ProbeOptions {
     /// Per-probe timeout. Probes run concurrently, so this bounds the whole detection.
     #[serde(default = "probe_timeout")]
     pub timeout_secs: f64,
+    /// Only these versions count as found (e.g. `["1.3-rev1"]`); `None` means all known ones.
+    #[serde(default)]
+    pub versions: Option<Vec<String>>,
+}
+
+impl ProbeOptions {
+    /// `served` limited to [`versions`](Self::versions), or an error naming a bad entry.
+    fn keep(&self, served: Vec<ApiVersion>) -> Result<Vec<ApiVersion>> {
+        let Some(wanted) = &self.versions else {
+            return Ok(served);
+        };
+        let wanted = wanted
+            .iter()
+            .map(|v| v.parse())
+            .collect::<Result<Vec<ApiVersion>>>()?;
+        Ok(served.into_iter().filter(|v| wanted.contains(v)).collect())
+    }
 }
 
 impl Default for ProbeOptions {
@@ -41,6 +58,7 @@ impl Default for ProbeOptions {
             verify_tls: true,
             ca_pem: None,
             timeout_secs: probe_timeout(),
+            versions: None,
         }
     }
 }
@@ -65,7 +83,7 @@ pub async fn detect_api_version(base_url: &str, opts: &ProbeOptions) -> Result<O
     let base = parse_base(base_url)?;
     let http = build_http(opts.verify_tls, opts.ca_pem.as_deref(), opts.timeout_secs)?;
     let (served, _) = served_versions(&http, &base).await;
-    Ok(served.into_iter().max())
+    Ok(opts.keep(served)?.into_iter().max())
 }
 
 /// Find the port and API version at once. `ports` are tried in order of preference (the
@@ -87,21 +105,25 @@ pub async fn detect_rest_api(
         .iter()
         .map(|port| parse_base(&format!("https://{host}:{port}")).map(|base| (*port, base)))
         .collect::<Result<Vec<_>>>()?;
-    Ok(pick_endpoint(&http, &bases).await)
+    pick_endpoint(&http, &bases, opts).await
 }
 
 /// The first of `bases` (in order) that serves any known version, with its newest one.
-async fn pick_endpoint(http: &reqwest::Client, bases: &[(u16, Url)]) -> Option<RestApiEndpoint> {
+async fn pick_endpoint(
+    http: &reqwest::Client,
+    bases: &[(u16, Url)],
+    opts: &ProbeOptions,
+) -> Result<Option<RestApiEndpoint>> {
     let sweeps = join_all(bases.iter().map(|(_, base)| served_versions(http, base))).await;
-    bases
-        .iter()
-        .zip(sweeps)
-        .find_map(|((port, _), (served, _))| {
-            served.into_iter().max().map(|api_version| RestApiEndpoint {
+    for ((port, _), (served, _)) in bases.iter().zip(sweeps) {
+        if let Some(api_version) = opts.keep(served)?.into_iter().max() {
+            return Ok(Some(RestApiEndpoint {
                 port: *port,
                 api_version,
-            })
-        })
+            }));
+        }
+    }
+    Ok(None)
 }
 
 /// Every known version whose Swagger document answers HTTP 2xx on `base`, plus the first
@@ -224,10 +246,26 @@ mod tests {
             (443, base(&preferred)),
             (9419, base(&legacy)),
         ];
-        let found = pick_endpoint(&http, &bases).await.unwrap();
+        let all = ProbeOptions::default();
+        let found = pick_endpoint(&http, &bases, &all).await.unwrap().unwrap();
         assert_eq!(found.port, 443);
         assert_eq!(found.api_version.to_string(), "1.3-rev2");
-        assert_eq!(pick_endpoint(&http, &bases[..1]).await, None);
+        assert_eq!(pick_endpoint(&http, &bases[..1], &all).await.unwrap(), None);
+        // A versions filter skips ports that serve none of them.
+        let only = ProbeOptions {
+            versions: Some(vec!["1.3-rev3".into()]),
+            ..Default::default()
+        };
+        let found = pick_endpoint(&http, &bases, &only).await.unwrap().unwrap();
+        assert_eq!(
+            (found.port, found.api_version.to_string()),
+            (9419, "1.3-rev3".into())
+        );
+        let bad = ProbeOptions {
+            versions: Some(vec!["nope".into()]),
+            ..Default::default()
+        };
+        assert!(pick_endpoint(&http, &bases, &bad).await.is_err());
     }
 
     #[tokio::test]
@@ -239,6 +277,12 @@ mod tests {
         };
         let v = detect_api_version(&server.uri(), &opts).await.unwrap();
         assert_eq!(v.unwrap().to_string(), "1.3-rev0");
+        let older = ProbeOptions {
+            versions: Some(vec!["1.2-rev1".into()]),
+            ..opts.clone()
+        };
+        let v = detect_api_version(&server.uri(), &older).await.unwrap();
+        assert_eq!(v.unwrap().to_string(), "1.2-rev1");
         let none = serving(&[]).await;
         assert_eq!(detect_api_version(&none.uri(), &opts).await.unwrap(), None);
         // Nothing listening: still None, not an error.

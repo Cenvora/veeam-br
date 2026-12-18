@@ -16,7 +16,7 @@ One Rust core with Python and Go wrappers for the Veeam Backup & Replication RES
 This project is an independent, open source client for the Veeam Backup & Replication <a href="https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev1/tag/SectionAbout">REST API</a>. It is not affiliated with, endorsed by, or sponsored by Veeam Software.
 <!-- Summary -->
 
-> **1.0.** This repository replaces [veeam-br-python](https://github.com/Cenvora/veeam-br-python) and the separate Go SDK. The PyPI package keeps the name `veeam-br`; pin `veeam-br<1` to stay on the 0.x code. [DESIGN.md](DESIGN.md) explains why, and what changes in 1.0.
+> **1.1.** This repository replaces [veeam-br-python](https://github.com/Cenvora/veeam-br-python) and the separate Go SDK. The PyPI package keeps the name `veeam-br`, and 1.1 keeps the 0.x models and imports. Releases 1.0.0 to 1.0.3, which returned plain dicts, are withdrawn. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
 
 ## Why one core
 
@@ -85,23 +85,26 @@ maturin develop            # builds the Rust core and installs the Python packag
 ### Python
 
 #### Create a client and connect
+The client keeps the 0.x API: build it, then `connect()` (or let the first call connect).
+
 ```python
 import asyncio
 from veeam_br import VeeamClient
 
 
 async def main():
-    vbr = await VeeamClient.connect(
+    vbr = VeeamClient(
         "https://vbr.example.com:443",
         "administrator",
         "SuperSecretPassword",
-        verify_tls=False,  # VBR ships a self-signed certificate
+        verify_ssl=False,  # VBR ships a self-signed certificate
     )
+    await vbr.connect()
     print(vbr.api_version)  # negotiated, e.g. "1.3-rev3"
 
     # use the client...
 
-    await vbr.logout()
+    await vbr.close()
 
 
 asyncio.run(main())
@@ -110,11 +113,11 @@ asyncio.run(main())
 `VeeamClient` is also an async context manager that logs out on exit:
 
 ```python
-async with await VeeamClient.connect(base_url, username, password) as vbr:
+async with VeeamClient(base_url, username, password) as vbr:
     ...
 ```
 
-If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="1.3-rev1"` to pin one. Instead of `verify_tls=False`, you can trust the server's own certificate with `ca_pem="-----BEGIN CERTIFICATE-----..."`.
+If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="1.3-rev1"` to pin one. `verify_ssl` takes `True`, `False`, a CA bundle path or an `ssl.SSLContext`, as in 0.x; `ca_pem="-----BEGIN CERTIFICATE-----..."` trusts a certificate given as text.
 
 #### Timeouts
 Every request times out after 30 seconds by default. Pass `timeout=` in seconds to change it.
@@ -126,13 +129,13 @@ The REST API has no endpoint that reports its supported versions. A server does 
 ```python
 from veeam_br import detect_api_version, detect_rest_api
 
-api_version = await detect_api_version("https://vbr.example.com:443", verify_tls=False)
+api_version = await detect_api_version("https://vbr.example.com:443", verify_ssl=False)
 ```
 
 If you don't know the port either, `detect_rest_api` finds both at once. VBR 13.1 serves the REST API on 443. Port 9419 still answers on 13.1 and is the only port on older releases, but Veeam has said it will be removed. Ports are tried in order of preference, 443 first:
 
 ```python
-endpoint = await detect_rest_api("vbr.example.com", verify_tls=False)
+endpoint = await detect_rest_api("vbr.example.com", verify_ssl=False)
 if endpoint:
     print(endpoint.port, endpoint.api_version)  # e.g. 443 1.3-rev2
     base_url = f"https://vbr.example.com{endpoint.base_url_suffix}"
@@ -141,24 +144,20 @@ if endpoint:
 Detect once and store the result rather than detecting on every start. Otherwise a server upgrade would move you onto a newer revision without warning.
 
 #### Call an API endpoint
-Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are plain JSON (`dict` or `list`), exactly as the server sends them.
-
-```python
-repos = await vbr.get_all_repositories()
-job = await vbr.get_job("6f2c7b1e-...")
-await vbr.start_job("6f2c7b1e-...", body={"performActiveFull": False})
-```
-
-Generated stubs type every method, argument and result. Responses and request bodies are `TypedDict`s from `veeam_br.models`, and enums are string `Literal`s. A type checker such as [ty](https://github.com/astral-sh/ty) or pyright then catches a misspelt key, a wrong enum value or a bad body before the call is made. At runtime they are still plain dicts, so the typing costs nothing:
+Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are Pydantic models from `veeam_br.models`, with the same class, field and enum names as 0.x:
 
 ```python
 from veeam_br import models
 
-jobs: list[models.JobModel] = await vbr.get_all_jobs_all(type_filter="Backup")
-spec = models.JobStartSpec(performActiveFull=False)  # a plain dict at runtime
+job = await vbr.get_job("6f2c7b1e-...")  # models.JobModel
+print(job.name, job.type_, job.is_disabled)  # snake_case fields; UUIDs, datetimes and enums are parsed
+await vbr.start_job(job.id, body=models.JobStartSpec(perform_active_full=False))
+await vbr.start_job(job.id, body={"performActiveFull": False})  # dicts work too
 ```
 
-Keys keep the server's camelCase (`job["lastRun"]`), and dates, UUIDs and enums stay strings, exactly as they arrive. You can also call any operation by name: `await vbr.call("GetAllJobs", {"typeFilter": "Backup"})`.
+Models accept and keep fields the spec doesn't list (`job.additional_properties`, `job["newField"]`), and enums accept values the spec doesn't list yet, so a newer server doesn't break parsing. If the server sends a value that contradicts the spec (a string where the spec says a number, say), that value is dropped to `None` with a warning instead of failing the whole call. `to_dict()` and `from_dict()` convert to and from the server's camelCase JSON. To skip the models, `call_raw("get_job", {"id": ...})` and `call_all_raw(...)` return plain JSON.
+
+Code written for 0.x keeps working: `from veeam_br.v1_3_rev1.models import JobModel`, `from veeam_br.v1_3_rev1.api.jobs import get_all_jobs` with `await vbr.call(get_all_jobs.asyncio, ...)`, `vbr.api("jobs")`, and the `VeeamAuthenticationError`/`VeeamSessionError` names all resolve to the new classes. The one difference: a failed call raises (see Errors below) instead of returning an `Error` model.
 
 #### Pagination
 Every paginated operation has an `_all` twin that follows the pages for you:
@@ -198,13 +197,35 @@ if err != nil {
 }
 defer c.Logout(ctx)
 
-var job struct{ ID, Name string }
-err = c.CallInto(ctx, vbr.OpGetJob, vbr.Params{"id": id}, nil, &job)
+// One typed method per operation, returning structs from the vbr/models package.
+job, err := c.GetJob(ctx, id) // *models.JobModel
+fmt.Println(*job.Name, *job.Type)
 
-jobs, err := c.CallAll(ctx, vbr.OpGetAllJobs, vbr.Params{"typeFilter": "Backup"})
+// Optional query parameters go in a <Name>Params struct; vbr.Ptr fills pointer fields.
+page, err := c.GetAllJobs(ctx, &vbr.GetAllJobsParams{TypeFilter: vbr.Ptr(models.EJobTypeBackup)})
+
+// <Name>All follows the pagination for you and returns every item.
+jobs, err := c.GetAllJobsAll(ctx, nil) // []models.JobModel
+
+// Request bodies are model structs too.
+_, err = c.CreateJob(ctx, &models.JobSpec{Name: vbr.Ptr("Nightly"), Type: vbr.Ptr(models.EJobTypeBackup)})
 
 // Find the port and API version without credentials (nil ports means 443, then 9419).
 endpoint, err := vbr.DetectRESTAPI(ctx, "vbr.example.com", nil, vbr.ProbeOptions{InsecureSkipVerify: true})
+```
+
+Each method's doc comment names the HTTP route and the first API version that has it; calling it against an older server returns a `not_in_version` error.
+
+Fields are pointers, so a field the server left out is `nil`. Date-time fields are `models.Time`, which embeds `time.Time`, reads timestamps with or without a zone, and keeps text it can't parse in `Raw`. When a server sends a value of the wrong type for a field (VBR doesn't always match its own spec), the call still succeeds: that field is left zero and `Config.OnSpecMismatch` is called, or a warning is logged with `log/slog` if it's nil.
+
+The structs hold only the fields the spec declares for that model, and unknown fields are dropped. Some responses carry more than their declared model (`GetJob` is declared as `JobModel`, but a backup job also has storage and schedule settings). To read those, decode into the richer model, or use the untyped calls, which take the same operations:
+
+```go
+var full models.BackupJobModel
+err = c.CallInto(ctx, vbr.OpGetJob, vbr.Params{"id": id}, nil, &full)
+
+raw, err := c.Call(ctx, vbr.OpGetJob, vbr.Params{"id": id}, nil)  // json.RawMessage
+items, err := c.CallAll(ctx, vbr.OpGetAllJobs, vbr.Params{"typeFilter": "Backup"})
 ```
 
 Errors are `*vbr.Error` values. Each has a `Kind`: `api`, `auth`, `session`, `not_in_version`, `unsupported`, `transport` or `argument`. API errors also carry `Status` and `Code`.
