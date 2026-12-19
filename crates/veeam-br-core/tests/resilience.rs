@@ -441,7 +441,10 @@ async fn redirects_are_not_followed_by_default() {
         .mount(&front)
         .await;
     let err = Client::connect(cfg(&front.uri(), 5.0)).await.unwrap_err();
-    assert!(matches!(err, Error::Auth { status: 302, .. }), "got {err:?}");
+    assert!(
+        matches!(err, Error::Auth { status: 302, .. }),
+        "got {err:?}"
+    );
 }
 
 /// A response over the limit fails fast instead of being buffered.
@@ -481,7 +484,8 @@ async fn mount_big_job(server: &MockServer) {
     Mock::given(method("GET"))
         .and(path("/api/v1/jobs/j1"))
         .respond_with(
-            ResponseTemplate::new(200).set_body_json(json!({ "id": "j1", "pad": "x".repeat(4096) })),
+            ResponseTemplate::new(200)
+                .set_body_json(json!({ "id": "j1", "pad": "x".repeat(4096) })),
         )
         .mount(server)
         .await;
