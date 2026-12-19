@@ -13,7 +13,7 @@ mod generated;
 mod operation;
 mod version;
 
-pub use client::{Client, Config};
+pub use client::{Client, Config, DEFAULT_MAX_RESPONSE_BYTES};
 pub use discovery::{
     DEFAULT_PORTS, ProbeOptions, RestApiEndpoint, detect_api_version, detect_rest_api,
 };

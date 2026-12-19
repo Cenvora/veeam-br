@@ -193,3 +193,54 @@ func TestSupports(t *testing.T) {
 		}
 	}
 }
+
+func TestRedirectsRefusedByDefault(t *testing.T) {
+	var hits atomic.Int32
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		_, _ = w.Write([]byte(`{"access_token":"t1","expires_in":3600}`))
+	}))
+	defer target.Close()
+	front := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, target.URL+"/api/oauth2/token", http.StatusFound)
+	}))
+	defer front.Close()
+	_, err := vbr.Connect(context.Background(), vbr.Config{BaseURL: front.URL, Username: "svc", Password: "pw", APIVersion: "1.3-rev1"})
+	var e *vbr.Error
+	if !errors.As(err, &e) || e.Status != http.StatusFound {
+		t.Fatalf("want the 302 reported as an error, got %#v", err)
+	}
+	if hits.Load() != 0 {
+		t.Fatalf("redirect target was requested %d times", hits.Load())
+	}
+}
+
+func TestMaxResponseBytes(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("POST /api/oauth2/token", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"access_token":"t1","refresh_token":"r1","expires_in":3600}`))
+	})
+	mux.HandleFunc("GET /api/v1/jobs/{id}", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"id":"j1","pad":"` + strings.Repeat("x", 4096) + `"}`))
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	call := func(max int64) error {
+		c, err := vbr.Connect(context.Background(), vbr.Config{BaseURL: srv.URL, Username: "svc", Password: "pw", APIVersion: "1.3-rev1", MaxResponseBytes: max})
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = c.Call(context.Background(), vbr.OpGetJob, vbr.Params{"id": "j1"}, nil)
+		return err
+	}
+	var e *vbr.Error
+	if err := call(1024); !errors.As(err, &e) || e.Kind != "transport" || !strings.Contains(e.Message, "limit") {
+		t.Fatalf("over the cap: %#v", err)
+	}
+	if err := call(0); err != nil {
+		t.Fatalf("default cap should allow 4 KiB: %v", err)
+	}
+	if err := call(-1); err != nil {
+		t.Fatalf("negative means unlimited: %v", err)
+	}
+}

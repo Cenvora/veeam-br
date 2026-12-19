@@ -30,6 +30,8 @@ pub enum Error {
         code: String,
         message: String,
     },
+    #[error("response body exceeds the {0}-byte limit")]
+    TooLarge(u64),
     #[error("transport error: {0}")]
     Transport(#[from] reqwest::Error),
     #[error("invalid JSON: {0}")]

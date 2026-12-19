@@ -81,7 +81,12 @@ pub struct RestApiEndpoint {
 /// or `None` if no Swagger document answered.
 pub async fn detect_api_version(base_url: &str, opts: &ProbeOptions) -> Result<Option<ApiVersion>> {
     let base = parse_base(base_url)?;
-    let http = build_http(opts.verify_tls, opts.ca_pem.as_deref(), opts.timeout_secs)?;
+    let http = build_http(
+        opts.verify_tls,
+        opts.ca_pem.as_deref(),
+        opts.timeout_secs,
+        false,
+    )?;
     let (served, _) = served_versions(&http, &base).await;
     Ok(opts.keep(served)?.into_iter().max())
 }
@@ -100,7 +105,12 @@ pub async fn detect_rest_api(
     } else {
         ports
     };
-    let http = build_http(opts.verify_tls, opts.ca_pem.as_deref(), opts.timeout_secs)?;
+    let http = build_http(
+        opts.verify_tls,
+        opts.ca_pem.as_deref(),
+        opts.timeout_secs,
+        false,
+    )?;
     let bases = ports
         .iter()
         .map(|port| parse_base(&format!("https://{host}:{port}")).map(|base| (*port, base)))
@@ -173,6 +183,7 @@ pub(crate) fn build_http(
     verify_tls: bool,
     ca_pem: Option<&str>,
     timeout_secs: f64,
+    follow_redirects: bool,
 ) -> Result<reqwest::Client> {
     // ring keeps the build free of cmake/nasm (aws-lc) on every platform we ship.
     // Its provider lacks post-quantum key exchange, which VBR servers do not offer.
@@ -185,6 +196,11 @@ pub(crate) fn build_http(
     let mut builder = reqwest::Client::builder()
         .timeout(timeout)
         .user_agent(concat!("veeam-br-core/", env!("CARGO_PKG_VERSION")))
+        .redirect(if follow_redirects {
+            reqwest::redirect::Policy::default()
+        } else {
+            reqwest::redirect::Policy::none()
+        })
         .tls_danger_accept_invalid_certs(!verify_tls);
     if let Some(pem) = ca_pem {
         for cert in reqwest::Certificate::from_pem_bundle(pem.as_bytes())
@@ -239,7 +255,7 @@ mod tests {
         let preferred = serving(&["1.3-rev1", "1.3-rev2"]).await;
         let legacy = serving(&["1.3-rev3"]).await;
         let silent = serving(&[]).await;
-        let http = build_http(false, None, 5.0).unwrap();
+        let http = build_http(false, None, 5.0, false).unwrap();
         let base = |s: &MockServer| Url::parse(&s.uri()).unwrap();
         let bases = [
             (1, base(&silent)),
@@ -297,7 +313,7 @@ mod tests {
             None
         );
         assert!(detect_api_version("ftp://x", &opts).await.is_err());
-        assert!(build_http(true, None, 0.0).is_err());
+        assert!(build_http(true, None, 0.0, false).is_err());
     }
 
     #[test]
