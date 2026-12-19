@@ -24,6 +24,8 @@ fn cfg(uri: &str, timeout_secs: f64) -> Config {
         verify_tls: false,
         ca_pem: None,
         timeout_secs,
+        follow_redirects: false,
+        max_response_bytes: veeam_br_core::DEFAULT_MAX_RESPONSE_BYTES,
     }
 }
 
@@ -418,4 +420,69 @@ async fn detect_rest_api_returns_none_when_no_port_answers() {
         .await
         .unwrap();
     assert_eq!(found, None);
+}
+
+/// Redirects are refused by default: the target must never see a request.
+#[tokio::test]
+async fn redirects_are_not_followed_by_default() {
+    let target = MockServer::start().await;
+    Mock::given(wiremock::matchers::any())
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t1", "r1")))
+        .expect(0)
+        .mount(&target)
+        .await;
+    let front = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .respond_with(
+            ResponseTemplate::new(302)
+                .insert_header("location", format!("{}/api/oauth2/token", target.uri())),
+        )
+        .mount(&front)
+        .await;
+    let err = Client::connect(cfg(&front.uri(), 5.0)).await.unwrap_err();
+    assert!(matches!(err, Error::Auth { status: 302, .. }), "got {err:?}");
+}
+
+/// A response over the limit fails fast instead of being buffered.
+#[tokio::test]
+async fn oversized_responses_are_refused() {
+    let server = MockServer::start().await;
+    mount_big_job(&server).await;
+    let config = Config {
+        max_response_bytes: 1024,
+        ..cfg(&server.uri(), 5.0)
+    };
+    let client = Client::connect(config).await.unwrap();
+    let err = client.call("GetJob", &job("j1"), None).await.unwrap_err();
+    assert!(matches!(err, Error::TooLarge(1024)), "got {err:?}");
+}
+
+/// Zero lifts the limit.
+#[tokio::test]
+async fn zero_max_response_bytes_means_no_limit() {
+    let server = MockServer::start().await;
+    mount_big_job(&server).await;
+    let config = Config {
+        max_response_bytes: 0,
+        ..cfg(&server.uri(), 5.0)
+    };
+    let client = Client::connect(config).await.unwrap();
+    client.call("GetJob", &job("j1"), None).await.unwrap();
+}
+
+/// A login and a 4 KiB `GET /jobs/j1`.
+async fn mount_big_job(server: &MockServer) {
+    Mock::given(method("POST"))
+        .and(path("/api/oauth2/token"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t1", "r1")))
+        .mount(server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/jobs/j1"))
+        .respond_with(
+            ResponseTemplate::new(200).set_body_json(json!({ "id": "j1", "pad": "x".repeat(4096) })),
+        )
+        .mount(server)
+        .await;
 }

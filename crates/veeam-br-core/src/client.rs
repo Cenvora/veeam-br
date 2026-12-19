@@ -44,6 +44,20 @@ pub struct Config {
     /// Per-request timeout in seconds.
     #[serde(default = "default_timeout")]
     pub timeout_secs: f64,
+    /// Follow HTTP redirects. Off by default: a redirect can send the client (and its
+    /// error text) to a host the caller never named. Turn on only for a trusted server.
+    #[serde(default)]
+    pub follow_redirects: bool,
+    /// Largest response body accepted, in bytes; `0` means no limit.
+    #[serde(default = "default_max_response_bytes")]
+    pub max_response_bytes: u64,
+}
+
+/// 16 MiB: far above any VBR page, far below what could exhaust memory.
+pub const DEFAULT_MAX_RESPONSE_BYTES: u64 = 16 << 20;
+
+fn default_max_response_bytes() -> u64 {
+    DEFAULT_MAX_RESPONSE_BYTES
 }
 
 fn yes() -> bool {
@@ -97,6 +111,7 @@ pub struct Client {
     version: ApiVersion,
     username: String,
     password: String,
+    max_response_bytes: u64,
     token: Mutex<TokenSlot>,
 }
 
@@ -117,6 +132,7 @@ impl Client {
             config.verify_tls,
             config.ca_pem.as_deref(),
             config.timeout_secs,
+            config.follow_redirects,
         )?;
         let version = match config.api_version.as_deref() {
             Some(v) => v.parse()?,
@@ -128,6 +144,7 @@ impl Client {
             version,
             username: config.username,
             password: config.password,
+            max_response_bytes: config.max_response_bytes,
             token: Mutex::new(TokenSlot::default()),
         };
         client.access_token().await?;
@@ -170,7 +187,7 @@ impl Client {
             let resp = self.send(&req, &token).await?;
             if resp.status() == StatusCode::UNAUTHORIZED {
                 // A token minted a moment ago was refused: not a credentials problem.
-                let message = match api_error(resp).await {
+                let message = match api_error(resp, self.max_response_bytes).await {
                     Error::Api { message, .. } => message,
                     other => other.to_string(),
                 };
@@ -180,7 +197,7 @@ impl Client {
         } else {
             resp
         };
-        read_response(op, resp).await
+        read_response(op, resp, self.max_response_bytes).await
     }
 
     /// Call a paginated operation and return every item of every page.
@@ -270,7 +287,7 @@ impl Client {
                 .send()
                 .await?;
             if !resp.status().is_success() {
-                return Err(api_error(resp).await);
+                return Err(api_error(resp, self.max_response_bytes).await);
             }
         }
         Ok(())
@@ -505,10 +522,10 @@ impl Client {
             .map(|secs| Duration::from_secs(secs).min(MAX_RETRY_AFTER));
         // An overloaded or restarting server says nothing about the credentials.
         if status.is_server_error() || status == StatusCode::TOO_MANY_REQUESTS {
-            return Err((api_error(resp).await, retry_after));
+            return Err((api_error(resp, self.max_response_bytes).await, retry_after));
         }
         if !status.is_success() {
-            let message = match api_error(resp).await {
+            let message = match api_error(resp, self.max_response_bytes).await {
                 Error::Api { message, .. } => message,
                 other => other.to_string(),
             };
@@ -520,7 +537,10 @@ impl Client {
                 retry_after,
             ));
         }
-        let t: TokenResponse = resp.json().await.map_err(|e| (Error::from(e), None))?;
+        let body = read_capped(resp, self.max_response_bytes)
+            .await
+            .map_err(|e| (e, None))?;
+        let t: TokenResponse = serde_json::from_slice(&body).map_err(|e| (Error::from(e), None))?;
         Ok(Token {
             access: t.access_token,
             refresh: t.refresh_token,
@@ -556,22 +576,41 @@ async fn detect_version(http: &reqwest::Client, base: &Url) -> Result<ApiVersion
     }))
 }
 
-async fn read_response(op: &Operation, resp: reqwest::Response) -> Result<Vec<u8>> {
-    if !resp.status().is_success() {
-        return Err(api_error(resp).await);
+/// Read a body, refusing one longer than `max` bytes (`0` = no limit) without buffering it.
+async fn read_capped(mut resp: reqwest::Response, max: u64) -> Result<Vec<u8>> {
+    if max > 0 && resp.content_length().is_some_and(|n| n > max) {
+        return Err(Error::TooLarge(max));
     }
-    let bytes = resp.bytes().await?;
+    let mut out = Vec::new();
+    while let Some(chunk) = resp.chunk().await? {
+        if max > 0 && (out.len() as u64).saturating_add(chunk.len() as u64) > max {
+            return Err(Error::TooLarge(max));
+        }
+        out.extend_from_slice(&chunk);
+    }
+    Ok(out)
+}
+
+async fn read_response(op: &Operation, resp: reqwest::Response, max: u64) -> Result<Vec<u8>> {
+    if !resp.status().is_success() {
+        return Err(api_error(resp, max).await);
+    }
+    let bytes = read_capped(resp, max).await?;
     if bytes.is_empty() || op.response == ResponseKind::Empty {
         return Ok(b"null".to_vec());
     }
     // Check the body is JSON without building it, so bad bodies still fail here.
     serde_json::from_slice::<serde::de::IgnoredAny>(&bytes)?;
-    Ok(Vec::from(bytes))
+    Ok(bytes)
 }
 
-async fn api_error(resp: reqwest::Response) -> Error {
+async fn api_error(resp: reqwest::Response, max: u64) -> Error {
     let status = resp.status().as_u16();
-    let text = resp.text().await.unwrap_or_default();
+    // An oversized error body is cut off, not trusted: keep what fits the limit.
+    let text = match read_capped(resp, max).await {
+        Ok(b) => String::from_utf8_lossy(&b).into_owned(),
+        Err(_) => String::new(),
+    };
     let parsed: Option<Value> = serde_json::from_str(&text).ok();
     let field = |k: &str| {
         parsed
